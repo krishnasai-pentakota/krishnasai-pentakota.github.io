@@ -1,0 +1,65 @@
+# Aditya Traders website content. Edit this file, then run:
+#   python -m aditya_site.build            (builds into dist/aditya-traders)
+# Leave a field empty (null) to show a striped placeholder on the site.
+# legal_name, gstin and address must match the GST certificate exactly
+# (Meta checks them for WhatsApp Business verification).
+
+business:
+  trade_name: Aditya Traders
+  legal_name: null
+  gstin: null
+  address: null
+  state: Andhra Pradesh
+  phone: "+91 79811 36677"
+  whatsapp: "+91 79811 36677"
+  email: pentakotakrishnasai17@gmail.com
+  hours: null
+  nature: Wholesale timber trading; custom beds and wooden furniture
+
+team_size: 30
+policy_updated: 2026-12-08
+
+woods:
+  - name: Teak
+    title: Teak wood
+    text: A strong, long-lasting hardwood that resists termites and weather. The first choice for doors, windows, frames and premium furniture.
+    supply: Sawn pieces to your sizes, measured in CFT
+    colors: ["#b67a3d", "#8c5526"]
+  - name: Mango
+    title: Mango wood
+    text: An affordable hardwood with a lively grain. Widely used for furniture, beds, packing cases and everyday woodwork.
+    supply: Sawn pieces to your sizes, measured in CFT
+    colors: ["#d8b07c", "#b5834e"]
+  - name: Acacia
+    title: Acacia wood
+    text: A dense, durable hardwood with rich colour. Good for furniture, flooring and pieces that take heavy daily use.
+    supply: Sawn pieces to your sizes, measured in CFT
+    colors: ["#a4683a", "#6f3d1d"]
+  - name: Firewood
+    title: Firewood
+    text: Firewood and wood offcuts for boilers, kilns, hotels, dhabas and homes.
+    supply: In bulk, by the truckload
+    colors: ["#7c5133", "#4f301b"]
+    logs: true
+
+products:
+  - id: custom-bed
+    title: Custom bed
+    text: Single, double, queen or king, or your own size. Pick the wood, headboard and finish.
+  - id: hydraulic-bed
+    title: Hydraulic storage bed
+    text: Lift the mattress with a gentle hydraulic lift and use the full space underneath for storage.
+  - id: home-decor
+    title: Wooden decor for homes
+    text: Wall panels, shelves, mandirs, carved figures, elephants, wooden toys and design pieces made to fit your home.
+  - id: office
+    title: For offices and businesses
+    text: Tables, counters and wooden design pieces for offices, shops and showrooms, in quantity.
+
+sawmill_benefits:
+  - title: Money comes in sooner.
+    text: As agreed between us, up to 50% of the amount is paid when your pieces are loaded, and the balance as soon as feasible. Selling directly to Rajasthan or other far-off places usually means waiting until the whole deal is completed.
+  - title: Easier money rotation.
+    text: Earlier payment keeps cash moving for your business and day-to-day transactions.
+  - title: We handle the long-distance part.
+    text: We arrange the truck and the loading, and deal with buyers in North India.

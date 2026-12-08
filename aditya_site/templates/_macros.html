@@ -1,0 +1,4 @@
+{# A business detail, or a striped placeholder while it is not filled in yet. #}
+{% macro field(value, placeholder) -%}
+{% if value %}{{ value }}{% else %}<span class="ph">{{ placeholder }}</span>{% endif %}
+{%- endmacro %}

@@ -271,3 +271,7 @@ input[aria-invalid=true]{border-color:#c62828}
 .legal p,.legal li{color:#45372a}
 @media (max-width:700px){.diagram-wide svg{min-width:680px}}
 .diagram-small svg{max-height:460px}
+.benefits{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:10px}
+.benefits li{position:relative;padding:12px 14px 12px 44px;background:rgba(255,250,242,.75);border-radius:14px;color:#4f4034}
+.benefits li::before{content:"₹";position:absolute;left:12px;top:11px;width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;font-weight:700;font-size:.8rem;display:grid;place-items:center}
+.benefits b{color:var(--ink);display:block}

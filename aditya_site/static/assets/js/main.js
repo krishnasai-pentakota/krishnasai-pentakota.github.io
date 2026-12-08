@@ -250,8 +250,8 @@ const BED_X = 600, BED_Y = 325;
 const slots = [[8, 50], [124, 50], [8, 38], [124, 38], [8, 26], [124, 26], [8, 14], [124, 14]];
 const loadOrder = [...stackPlanks].reverse();
 
-const L = { mill: 0, truck: 3600, load: 5600, road: 9000, craft: 15000, end: 20600 };
-const TOTAL = 23800;
+const L = { mill: 0, truck: 3600, load: 5600, road: 9000, craft: 15000, end: 21800 };
+const TOTAL = 25000;
 
 const tl = createTimeline({ autoplay: false, loop: true, defaults: { ease: 'inOut(2)' } });
 // Starting state for every loop.
@@ -273,6 +273,7 @@ tl.set('#sc-mill', { opacity: 1 }, 0)
   .set(q('.lid'), { opacity: 0, translateY: 60, rotate: 0 }, 0)
   .set(q('.strut'), { opacity: 0 }, 0)
   .set(qa('.dp'), { opacity: 0, translateX: 60 }, 0)
+  .set(qa('.cp'), { opacity: 0, translateY: 40 }, 0)
   .set(qa('.sparkles path'), { opacity: 0, scale: 0.3 }, 0)
   .call(() => { countN.textContent = '0'; }, 0)
   .label('mill', L.mill);
@@ -326,6 +327,7 @@ tl.label('craft', L.craft)
   .add(q('.lid'), { rotate: -13, duration: 900, ease: 'inOut(3)' }, L.craft + 2600)
   .add(q('.strut'), { opacity: 1, duration: 300 }, L.craft + 2700)
   .add(qa('.dp'), { opacity: 1, translateX: 0, duration: 600, delay: stagger(160), ease: 'out(3)' }, L.craft + 2400)
+  .add(qa('.cp'), { opacity: 1, translateY: 0, duration: 600, delay: stagger(220), ease: 'out(3)' }, L.craft + 3000)
   .add(qa('.sparkles path'), { opacity: [0, 1, 0], scale: [0.3, 1.1, 0.6], duration: 1400, delay: stagger(200) }, L.craft + 3400)
   .add(q('.lid'), { rotate: 0, duration: 700 }, L.craft + 4600)
   .add(q('.strut'), { opacity: 0, duration: 200 }, L.craft + 4700);
