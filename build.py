@@ -7,6 +7,7 @@
 Pipeline:  content/*.yaml -> load + validate (Pydantic) -> render (Jinja) -> dist/
            styles/site.css -> Tailwind (standalone binary, no Node) -> dist/static/css/site.css
            apps/<name>/    -> copied as-is -> dist/<name>/ (standalone client apps)
+           aditya_site/    -> its own YAML + Jinja build -> dist/aditya-traders/
 """
 
 from __future__ import annotations
@@ -17,6 +18,7 @@ import sys
 from pathlib import Path
 from time import perf_counter
 
+from aditya_site.build import build as build_aditya_site
 from portfolio.loader import ContentError, load_site
 from portfolio.render import render_site
 
@@ -55,6 +57,8 @@ def main(argv: list[str] | None = None) -> int:
     if apps.is_dir():
         shutil.copytree(apps, args.out, dirs_exist_ok=True)
         written += sorted(p for p in apps.rglob("*") if p.is_file())
+    # Aditya Traders business website, served at /aditya-traders/.
+    written += build_aditya_site(args.out / "aditya-traders")
     ms = (perf_counter() - started) * 1000
     print(f"[ok] Built {len(written)} files into {args.out} in {ms:.0f} ms")
     print(f"     Open {args.out / 'index.html'} in your browser.")

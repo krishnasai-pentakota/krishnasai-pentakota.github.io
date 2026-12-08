@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field %}
+{% block title %}Privacy policy | {{ biz.trade_name }}{% endblock %}
+{% block main %}
+<div class="legal">
+<h1>Privacy policy</h1>
+<p>Last updated: {{ updated }}</p>
+<p>This policy explains how {{ biz.trade_name }} ("we", "us") handles information when you visit this website or contact us, including on WhatsApp.</p>
+<h2>What this website collects</h2>
+<p>This website does not store the details you type into its forms. When you press a "WhatsApp" or "email" button, the website prepares a message and opens it in your own WhatsApp or email app. Nothing is sent until you press send there yourself.</p>
+<p>The website does not use advertising cookies or tracking cookies. Our hosting provider may keep standard server logs (such as IP address, browser type and time of visit) for security and to keep the site running.</p>
+<h2>Information you send us</h2>
+<p>When you contact us by WhatsApp, phone or email, we receive the details you choose to share, such as your name, phone number, city, business name and order requirements. We use them only to reply to you, prepare quotes, process orders, arrange delivery, issue bills and keep the records the law requires.</p>
+<h2>WhatsApp messages</h2>
+<p>If you message us on WhatsApp, we may reply with information about your enquiry or order, such as quotes, loading and dispatch updates and bills. We send these only to people who have contacted us or are our customers or suppliers. You can ask us to stop at any time by replying "STOP" or telling our team. WhatsApp is operated by WhatsApp LLC and Meta, and its own privacy policy also applies to messages sent through it.</p>
+<h2>Sharing</h2>
+<p>We do not sell your information. We share it only when needed to complete your order (for example with the transporter delivering your load), with our accountants and tax authorities as required by law, or when we are legally required to.</p>
+<h2>How long we keep it</h2>
+<p>We keep enquiry details for as long as needed to answer you, and order and billing records for the period required by Indian tax and accounting law.</p>
+<h2>Your choices</h2>
+<p>You can ask us to see, correct or delete the personal information we hold about you, subject to records we must keep by law. Contact us using the details below.</p>
+<h2>Contact</h2>
+<p>{{ biz.trade_name }}<br>{{ field(biz.legal_name, "Legal name as on GST certificate") }}<br>{{ field(biz.address, "Registered address as on GST certificate") }}<br>Phone and WhatsApp: {{ biz.phone }}<br>Email: <a href="mailto:{{ biz.email }}">{{ biz.email }}</a></p>
+</div>
+{% endblock %}

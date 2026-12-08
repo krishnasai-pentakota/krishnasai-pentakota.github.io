@@ -1,0 +1,10 @@
+flowchart TD
+  S("You send a requirement<br/>WhatsApp, call or form") --> Q{"What do you need?"}
+  Q -->|Bulk timber| T1["We confirm wood type,<br/>sizes and quantity"]
+  T1 --> T2["Price and delivery<br/>date agreed"]
+  T2 --> T3["Truck loaded at the mills"]
+  T3 --> T4("Delivered to your city")
+  Q -->|Furniture or decor| F1["We discuss design,<br/>wood and size"]
+  F1 --> F2["Price and timeline agreed"]
+  F2 --> F3["Made by our craftsmen"]
+  F3 --> F4("Delivered to you")
