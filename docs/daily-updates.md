@@ -7,8 +7,8 @@ old version stays live, so a typo can never break the site.
 
 ## Three ways to update
 
-**1. Tell Claude what you finished.** For example: "Finished the store inventory return-note
-screen today; 3 people use it." Claude edits the right file, runs the checks and pushes.
+**1. Write down what you finished.** For example: "Finished the store inventory return-note
+screen today; 3 people use it." Then edit the right file, run the checks and push.
 
 **2. Edit on github.com (works on your phone).**
 
@@ -38,7 +38,7 @@ git push
 | You have a number to show | add under `metrics:`, with `evidence:` saying where you can open and show it |
 | You took a screenshot | save it as `static/img/<project>/<name>.webp`, add it under `screenshots:` with `alt:` |
 | There's a public link | add under `links:` with `type: live` (dashboard), `code` (repo), `video` or `doc` |
-| You made a new intro film | save it as `static/media/intro.webm` and `intro.mp4` (ask Claude to convert and blend out any watermark) |
+| You made a new intro film | save it as `static/media/intro.webm` and `intro.mp4` (convert the film to both formats) |
 | A role needs a different photo | save it as `static/img/roles/<name>.webp`, then in `content/roles.yaml` set its `photos:` entry: `src`, `credit` (photographer) and `link` (the photo's page). Two photos = the tile cross-fades |
 | A brand new project | copy a similar file in `content/projects/`, rename it, pick `kind:` (factory, client, lab or studio) |
 
