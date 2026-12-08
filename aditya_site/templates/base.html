@@ -1,0 +1,76 @@
+{% from "_macros.html" import field %}
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{% block title %}{{ biz.trade_name }} | Teak, Mango, Acacia and Firewood in bulk | Custom beds{% endblock %}</title>
+<meta name="description" content="Aditya Traders supplies Teak, Mango, Acacia and Firewood in bulk from sawmills between Srikakulam and East Godavari, Andhra Pradesh, delivered by truck to North India. We also make custom beds, hydraulic beds and wooden decor.">
+<meta name="theme-color" content="#1b4332">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aditya Traders | Timber from Andhra Pradesh to North India">
+<meta property="og:description" content="Bulk Teak, Mango, Acacia and Firewood. Custom beds, hydraulic beds and wooden decor. Enquire on WhatsApp.">
+<meta property="og:image" content="assets/img/og-image.png">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/logo-180.png">
+<link rel="preload" href="assets/fonts/fraunces-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="application/ld+json">{{ json_ld | safe }}</script>
+</head>
+{# Business details come from content/site.yaml #}
+<body data-wa="{{ biz.wa_digits }}" data-email="{{ biz.email }}" data-phone="{{ biz.tel }}">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="cursor" aria-hidden="true"><div class="cursor-ring"></div><div class="cursor-dot"></div></div>
+
+<header class="nav" id="top">
+  <a class="brand" href="{{ home }}#top" aria-label="Aditya Traders home">
+    <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="22" r="12" fill="#c2652a"/><path d="M32 8 L58 56 H6 Z" fill="#1b4332"/><path d="M22 38 H42 V43 H35 V56 H29 V43 H22 Z" fill="#fff"/></svg>
+    <span><b>{{ biz.trade_name }}</b><small>Timber · mill to market</small></span>
+  </a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="{{ home }}#woods">Woods</a>
+    <a href="{{ home }}#custom">Custom beds</a>
+    <a href="{{ home }}#how">How we work</a>
+    <a href="{{ home }}#sawmills">For sawmills</a>
+    <a href="{{ home }}#contact">Contact</a>
+  </nav>
+  <a class="btn btn-wa nav-cta" href="{{ biz.wa_link }}" data-wa-link data-msg="Hello {{ biz.trade_name }}, I have a timber requirement.">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp us</span>
+  </a>
+</header>
+
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div>
+      <b>{{ biz.trade_name }}</b>
+      <p>Timber trading from Andhra Pradesh to North India. Custom beds, hydraulic beds and wooden decor.</p>
+      <p>{{ field(biz.address, "Registered address as on GST certificate") }}</p>
+      <p><a href="{{ biz.wa_link }}">WhatsApp {{ biz.whatsapp }}</a> · <a href="mailto:{{ biz.email }}">{{ biz.email }}</a></p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="{{ home }}#woods">Woods</a><a href="{{ home }}#order">Bulk order</a><a href="{{ home }}#custom">Custom beds</a><a href="{{ home }}#sawmills">For sawmills</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms</a>
+    </nav>
+  </div>
+  <p class="foot-copy">© <span id="yr">2026</span> {{ biz.trade_name }}. All rights reserved.</p>
+</footer>
+
+<!-- Mobile action bar -->
+<div class="dock" aria-label="Quick actions">
+  <a href="{{ biz.wa_link }}" data-wa-link data-msg="Hello {{ biz.trade_name }}, I have a timber requirement."><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+  <a href="{{ home }}#order"><svg aria-hidden="true"><use href="#i-truck"/></svg>Bulk order</a>
+  <a href="tel:{{ biz.tel }}" data-tel-link><svg aria-hidden="true"><use href="#i-phone"/></svg>Call</a>
+</div>
+
+<div class="toast" role="status" aria-live="polite"></div>
+
+{% include "_icons.svg" %}
+
+<script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

@@ -14,6 +14,11 @@ project tiles with dashboards, KPIs and links.
 | **FDE Lab** | Public case-study repos and the Forward Deployed Engineer program projects |
 | **Studio** | Films, animated HTML slideshows and posters (demos use sample names) |
 
+## Aditya Traders website
+
+`aditya_site/` is a separate business website built by the same Python pipeline (YAML, Pydantic,
+Jinja) and published at `/aditya-traders/`. See [aditya_site/README.md](aditya_site/README.md).
+
 ## How it's built
 
 ```

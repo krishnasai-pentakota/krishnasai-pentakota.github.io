@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field %}
+{% block title %}Terms of use | {{ biz.trade_name }}{% endblock %}
+{% block main %}
+<div class="legal">
+<h1>Terms of use</h1>
+<p>Last updated: {{ updated }}</p>
+<p>By using this website you agree to these terms.</p>
+<h2>Information on this website</h2>
+<p>This website describes the products and services of Aditya Traders. Descriptions of wood types are general information. Availability, sizes, quantities, prices and delivery dates are confirmed only in a quote from our team, and the quote and bill for each order are what apply to it.</p>
+<h2>Enquiries and orders</h2>
+<p>Sending an enquiry through this website, WhatsApp, phone or email is not a confirmed order. An order is confirmed when both sides agree on the wood, sizes, quantity, price, delivery and payment terms.</p>
+<h2>Pictures and animations</h2>
+<p>The animations and drawings on this website are illustrations of our process and products. They are not photographs of a specific load or product.</p>
+<h2>Export</h2>
+<p>We currently trade within India. Mentions of export on this website describe a future plan and are not an offer to export.</p>
+<h2>Law</h2>
+<p>These terms are governed by the laws of India.</p>
+<h2>Contact</h2>
+<p>{{ biz.trade_name }}<br>{{ field(biz.legal_name, "Legal name as on GST certificate") }}<br>{{ field(biz.address, "Registered address as on GST certificate") }}<br>Phone and WhatsApp: {{ biz.phone }}<br>Email: <a href="mailto:{{ biz.email }}">{{ biz.email }}</a></p>
+</div>
+{% endblock %}

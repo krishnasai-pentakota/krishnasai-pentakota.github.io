@@ -1,0 +1,278 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field %}
+{% block main %}
+
+<!-- ============ HERO + STORY ============ -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <p class="eyebrow">Wood trading · Andhra Pradesh to North India</p>
+    <h1 id="hero-title" class="split">From Andhra's sawmills to North India's doorsteps.</h1>
+    <p class="lead">Aditya Traders buys quality timber from sawmills between Srikakulam and East Godavari, loads it by the truckload and delivers it to buyers across North India. Our craftsmen also turn it into custom beds, hydraulic beds and wooden decor.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#order">Get a bulk quote</a>
+      <a class="btn btn-ghost" href="#custom">Book a custom bed</a>
+    </div>
+    <ul class="hero-facts">
+      <li><b>{{ team_size }}</b><span>people on our team</span></li>
+      <li><b>{{ woods | length }}</b><span>wood types in bulk</span></li>
+      <li><b>AP</b><span>to North India, by road</span></li>
+    </ul>
+  </div>
+
+  <figure class="story" aria-labelledby="story-cap">
+    <div class="story-frame">
+{% include "_story.svg" %}
+      <button class="story-toggle" type="button" aria-label="Pause the animation" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/><path class="i-play" d="M8 5v14l11-7z"/></svg></button>
+      <div class="story-progress" aria-hidden="true"><i></i></div>
+    </div>
+    <figcaption id="story-cap">
+      <ol class="story-steps">
+        <li><button type="button" data-step="mill"><b>1</b> Cut at the mill</button></li>
+        <li><button type="button" data-step="truck"><b>2</b> Truck arranged</button></li>
+        <li><button type="button" data-step="load"><b>3</b> Loaded and counted</button></li>
+        <li><button type="button" data-step="road"><b>4</b> To North India</button></li>
+        <li><button type="button" data-step="craft"><b>5</b> Crafted into furniture and art</button></li>
+      </ol>
+      <p class="story-note">Illustrated animation of our process.</p>
+    </figcaption>
+  </figure>
+</section>
+
+<!-- ============ TRUST STRIP ============ -->
+<section class="strip" aria-label="Why buyers work with us">
+  <ul>
+    <li><svg aria-hidden="true"><use href="#i-mill"/></svg><span><b>A network of sawmills</b> from Srikakulam to East Godavari</span></li>
+    <li><svg aria-hidden="true"><use href="#i-truck"/></svg><span><b>Full truckloads</b> of about 30 to 35 tonnes, often from two or three mills on one trip</span></li>
+    <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>Every piece counted</b> with sizes and loading photos recorded at the mill</span></li>
+    <li><svg aria-hidden="true"><use href="#i-pin"/></svg><span><b>Delivered across North India</b>, including Rajasthan</span></li>
+  </ul>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="about section" id="about" aria-labelledby="about-title">
+  <div class="about-text reveal">
+    <p class="eyebrow">About us</p>
+    <h2 id="about-title">A wood trading business built on mills, trucks and trust.</h2>
+    <p>Aditya Traders is a timber trading business based in Andhra Pradesh. We work with local sawmills along the coast, from the Srikakulam area to East Godavari, and buy the wood pieces that buyers in North India need.</p>
+    <p>Our team of about 30 people arranges the trucks, supervises loading at each mill, counts every piece and size, and makes sure the load reaches the buyer. We trade within India today.</p>
+    <p>Alongside trading, our craftsmen make custom beds, hydraulic storage beds and wooden design pieces for homes and companies.</p>
+  </div>
+  <div class="about-map reveal" aria-hidden="true">
+    <svg viewBox="0 0 400 420">
+      <defs><linearGradient id="mapG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6efe3"/><stop offset="1" stop-color="#efe1cb"/></linearGradient></defs>
+      <rect width="400" height="420" rx="24" fill="url(#mapG)"/>
+      <g font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#3b2a1c">
+        <circle cx="120" cy="80" r="34" fill="#1b4332" opacity=".12"/><circle cx="120" cy="80" r="9" fill="#1b4332"/><text x="120" y="132" text-anchor="middle">North India</text>
+        <circle cx="300" cy="300" r="7" fill="#b85c14"/><text x="314" y="296">Srikakulam</text>
+        <circle cx="255" cy="340" r="7" fill="#b85c14"/><circle cx="225" cy="362" r="6" fill="#b85c14" opacity=".6"/>
+        <circle cx="190" cy="380" r="7" fill="#b85c14"/><text x="110" y="404">East Godavari</text>
+        <path class="map-route" d="M190 380 C230 330 300 320 300 300 C300 230 200 200 120 80" fill="none" stroke="#b85c14" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 10"/>
+        <text x="236" y="180" font-size="12" fill="#6e645a">by road</text>
+      </g>
+    </svg>
+    <p class="map-note">Simplified map, not to scale.</p>
+  </div>
+</section>
+
+<!-- ============ WOODS ============ -->
+<section class="woods section" id="woods" aria-labelledby="woods-title">
+  <div class="section-head reveal">
+    <p class="eyebrow">What we supply in bulk</p>
+    <h2 id="woods-title">Four woods, sourced from the mills we know.</h2>
+    <p>Tell us the wood, sizes and quantity. We confirm availability and price, then load your truck.</p>
+  </div>
+  <div class="wood-grid">
+    {% for w in woods %}
+    <article class="wood-card reveal" data-wood="{{ w.name }}">
+      <div class="grain{% if w.logs %} grain-fire{% endif %}" style="--w1:{{ w.colors[0] }};--w2:{{ w.colors[1] }}"><span>{{ w.name }}</span></div>
+      <div class="wood-body">
+        <h3>{{ w.title }}</h3>
+        <p>{{ w.text }}</p>
+        <p class="supply">{{ w.supply }}</p>
+        <button class="btn btn-primary btn-sm" type="button" data-order="{{ w.name }}">Order {{ w.name }} in bulk</button>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- ============ BULK ORDER ============ -->
+<section class="order section" id="order" aria-labelledby="order-title">
+  <div class="order-card reveal">
+    <div class="order-intro">
+      <p class="eyebrow eyebrow-light">Quick bulk order</p>
+      <h2 id="order-title">Get a quote in under a minute.</h2>
+      <p>Fill in what you know. Your enquiry opens in WhatsApp, ready to send to our team. Nothing is stored on this website.</p>
+      <ul class="ticks">
+        <li>No account or sign-up</li>
+        <li>Talk directly to our team</li>
+        <li>Sizes and quantity confirmed before loading</li>
+      </ul>
+    </div>
+    <form class="order-form" id="order-form" novalidate>
+      <fieldset class="woods-pick">
+        <legend>Wood type</legend>
+        {% for w in woods %}
+        <label><input type="radio" name="wood" value="{{ w.name }}"{% if loop.first %} checked{% endif %}><span>{{ w.name }}</span></label>
+        {% endfor %}
+      </fieldset>
+      <div class="row2">
+        <label>Quantity<input name="qty" placeholder="e.g. 1 truck, or 1,000 CFT" autocomplete="off"></label>
+        <label>Sizes (if known)<input name="sizes" placeholder="e.g. 4 x 4 in, 7 ft" autocomplete="off"></label>
+      </div>
+      <div class="row2">
+        <label>Delivery city and state<input name="city" placeholder="e.g. Jaipur, Rajasthan" autocomplete="address-level2" required></label>
+        <label>When do you need it?<select name="when"><option>This week</option><option selected>This month</option><option>Just checking prices</option></select></label>
+      </div>
+      <div class="row2">
+        <label>Your name<input name="name" autocomplete="name" required></label>
+        <label>Phone<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile" required></label>
+      </div>
+      <label>Anything else?<textarea name="notes" rows="2" placeholder="Grade, purpose, business name, GSTIN for billing..."></textarea></label>
+      <p class="form-err" role="alert" hidden></p>
+      <div class="form-actions">
+        <button class="btn btn-wa btn-lg" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span>Send enquiry on WhatsApp</span></button>
+        <button class="btn btn-link" type="button" data-mail-form="order-form">or send by email</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ============ CUSTOM FURNITURE ============ -->
+<section class="custom section" id="custom" aria-labelledby="custom-title">
+  <div class="section-head reveal">
+    <p class="eyebrow">Made to order</p>
+    <h2 id="custom-title">Custom beds and wooden pieces, built from the wood we trade.</h2>
+    <p>Choose the wood, size and design. We make it and deliver it.</p>
+  </div>
+  <div class="prod-grid">
+    {% for p in products %}
+    <article class="prod reveal">
+      {% include "ill/" ~ p.id ~ ".svg" %}
+      <h3>{{ p.title }}</h3>
+      <p>{{ p.text }}</p>
+      <button class="btn btn-ghost btn-sm" type="button" data-book="{{ p.title }}">Book a design call</button>
+    </article>
+    {% endfor %}
+  </div>
+
+  <div class="book reveal" id="book">
+    <h3>Book a custom piece</h3>
+    <form class="book-form" id="book-form" novalidate>
+      <div class="row3">
+        <label>What would you like?<select name="product">{% for p in products %}<option>{{ p.title }}</option>{% endfor %}<option>Something else</option></select></label>
+        <label>Preferred wood<select name="wood">{% for w in woods if not w.logs %}<option>{{ w.name }}</option>{% endfor %}<option>Not sure, suggest one</option></select></label>
+        <label>Size or quantity<input name="size" placeholder="e.g. King size, 6 x 6.5 ft" autocomplete="off"></label>
+      </div>
+      <div class="row3">
+        <label>Your name<input name="name" autocomplete="name" required></label>
+        <label>Phone<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+        <label>City<input name="city" autocomplete="address-level2" required></label>
+      </div>
+      <label>Design ideas<textarea name="notes" rows="2" placeholder="Describe the design or say you'll share photos on WhatsApp"></textarea></label>
+      <p class="form-err" role="alert" hidden></p>
+      <div class="form-actions">
+        <button class="btn btn-wa" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span>Book on WhatsApp</span></button>
+        <button class="btn btn-link" type="button" data-mail-form="book-form">or send by email</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ============ HOW WE WORK ============ -->
+<section class="how section" id="how" aria-labelledby="how-title">
+  <div class="section-head reveal">
+    <p class="eyebrow">How we work</p>
+    <h2 id="how-title">From the mill to your city, step by step.</h2>
+  </div>
+  <div class="diagram diagram-wide reveal" aria-label="Flow chart: sawmills to buyer">
+    {{ diagram("supply-chain") }}
+  </div>
+  <div class="how-cols">
+    <div class="reveal">
+      <h3>Ordering from us</h3>
+      <div class="diagram diagram-tall" aria-label="Flow chart: how an order works">
+        {{ diagram("order-flow") }}
+      </div>
+    </div>
+    <div class="reveal how-points">
+      <h3>What you can count on</h3>
+      <ol class="steps">
+        <li><b>One contact for the whole load.</b> We deal with the mills, the truck and the driver.</li>
+        <li><b>Sizes and pieces recorded.</b> Each load is counted at the mill and logged in our own tracking app with photos.</li>
+        <li><b>Mixed loads.</b> One truck can carry wood from two or three mills to fill your order.</li>
+        <li><b>GST billing.</b> Proper GST bills for your purchases.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SAWMILLS ============ -->
+<section class="mills section" id="sawmills" aria-labelledby="mills-title">
+  <div class="mills-card reveal">
+    <div>
+      <p class="eyebrow">For sawmill owners</p>
+      <h2 id="mills-title">Own a sawmill in Andhra Pradesh? Sell to us.</h2>
+      <p>We buy from sawmills between Srikakulam and East Godavari. Tell us what wood and sizes you have and where your mill is.</p>
+      <ul class="benefits">
+        {% for b in sawmill_benefits %}
+        <li><b>{{ b.title }}</b> {{ b.text }}</li>
+        {% endfor %}
+      </ul>
+      <div class="diagram diagram-small" aria-label="Flow chart: how sawmills sell to us">
+        {{ diagram("sawmill-partner") }}
+      </div>
+    </div>
+    <form class="mill-form" id="mill-form" novalidate>
+      <label>Sawmill name<input name="mill" required></label>
+      <label>Village or town<input name="place" required></label>
+      <label>Wood available<input name="wood" placeholder="e.g. Mango, Acacia sawn pieces"></label>
+      <div class="row2">
+        <label>Your name<input name="name" autocomplete="name" required></label>
+        <label>Phone<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+      </div>
+      <p class="form-err" role="alert" hidden></p>
+      <button class="btn btn-wa" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg><span>Send mill details on WhatsApp</span></button>
+    </form>
+  </div>
+</section>
+
+<!-- ============ EXPORT NOTE ============ -->
+<section class="export section" aria-labelledby="export-title">
+  <div class="export-card reveal">
+    <span class="tag">Coming next</span>
+    <h2 id="export-title">Export and international trade</h2>
+    <p>We trade within India today. We are preparing to move into export and related trading, and we would like to build partnerships early. Importers, buyers and logistics partners are welcome to start a conversation now.</p>
+    <a class="btn btn-ghost-light" href="{{ biz.wa_link }}" data-wa-link data-msg="Hello {{ biz.trade_name }}, I'd like to talk about an export partnership.">Talk about a partnership</a>
+  </div>
+</section>
+
+<!-- ============ CONTACT + BUSINESS DETAILS ============ -->
+<section class="contact section" id="contact" aria-labelledby="contact-title">
+  <div class="section-head reveal">
+    <p class="eyebrow">Contact</p>
+    <h2 id="contact-title">Talk to Aditya Traders.</h2>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-ways reveal">
+      <a class="way" href="{{ biz.wa_link }}" data-wa-link data-msg="Hello {{ biz.trade_name }}, I have a timber requirement."><svg aria-hidden="true"><use href="#i-wa"/></svg><span><b>WhatsApp</b><small>{{ biz.whatsapp }}</small></span></a>
+      <a class="way" href="tel:{{ biz.tel }}"><svg aria-hidden="true"><use href="#i-phone"/></svg><span><b>Call</b><small>{{ biz.phone }}</small></span></a>
+      <a class="way" href="mailto:{{ biz.email }}"><svg aria-hidden="true"><use href="#i-mail"/></svg><span><b>Email</b><small>{{ biz.email }}</small></span></a>
+    </div>
+    <div class="biz reveal">
+      <h3>Business details</h3>
+      <dl>
+        <dt>Legal name</dt><dd>{{ field(biz.legal_name, "Legal name as on GST certificate") }}</dd>
+        <dt>Trade name</dt><dd>{{ biz.trade_name }}</dd>
+        <dt>GSTIN</dt><dd>{{ field(biz.gstin, "GSTIN") }}</dd>
+        <dt>Registered address</dt><dd>{{ field(biz.address, "Registered address as on GST certificate") }}</dd>
+        <dt>Phone</dt><dd>{{ biz.phone }}</dd>
+        <dt>Email</dt><dd>{{ biz.email }}</dd>
+        <dt>Business</dt><dd>{{ biz.nature }}</dd>
+        <dt>Working hours</dt><dd>{{ field(biz.hours, "Working hours") }}</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
