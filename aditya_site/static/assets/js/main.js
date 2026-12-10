@@ -243,15 +243,22 @@ const spins = qa('.spin');
 const stackPlanks = qa('.pk');
 const countN = q('.count-n');
 const routeLine = q('.route-line');
-routeLine.style.strokeDasharray = '680';
+const routeLen = routeLine.getTotalLength();
+routeLine.style.strokeDasharray = String(routeLen);
+const routeTruck = q('.route-truck');
+const trip = { t: 0 }; // 0 = first mill, 1 = North India
+function placeRouteTruck() {
+  const pt = routeLine.getPointAtLength(trip.t * routeLen);
+  routeTruck.setAttribute('transform', `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`);
+}
 
 // Where each stack plank lands on the truck (stack top goes first).
 const BED_X = 600, BED_Y = 325;
 const slots = [[8, 50], [124, 50], [8, 38], [124, 38], [8, 26], [124, 26], [8, 14], [124, 14]];
 const loadOrder = [...stackPlanks].reverse();
 
-const L = { mill: 0, truck: 3600, load: 5600, road: 9000, craft: 15000, end: 21800 };
-const TOTAL = 25000;
+const L = { mill: 0, truck: 5000, load: 7000, road: 10400, craft: 17400, end: 24200 };
+const TOTAL = 27400;
 
 const tl = createTimeline({ autoplay: false, loop: true, defaults: { ease: 'inOut(2)' } });
 // Starting state for every loop.
@@ -260,6 +267,8 @@ tl.set('#sc-mill', { opacity: 1 }, 0)
   .set('#sc-craft', { opacity: 0 }, 0)
   .set('#sc-end', { opacity: 0 }, 0)
   .set(q('.log'), { translateX: 0, opacity: 1 }, 0)
+  .set(qa('.log .bark, .strip'), { translateY: 0, opacity: 1 }, 0)
+  .set(qa('.cut-label'), { opacity: 0 }, 0)
   .set(q('.dust'), { opacity: 1 }, 0)
   .set(stackPlanks, { opacity: 0, translateX: 0, translateY: -24 }, 0)
   .set(q('.count'), { opacity: 0 }, 0)
@@ -267,8 +276,8 @@ tl.set('#sc-mill', { opacity: 1 }, 0)
   .set(q('.truck-load'), { opacity: 0 }, 0)
   .set(qa('.hills-near, .dashes'), { translateX: 0 }, 0)
   .set(q('.hills-far'), { translateX: 0 }, 0)
-  .set(routeLine, { strokeDashoffset: 680 }, 0)
-  .set(q('.route-truck'), { translateX: 0 }, 0)
+  .set(routeLine, { strokeDashoffset: routeLen }, 0)
+  .set(trip, { t: 0 }, 0)
   .set(qa('#sc-craft .bp'), { opacity: 0, translateY: 60 }, 0)
   .set(q('.lid'), { opacity: 0, translateY: 60, rotate: 0 }, 0)
   .set(q('.strut'), { opacity: 0 }, 0)
@@ -278,11 +287,20 @@ tl.set('#sc-mill', { opacity: 1 }, 0)
   .call(() => { countN.textContent = '0'; }, 0)
   .label('mill', L.mill);
 
-// 1. Log goes through the saw, pieces stack up.
-tl.add(q('.log'), { translateX: 300, duration: 3000, ease: 'inOut(1.5)' }, L.mill + 200)
-  .add(q('.log'), { opacity: 0, duration: 400 }, L.mill + 2900)
-  .add(stackPlanks, { opacity: 1, translateY: 0, duration: 360, delay: stagger(320), ease: 'out(3)' }, L.mill + 600)
-  .add(q('.dust'), { opacity: 0, duration: 300 }, L.mill + 3200);
+// 1. The saw takes the bark slabs off the log, then cuts the centre piece into small pieces.
+tl.add(q('.log'), { translateX: 150, duration: 1700, ease: 'inOut(1.5)' }, L.mill + 200)
+  .add(qa('.log-skin, .log ellipse'), { opacity: 0, duration: 300 }, L.mill + 1900)
+  .add(q('.bark-t'), { translateY: -34, opacity: 0, duration: 600, ease: 'in(2)' }, L.mill + 2150)
+  .add(q('.bark-b'), { translateY: 40, opacity: 0, duration: 600, ease: 'in(2)' }, L.mill + 2150)
+  .add(q('.cut-1'), { opacity: 1, duration: 300 }, L.mill + 2000)
+  .add(q('.log'), { translateX: 220, duration: 800 }, L.mill + 2850)
+  .add(q('.cut-1'), { opacity: 0, duration: 250 }, L.mill + 3300)
+  .add(q('.cut-2'), { opacity: 1, duration: 300 }, L.mill + 3500)
+  .add(qa('.strip'), { translateY: (el, i) => [-15, -5, 5, 15][i], duration: 500, ease: 'out(3)' }, L.mill + 3650)
+  .add(qa('.strip'), { opacity: 0, duration: 400 }, L.mill + 4300)
+  .add(stackPlanks, { opacity: 1, translateY: 0, duration: 300, delay: stagger(70), ease: 'out(3)' }, L.mill + 4250)
+  .add(q('.cut-2'), { opacity: 0, duration: 250 }, L.mill + 4750)
+  .add(q('.dust'), { opacity: 0, duration: 300 }, L.mill + 4300);
 
 // 2. Truck arrives at the mill.
 tl.label('truck', L.truck)
@@ -313,8 +331,8 @@ tl.label('road', L.road)
   .add(q('.hills-far'), { translateX: -480, duration: ROAD, ease: 'linear' }, L.road)
   .add(spins, { rotate: '+=2880', duration: ROAD, ease: 'linear' }, L.road)
   .add(q('.truck-body'), { translateY: [0, -3, 0, -2, 0, -3, 0, -2, 0], duration: ROAD, ease: 'linear' }, L.road)
-  .add(routeLine, { strokeDashoffset: 0, duration: ROAD - 600, ease: 'inOut(1.3)' }, L.road + 300)
-  .add(q('.route-truck'), { translateX: 680, duration: ROAD - 600, ease: 'inOut(1.3)' }, L.road + 300);
+  .add(routeLine, { strokeDashoffset: 0, duration: ROAD - 600, ease: 'inOut(1.2)' }, L.road + 300)
+  .add(trip, { t: 1, duration: ROAD - 600, ease: 'inOut(1.2)' }, L.road + 300);
 
 // 5. The wood becomes beds and decor.
 tl.label('craft', L.craft)
@@ -361,7 +379,7 @@ function syncUI() {
   stepAt.forEach((s, i) => { if (t >= s) idx = i; });
   stepBtns.forEach((b, i) => { b.classList.toggle('on', i === idx); b.setAttribute('aria-current', i === idx ? 'step' : 'false'); });
 }
-tl.onUpdate = syncUI;
+tl.onUpdate = () => { placeRouteTruck(); syncUI(); };
 
 function setPlaying(on) {
   if (on) { tl.play(); loops.forEach((a) => a.play()); }
@@ -376,8 +394,9 @@ toggle.addEventListener('click', () => {
 });
 stepBtns.forEach((b, i) => b.addEventListener('click', () => {
   // Jump to the step; when paused, show the finished look of that step.
-  const hold = { mill: 2600, truck: 1900, load: 3200, road: 3000, craft: 3600 }[b.dataset.step];
+  const hold = { mill: 4600, truck: 1900, load: 3200, road: 6600, craft: 4400 }[b.dataset.step];
   tl.seek(userPaused ? stepAt[i] + hold : stepAt[i]);
+  placeRouteTruck();
   syncUI();
 }));
 
@@ -387,7 +406,8 @@ new IntersectionObserver(([e]) => {
 }, { threshold: 0.2 }).observe($('.story-frame'));
 
 if (reduced) {
-  tl.seek(L.craft + 3600);
+  tl.seek(L.craft + 4400);
+  placeRouteTruck();
   setPlaying(false);
   syncUI();
 }
