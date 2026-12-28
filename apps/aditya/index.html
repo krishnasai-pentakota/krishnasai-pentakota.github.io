@@ -407,7 +407,7 @@ ul.why{margin:4px 0 0;padding-left:18px}ul.why li{margin:3px 0;font-size:14px}
 const CFG = window.ADITYA_CONFIG || {};
 const SUPABASE_URL = CFG.url || "https://yqcsmuycditxkhvdfwyz.supabase.co";
 const SUPABASE_KEY = CFG.key || "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlxY3NtdXljZGl0eGtodmRmd3l6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU1MzI3MzcsImV4cCI6MjExMTEwODczN30.qNVM2PJWVsK35nxS8da07YMh4xxrHpu4r2YNFpxSOJU";
-const APP_VERSION = "3.26 (9 Dec 2026)";
+const APP_VERSION = "3.27 (28 Dec 2026)";
 /* The Aditya Traders logo (5 Dec 2026): mark and name only. Its text is drawn as shapes, so it looks the same without fonts. */
 const LORRY_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 150" role="img" aria-label="A 16-tyre lorry loaded with wood"><rect x="0" y="134" width="320" height="16" fill="#E4D9C5"/><rect x="0" y="133" width="320" height="2" fill="#CDBE9F"/><path d="M14 120 V66 Q14 52 28 50 L64 48 Q74 48 76 58 L80 120 Z" fill="#1D3B2A"/><path d="M22 60 Q22 56 27 56 L58 55 Q64 55 65 61 L67 82 L22 82 Z" fill="#CFE3EA"/><circle cx="45" cy="66" r="6" fill="#7A4A2A"/><path d="M36 82 Q36 72 45 72 Q54 72 54 82 Z" fill="#C2652A"/><rect x="64" y="92" width="10" height="4" rx="2" fill="#F3B733"/><rect x="12" y="112" width="296" height="10" rx="3" fill="#2A2A2A"/><rect x="84" y="58" width="222" height="56" rx="3" fill="#2F5D46"/><g stroke="#8A3E14" stroke-width="1.2"><rect x="90" y="40" width="68" height="16" rx="2" fill="#D98A4E"/><rect x="160" y="40" width="68" height="16" rx="2" fill="#C2652A"/><rect x="230" y="40" width="70" height="16" rx="2" fill="#D98A4E"/><rect x="90" y="57" width="52" height="16" rx="2" fill="#C2652A"/><rect x="144" y="57" width="52" height="16" rx="2" fill="#E3A066"/><rect x="198" y="57" width="52" height="16" rx="2" fill="#C2652A"/><rect x="252" y="57" width="48" height="16" rx="2" fill="#D98A4E"/><rect x="90" y="74" width="68" height="16" rx="2" fill="#E3A066"/><rect x="160" y="74" width="68" height="16" rx="2" fill="#D98A4E"/><rect x="230" y="74" width="70" height="16" rx="2" fill="#C2652A"/><rect x="90" y="91" width="52" height="16" rx="2" fill="#D98A4E"/><rect x="144" y="91" width="52" height="16" rx="2" fill="#C2652A"/><rect x="198" y="91" width="52" height="16" rx="2" fill="#E3A066"/><rect x="252" y="91" width="48" height="16" rx="2" fill="#C2652A"/></g><path d="M88 40 V108 M302 40 V108" stroke="#1D3B2A" stroke-width="3"/><path d="M88 66 H302 M88 84 H302" stroke="#F3EEE4" stroke-width="1.5" stroke-dasharray="4 3" opacity=".8"/><g fill="#1F1F1F"><circle cx="36" cy="124" r="11"/><circle cx="64" cy="124" r="11"/><circle cx="130" cy="124" r="11"/><circle cx="156" cy="124" r="11"/><circle cx="226" cy="124" r="11"/><circle cx="252" cy="124" r="11"/><circle cx="278" cy="124" r="11"/><circle cx="104" cy="124" r="11"/></g><g fill="#9A9A9A"><circle cx="36" cy="124" r="4"/><circle cx="64" cy="124" r="4"/><circle cx="104" cy="124" r="4"/><circle cx="130" cy="124" r="4"/><circle cx="156" cy="124" r="4"/><circle cx="226" cy="124" r="4"/><circle cx="252" cy="124" r="4"/><circle cx="278" cy="124" r="4"/></g></svg>';
 const SAWMILL_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 150" role="img" aria-label="A saw mill with people cutting wood"><rect x="0" y="134" width="320" height="16" fill="#E4D9C5"/><rect x="0" y="133" width="320" height="2" fill="#CDBE9F"/><path d="M10 52 L160 14 L310 52 Z" fill="#1D3B2A"/><rect x="18" y="52" width="284" height="6" fill="#2F5D46"/><rect x="24" y="58" width="8" height="76" fill="#2F5D46"/><rect x="288" y="58" width="8" height="76" fill="#2F5D46"/><rect x="32" y="58" width="256" height="76" fill="#F7F2E8"/><g stroke="#8A3E14" stroke-width="1.2"><rect x="232" y="112" width="52" height="7" rx="2" fill="#D98A4E"/><rect x="232" y="104" width="52" height="7" rx="2" fill="#E3A066"/><rect x="232" y="96" width="52" height="7" rx="2" fill="#C2652A"/><rect x="236" y="88" width="44" height="7" rx="2" fill="#D98A4E"/><rect x="232" y="120" width="52" height="7" rx="2" fill="#C2652A"/></g><rect x="78" y="100" width="124" height="8" rx="2" fill="#5B5246"/><rect x="86" y="108" width="8" height="26" fill="#5B5246"/><rect x="186" y="108" width="8" height="26" fill="#5B5246"/><g transform="translate(140 92)"><path fill="#9AA5A8" d="M0-26 L4-20 L10-24 L12-17 L19-18 L18-11 L25-9 L21-3 L26 2 L20 6 L23 12 L16 13 L16 20 L9 18 L6 25 L0 20 L-6 25 L-9 18 L-16 20 L-16 13 L-23 12 L-20 6 L-26 2 L-21-3 L-25-9 L-18-11 L-19-18 L-12-17 L-10-24 L-4-20 Z"/><circle r="5" fill="#5B5246"/></g><rect x="66" y="88" width="62" height="12" rx="6" fill="#C2652A" stroke="#8A3E14" stroke-width="1.2"/><circle cx="72" cy="94" r="4" fill="#E3A066" stroke="#8A3E14"/><rect x="152" y="91" width="40" height="9" rx="2" fill="#E3A066" stroke="#8A3E14" stroke-width="1.2"/><g fill="#C2652A" opacity=".6"><circle cx="152" cy="84" r="1.4"/><circle cx="158" cy="80" r="1.1"/><circle cx="163" cy="86" r="1.3"/><circle cx="149" cy="78" r="1"/></g><g><circle cx="50" cy="70" r="7" fill="#7A4A2A"/><path d="M41 100 Q41 80 50 80 Q59 80 59 100 Z" fill="#1D3B2A"/><path d="M57 86 L70 92" stroke="#7A4A2A" stroke-width="4" stroke-linecap="round"/><rect x="43" y="100" width="5" height="34" fill="#3A3A3A"/><rect x="52" y="100" width="5" height="34" fill="#3A3A3A"/><path d="M42 66 Q50 58 58 66 Z" fill="#F3B733"/></g><g><circle cx="214" cy="72" r="7" fill="#7A4A2A"/><path d="M205 102 Q205 82 214 82 Q223 82 223 102 Z" fill="#C2652A"/><path d="M206 88 L193 94" stroke="#7A4A2A" stroke-width="4" stroke-linecap="round"/><rect x="207" y="102" width="5" height="32" fill="#3A3A3A"/><rect x="216" y="102" width="5" height="32" fill="#3A3A3A"/><path d="M206 68 Q214 60 222 68 Z" fill="#F3B733"/></g></svg>';
@@ -653,7 +653,7 @@ function setNet(){
 }
 window.addEventListener("online", () => { setNet(); if (S.me && S.me.active) refresh(); });
 window.addEventListener("offline", setNet);
-document.addEventListener("visibilitychange", () => { if (!document.hidden && S.me && S.me.active) { refresh(true); checkVersion(); } });
+document.addEventListener("visibilitychange", () => { if (!document.hidden && S.me && S.me.active) { refresh(true); checkVersion(); vehTick(); } });
 $("backBtn").onclick = () => { if (history.length > 1) history.back(); else location.hash = "#/"; };
 
 /* =====================================================================
@@ -663,6 +663,7 @@ $("backBtn").onclick = () => { if (history.length > 1) history.back(); else loca
    the other phone out. And always: if the server cannot be reached, or an old session can no longer be refreshed,
    supabase-js keeps the session; so the saved session is removed here too and the page starts again at the login. */
 async function signOutNow(btn){
+  await pushOff();
   if (btn) { btn.disabled = true; btn.textContent = "Signing out…"; }
   try { lsSet(cacheKey(), null); } catch(e) {}
   try { await Promise.race([sb.auth.signOut({scope:"local"}), new Promise(r => setTimeout(r, 4000))]); } catch(e) { /* not reachable: forget it on this phone anyway */ }
@@ -839,7 +840,7 @@ async function loadMasters(){
     const [mills, parties, ppl, sets, woods, cats] = await Promise.all([
       fetchMills(),
       isOffice() ? q(sb.from("parties").select("*").order("name")) : Promise.resolve([]),
-      q(sb.from("profiles").select("id,full_name,email,phone,role,active,created_at,perm_plan,perm_finance,perm_expenses,perm_people,perm_rates,perm_mill,perm_mill_att,mill_unit_id").order("created_at")),
+      q(sb.from("profiles").select("*").order("created_at")),
       q(sb.from("app_settings").select("*")),
       q(sb.from("wood_types").select("*").order("sort").order("name")),
       canSeeExp() ? q(sb.from("expense_categories").select("*").order("sort").order("name")) : Promise.resolve([])
@@ -891,6 +892,7 @@ async function route(soft){
   if ((m = h.match(/^#\/m\/u\/(\d+)\/sup\/(\d+)$/))) return renderMillSupplier(Number(m[1]), Number(m[2]));
   if ((m = h.match(/^#\/m\/u\/(\d+)\/cash$/))) return renderMillCash(Number(m[1]));
   if ((m = h.match(/^#\/m\/u\/(\d+)\/pl$/))) return canSeeMillPL() ? renderMillPL(Number(m[1])) : (location.hash = mbHref(m[1]));
+  if (h === "#/m/workers") return can("mill_att") ? renderWorkers() : (location.hash = "#/m");
   if (h === "#/m/att") return can("mill_att") ? renderMillSheet() : (location.hash = "#/m");
   if (h === "#/m/veh") return seesVehicles() ? renderVehicles() : (location.hash = "#/m");
   if ((m = h.match(/^#\/m\/veh\/(\d+)$/))) return seesVehicles() ? renderVehicle(Number(m[1])) : (location.hash = "#/m");
@@ -910,6 +912,8 @@ async function route(soft){
   if (h === "#/updates") return seesHistory() ? renderUpdates() : (location.hash = "#/");
   if (h === "#/mills") return renderMills();
   if ((m = h.match(/^#\/mill\/(\d+)$/))) return isOffice() ? renderMillHistory(Number(m[1])) : (location.hash = "#/mills");
+  if (h === "#/vehicles") return renderVehicleBoard();
+  if (h === "#/road") return isOffice() ? renderRoad() : (location.hash = "#/");
   if (h === "#/parties") return isAdmin() ? renderParties() : (location.hash = "#/mills");
   if ((m = h.match(/^#\/party\/(buyer|mill|transporter)\/(\d+)$/))) return isAdmin() ? renderParty(m[1], Number(m[2])) : (location.hash = "#/");
   if ((m = h.match(/^#\/ledger\/(buyer|mill|transporter)\/(\d+)$/))) return isAdmin() ? renderLedger(m[1], Number(m[2])) : (location.hash = "#/");
@@ -979,13 +983,13 @@ async function renderHome(){
   let h = "";
   if (!isOffice()) {
     const ul = L.filter(l => l.truck_stage === "under_loading"), ld = L.filter(l => shownStage(l.truck_stage) === "loaded");
-    h += appSwitch() + installBanner() + `<div id="attCard"></div><a class="btn acc block big" href="#/register" style="margin-bottom:14px">+ Add Truck</a>
+    h += appSwitch() + installBanner() + `<div id="vehCard"></div><div id="attCard"></div><a class="btn acc block big" href="#/register" style="margin-bottom:14px">+ Add Truck</a>
       <div class="sect"><h3>Under loading</h3><span class="small mut">${ul.length}</span></div>${ul.length ? `<div class="lgrid">${ul.map(loadCard).join("")}</div>` : `<div class="empty">No truck is loading now.</div>`}
       <div class="sect" style="margin-top:14px"><h3>Loaded</h3><span class="small mut">last ${STAFF_DAYS} days · ${ld.length}</span></div>${ld.length ? `<div class="lgrid">${ld.map(loadCard).join("")}</div>` : `<div class="empty">No loaded trucks in the last ${STAFF_DAYS} days.</div>`}
       <footer>Version ${APP_VERSION}${S.loadedAt ? " · updated " + esc(dShort(S.loadedAt)) : ""}</footer>`;
     $("app").innerHTML = h; wireSwitch();
     document.querySelectorAll("[data-load]").forEach(b => b.onclick = () => { location.hash = "#/load/" + b.dataset.load; });
-    homeAttCard();
+    homeAttCard(); vehTick(true);
     return;
   }
   // Quick actions: only what this person may use.
@@ -995,14 +999,16 @@ async function renderHome(){
   qa.push(qaItem("#/loads", "list", "Loads", "#3a6ea5"));
   if (seesHistory()) qa.push(qaItem("#/updates", "chat", "Updates", "#7a4fb0"));
   if (canSeeExp()) qa.push(qaItem("#/expenses", "fuel", "Expenses", "#c2410c"));
-  if (can("finance")) qa.push(qaItem("#/parties", "rupee", "Parties", "#0f766e"));
+  if (can("finance")) qa.push(qaItem("#/parties", "rupee", "Find a client", "#0f766e"));
   if (canSeeRates()) qa.push(qaItem("#/rates", "rate", "Sawmill rates", "#a16207"));
   qa.push(qaItem("#/mills", "mill", "Mills", "#6d4220"));
   qa.push(qaItem("#/export", "sheet", "Excel", "#15803d"));
   if (can("people")) qa.push(qaItem("#/team", "people", "Team", "#475467"));
-  h += appSwitch() + installBanner() + `<div id="pwHelp"></div><div class="homegrid"><div class="hmain"><div class="qa" aria-label="Quick actions">${qa.join("")}</div><div id="attCard"></div>`;
-  const pending = can("people") ? Object.values(S.people).filter(p => !p.active).length : 0;
+  h += appSwitch() + installBanner() + `<div id="pwHelp"></div><div class="homegrid"><div class="hmain"><div class="qa" aria-label="Quick actions">${qa.join("")}</div><div id="vehCard"></div><div id="attCard"></div>`;
+  const pending = can("people") ? Object.values(S.people).filter(p => !p.active && !p.deleted_at).length : 0;
   if (pending) h += `<div class="banner amber"><span class="grow">${pending} ${pending === 1 ? "person is" : "people are"} waiting for approval.</span><a class="btn sm" href="#/team">Open team</a></div>`;
+  const late = L.filter(roadLate).length;
+  if (late) h += `<div class="banner amber"><span class="grow"><b>${late} truck${late > 1 ? "s" : ""}</b> left more than ${ROAD_DAYS} days ago and ${late > 1 ? "are" : "is"} not marked Delivered.</span><a class="btn sm" href="#/road">Clear</a></div>`;
   if (toCheck.length) h += `<div class="banner red"><span class="grow"><b>${toCheck.length} load${toCheck.length > 1 ? "s" : ""} to check</b>${edited ? ` · ${edited} changed since you last looked` : ""}</span><button class="btn sm" data-goto="check">Show</button></div>`;
   if (noPhoto || noSlip) h += `<div class="banner amber"><span class="grow"><b>Pending documents:</b> ${noPhoto ? `${noPhoto} truck${noPhoto > 1 ? "s" : ""} without the driver photo` : ""}${noPhoto && noSlip ? " · " : ""}${noSlip ? `${noSlip} sawmill${noSlip > 1 ? "s" : ""} without a weigh slip` : ""}</span><button class="btn sm" data-goto="docs">Show</button></div>`;
   h += `<div class="sect"><h3>Loads by stage</h3><span class="small mut">${L.length} total</span></div>
@@ -1035,7 +1041,7 @@ async function renderHome(){
   $("app").innerHTML = h; wireSwitch(); fillPwHelp();
   document.querySelectorAll("[data-goto]").forEach(b => b.onclick = () => { S.filter = b.dataset.goto; location.hash = "#/loads"; });
   wireUpSearch("homeSearch");
-  homeAttCard();
+  homeAttCard(); vehTick(true);
   if (seesHistory()) try {
     const acts = await q(sb.from("activity").select("*").eq("major", true).order("at", {ascending:false}).limit(12));
     const ctx = await feedCtx(acts);
@@ -1338,7 +1344,7 @@ async function renderLoad(id, opt = {}){
     const v = sure ? {} : await sheet({title: target === "completed" ? "Complete " + L.load_no : doneStaff ? "Change stage to Loaded · " + L.load_no : "Move to " + STAGE[target], intro: target === "completed" ? "The last step: you approve the load as complete." : doneStaff ? "The truck moves to <b>Loaded</b>. Then WhatsApp opens with the message to the owner ready: tap Send." : `From <b>${esc(STAGE[L.truck_stage])}</b> to <b>${esc(STAGE[target])}</b>.`, fields: target === "completed" ? [noteField()] : [], ok: target === "completed" ? "Complete" : doneStaff ? "Change to Loaded" : "Move"});
     if (!v) return;
     const was = L.truck_stage;
-    try { if (target === "loaded") await finishItems(); await q(sb.from("loads").update(stageRec(target, v)).eq("id", id)); toast("Stage updated."); reload(); }
+    try { if (target === "loaded") await finishItems(); await q(sb.from("loads").update(stageRec(target, v)).eq("id", id)); toast("Stage updated."); reload(); vehTick(true); }
     catch(e) { return toast(errText(e), true); }
     if (target === "loaded") loadedAlert(L, was, allocs, lines);
   };
@@ -1357,7 +1363,7 @@ async function renderLoad(id, opt = {}){
     if (needsPhoto(v.stage)) return blockPhoto();
     if (v.stage === "loaded" && slipRequired()) { const miss = allocs.filter(a => !slipOf(a)); if (miss.length) return toast("Upload the weigh slip for: " + miss.map(a => a.sawmill_name).join(", "), true); }
     const was = L.truck_stage;
-    try { if (["loaded","in_transit","delivered"].includes(v.stage)) await finishItems(); await q(sb.from("loads").update(stageRec(v.stage, v)).eq("id", id)); toast("Stage updated."); reload(); } catch(e) { return toast(errText(e), true); }
+    try { if (["loaded","in_transit","delivered"].includes(v.stage)) await finishItems(); await q(sb.from("loads").update(stageRec(v.stage, v)).eq("id", id)); toast("Stage updated."); reload(); vehTick(true); } catch(e) { return toast(errText(e), true); }
     if (v.stage === "loaded") loadedAlert(L, was, allocs, lines);
   };
   // documents
@@ -2202,7 +2208,8 @@ function loadedAlertText(L, allocs, lines){
 }
 function ownerWaNumbers(){
   return Object.values(S.people || {}).filter(p => p.role === "owner" && p.active && String(p.phone || "").replace(/\D/g, "").length >= 10)
-    .map(p => ({name: p.full_name || "Owner", num: (d => d.length === 10 ? "91" + d : d)(String(p.phone).replace(/\D/g, "").replace(/^0+/, ""))}));
+    .map(p => ({name: p.full_name || "Owner", num: (d => d.length === 10 ? "91" + d : d)(String(p.phone).replace(/\D/g, "").replace(/^0+/, ""))}))
+    .filter((o, i, all) => all.findIndex(x => x.num === o.num) === i);   // two logins with one phone: one button
 }
 async function loadedAlert(L, was, allocs, lines){
   if (!ALERT_FROM.includes(was)) return;            // not the first time it reaches Loaded
@@ -2333,7 +2340,7 @@ async function renderLoadForm(id, register){
         if (picked.licence) await uploadFile(newId, picked.licence, "Driving licence");
         if (picked.cbook) await uploadFile(newId, picked.cbook, "C-Book / RC");
       }
-      toast("Saved."); history.replaceState(null, "", "#/load/" + newId); loadLoads(true); renderLoad(newId);
+      toast("Saved."); history.replaceState(null, "", "#/load/" + newId); loadLoads(true); renderLoad(newId); vehTick(true);
     } catch(e) { toast(errText(e), true); b.disabled = false; b.textContent = id ? "Save changes" : register ? "Save and continue" : "Save load"; }
   };
 }
@@ -2512,49 +2519,110 @@ async function renderMillHistory(mid){
   $("mhTo").onchange = () => { S.millTo = $("mhTo").value; renderMillHistory(mid); };
   const all = $("mhAll"); if (all) all.onclick = () => { S.millFrom = S.millTo = ""; renderMillHistory(mid); };
 }
+/* All rows of a query, 1,000 at a time (the server never sends more than that in one answer). */
+async function qAll(make){ const out = []; for (let i = 0; ; i += 1000) { const r = await q(make().range(i, i + 999)); out.push(...r); if (r.length < 1000) return out; } }
+const PARTY_KIND = {buyer:"Buyer", mill:"Sawmill", transporter:"Transporter"};
+/* Parties. Find a client (28 Dec 2026): one box searches buyers, sawmills and transporters together by name, city, phone or GSTIN. */
 async function renderParties(){
   chrome("Parties", {nav:"parties"});
   $("app").innerHTML = `<div class="empty">Loading…</div>`;
   let bal = [];
   try { bal = await q(sb.from("v_balances").select("*")); } catch(e) { $("app").innerHTML = `<div class="empty">${esc(errText(e))}</div>`; return; }
   if (here() !== "#/parties") return;
-  const tab = S.partyTab || "buyer";
-  const rows = bal.filter(b => b.party_kind === tab).map(b => ({...b, bal: Number(b.total_due) - Number(b.total_paid)})).sort((a, b) => b.bal - a.bal);
-  const total = rows.reduce((a, b) => a + b.bal, 0);
   const label = {buyer:"Buyers · to collect", mill:"Mills · to pay", transporter:"Transporters · to pay"};
-  $("app").innerHTML = `<div class="chips">${Object.entries(label).map(([k, l]) => `<button class="chip" data-tab="${k}" aria-pressed="${tab === k}">${esc(l)}</button>`).join("")}</div>
+  bal = bal.map(b => { const p = b.party_id ? S.parties.find(x => x.id === b.party_id) || {} : S.sawmills.find(x => x.id === b.sawmill_id) || {};
+    const ls = b.party_kind === "buyer" ? S.loads.filter(l => l.party_id === b.party_id && l.truck_stage !== "cancelled") : [];
+    return {...b, bal: Number(b.total_due) - Number(b.total_paid), last: ls.map(l => l.load_date).sort().pop(), trucks: ls.length,
+      find: [b.name, b.place, p.state, p.area, p.contact_name, p.gstin, b.phone, tenDigits(b.phone)].filter(Boolean).join(" ").toLowerCase()}; });
+  const row = (b, all) => `<a class="loadc" href="#/party/${b.party_kind}/${b.party_id || b.sawmill_id}"><div class="t1"><span class="no grow">${esc(b.name)}</span>${all ? `<span class="pill">${PARTY_KIND[b.party_kind]}</span>` : ""}<b class="num" style="color:${b.bal > 0 ? "var(--red)" : "var(--green)"}">${inr(b.bal)}</b></div>
+      <div class="t2">${esc([b.place, b.party_kind === "buyer" ? (b.trucks ? b.trucks + (b.trucks > 1 ? " loads" : " load") + ", last " + dDay(b.last) : "no loads yet") : "", b.party_kind !== "buyer" && Number(b.bills) ? b.bills + " loads" : "", b.party_kind === "buyer" && Number(b.bills) ? b.bills + (Number(b.bills) > 1 ? " bills" : " bill") : "", b.oldest_due ? "oldest due " + dDay(b.oldest_due) : ""].filter(Boolean).join(" · "))}</div></a>`;
+  $("app").innerHTML = `<input class="search" id="partySearch" type="search" placeholder="Find a client: name, city, phone or GSTIN" value="${esc(S.partyQ || "")}" aria-label="Find a client" autocomplete="off"><div id="partyBody"></div>`;
+  const draw = () => {
+    const qq = (S.partyQ || "").trim().toLowerCase(), box = $("partyBody"), words = qq.split(/\s+/).filter(Boolean);
+    if (words.length) {
+      const hit = bal.filter(b => words.every(w => b.find.includes(w))).sort((a, b) => ["buyer","mill","transporter"].indexOf(a.party_kind) - ["buyer","mill","transporter"].indexOf(b.party_kind) || a.name.localeCompare(b.name));
+      box.innerHTML = `<p class="small mut" style="margin:0 0 8px">${hit.length} found in buyers, sawmills and transporters</p>` + (hit.map(b => row(b, true)).join("") || `<div class="empty">Nobody matches "${esc(S.partyQ.trim())}". Try a shorter part of the name.</div>`);
+      return;
+    }
+    const tab = S.partyTab || "buyer", rows = bal.filter(b => b.party_kind === tab).sort((a, b) => b.bal - a.bal), total = rows.reduce((a, b) => a + b.bal, 0);
+    box.innerHTML = `<div class="chips">${Object.entries(label).map(([k, l]) => `<button class="chip" data-tab="${k}" aria-pressed="${tab === k}">${esc(l)}</button>`).join("")}</div>
     <div class="card"><div class="row"><span class="grow mut">${esc(label[tab])}</span><b class="num" style="font-size:20px">${inr(total)}</b></div></div>
-    ${rows.map(b => `<a class="loadc" href="#/party/${tab}/${b.party_id || b.sawmill_id}"><div class="t1"><span class="no grow">${esc(b.name)}</span><b class="num" style="color:${b.bal > 0 ? "var(--red)" : "var(--green)"}">${inr(b.bal)}</b></div>
-      <div class="t2">${esc(b.place || "")}${b.bills ? " · " + b.bills + (tab === "buyer" ? " bills" : " loads") : ""}${b.oldest_due ? " · oldest due " + esc(dDay(b.oldest_due)) : ""}</div></a>`).join("") || `<div class="empty">Nothing here yet.</div>`}
+    ${rows.map(b => row(b)).join("") || `<div class="empty">Nothing here yet.</div>`}
     <div class="row"><a class="btn block" id="dayPayBtn" href="#/daypay">Enter a day's payments</a></div>
     <div class="row">${tab === "mill" ? `<a class="btn block" href="#/mills">Manage mills</a>` : `<button class="btn pri block" id="addParty">+ Add ${tab === "buyer" ? "buyer" : "transporter"}</button>`}</div>`;
-  document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { S.partyTab = b.dataset.tab; renderParties(); });
-  const ap = $("addParty"); if (ap) ap.onclick = async () => { if (await partyForm(tab, null)) renderParties(); };
+    box.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { S.partyTab = b.dataset.tab; draw(); });
+    const ap = $("addParty"); if (ap) ap.onclick = async () => { if (await partyForm(tab, null)) renderParties(); };
+  };
+  $("partySearch").oninput = e => { S.partyQ = e.target.value; draw(); };
+  draw();
 }
+/* Everything about one client on one page (28 Dec 2026): every load with its date, truck, wood and money, and every payment.
+   A rate or bill that was never entered says so; it is never shown as ₹0. */
 async function renderParty(kind, pid){
-  const h0 = here();
+  const h0 = here(), buyer = kind === "buyer", mill = kind === "mill";
   chrome("Party", {back:true, nav:"parties"});
   $("app").innerHTML = `<div class="empty">Loading…</div>`;
+  let bal, pays, loads = [], lines = [], frs = [];
   try {
-    const bal = (await q(sb.from("v_balances").select("*").eq("party_kind", kind).eq(kind === "mill" ? "sawmill_id" : "party_id", pid)))[0];
-    const pays = await q(sb.from("payments").select("*").eq("party_kind", kind).eq(kind === "mill" ? "sawmill_id" : "party_id", pid).order("paid_on", {ascending:false}));
-    let loads = [];
-    if (kind === "mill") { const ls = await q(sb.from("v_lines").select("*").eq("sawmill_id", pid).order("id", {ascending:false})); loads = ls; }
-    else loads = S.loads.filter(l => (kind === "buyer" ? l.party_id : l.transporter_id) === pid);
-    if (here() !== h0) return;
-    const P = kind === "mill" ? S.sawmills.find(m => m.id === pid) : S.parties.find(p => p.id === pid);
-    if (!P || !bal) { $("app").innerHTML = `<div class="empty">Not found.</div>`; return; }
-    chrome(P.name, {back:true, nav:"parties", sub: kind === "buyer" ? "Buyer" : kind === "mill" ? "Mill" : "Transporter"});
-    const due = Number(bal.total_due) - Number(bal.total_paid);
-    const phone = (P.phone || "").replace(/\D/g, "").slice(-10);
-    const remind = `Namaskaram ${P.name}, from Aditya Traders. Balance as on ${dDay(today())}: ${inr(due)}. Please arrange payment. Thank you.`;
-    $("app").innerHTML = `<div class="card"><div class="tiles" style="margin:0"><div class="tile"><div class="n num" style="font-size:20px">${inr(bal.total_due)}</div><div class="l">${kind === "buyer" ? "Billed" : kind === "mill" ? "Purchases" : "Freight"}</div></div><div class="tile"><div class="n num" style="font-size:20px">${inr(bal.total_paid)}</div><div class="l">${kind === "buyer" ? "Received" : "Paid"}</div></div><div class="tile ${due > 0 ? "alert" : ""}"><div class="n num" style="font-size:20px">${inr(due)}</div><div class="l">${kind === "buyer" ? "To collect" : "To pay"}</div></div></div>
-      <div class="row" style="margin-top:12px"><button class="btn pri" id="payP">+ Record payment</button>${kind === "buyer" && phone && due > 0 ? `<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/91${phone}?text=${encodeURIComponent(remind)}">Send reminder</a>` : ""}${phone ? `<a class="btn" href="tel:${phone}">Call</a>` : ""}<a class="btn" id="ledgerP" href="#/ledger/${kind}/${pid}">Ledger</a><button class="btn" id="editP">Edit details</button></div></div>
-      <div class="card"><div class="sect"><h3>${kind === "mill" ? "Loads from this mill" : "Loads"}</h3>${kind === "mill" ? `<a class="small" href="#/mill/${pid}">By date →</a>` : ""}</div>${loads.length ? `<table class="t">${kind === "mill" ? loads.map(l => `<tr><td><a href="#/load/${l.load_id}">${esc((S.loads.find(x => x.id === l.load_id) || {}).load_no || "Load")}</a><div class="tiny mut">${esc(l.wood_type)} · ${esc(qty(l.quantity, l.unit))}${l.rate != null ? " @ " + inr(l.rate) : ""}${l.gst_mode && l.gst_mode !== "none" ? " + " + esc(gstWord(l.gst_mode, l.gst_rate)) : ""}</div></td><td class="r num">${inr(l.amount_with_gst ?? l.amount)}</td></tr>`).join("") : loads.map(l => `<tr><td><a href="#/load/${l.id}">${esc(l.load_no)}</a> ${billPill(l.bill_stage)}<div class="tiny mut">${esc(dDay(l.load_date))}${l.invoice_no ? " · " + esc(l.invoice_no) : ""}${l.due_date ? " · due " + esc(dDay(l.due_date)) : ""}</div></td><td class="r num">${kind === "buyer" ? inr(l.invoice_total) : inr(l.freight_total)}</td></tr>`).join("")}</table>` : `<p class="mut small">No loads yet.</p>`}</div>
-      <div class="card"><h3>Payments</h3>${pays.length ? `<table class="t">${pays.map(p => `<tr><td>${esc(dDay(p.paid_on))}<div class="tiny mut">${kind === "transporter" ? (p.paid_by === "party" ? "<b>Paid by party</b> · " : "Paid by Aditya Traders · ") : ""}${esc(MODES[p.mode])}${p.reference ? " · " + esc(p.reference) : ""}${p.note ? " · " + esc(p.note) : ""}</div></td><td class="r num">${inr(p.amount)}</td></tr>`).join("")}</table>` : `<p class="mut small">No payments yet.</p>`}</div>`;
-    $("payP").onclick = () => payForm({kind, partyId: kind === "mill" ? null : pid, sawmillId: kind === "mill" ? pid : null}, null, () => renderParty(kind, pid));
-    $("editP").onclick = async () => { const r = kind === "mill" ? await millForm(P) : await partyForm(kind, P); if (r) renderParty(kind, pid); };
-  } catch(e) { $("app").innerHTML = `<div class="empty">${esc(errText(e))}</div>`; }
+    const col = mill ? "sawmill_id" : "party_id";
+    [bal, pays] = await Promise.all([q(sb.from("v_balances").select("*").eq("party_kind", kind).eq(col, pid)).then(r => r[0]),
+      qAll(() => sb.from("payments").select("*").eq("party_kind", kind).eq(col, pid).order("paid_on", {ascending:false}).order("id", {ascending:false}))]);
+    const byIds = async (make, ids) => { const out = []; for (let i = 0; i < ids.length; i += 100) out.push(...await qAll(() => make().in(make === getLoads ? "id" : "load_id", ids.slice(i, i + 100)).order("id"))); return out; };
+    const getLoads = () => sb.from("v_loads").select("*"), getLines = () => sb.from("v_lines").select("*");
+    if (mill) { lines = await qAll(() => getLines().eq("sawmill_id", pid).order("id")); loads = await byIds(getLoads, [...new Set(lines.map(x => x.load_id))]); }
+    else { loads = await qAll(() => getLoads().eq(buyer ? "party_id" : "transporter_id", pid).order("id")); lines = await byIds(getLines, loads.map(l => l.id)); }
+  } catch(e) { if (here() === h0) $("app").innerHTML = `<div class="empty">${esc(errText(e))}</div>`; return; }
+  if (here() !== h0) return;
+  const P = mill ? S.sawmills.find(m => m.id === pid) : S.parties.find(p => p.id === pid);
+  if (!P || !bal) { $("app").innerHTML = `<div class="empty">Not found.</div>`; return; }
+  chrome(P.name, {back:true, nav:"parties", sub: [PARTY_KIND[kind], mill ? P.place : P.city].filter(Boolean).join(" · ")});
+  loads = loads.filter(l => l.truck_stage !== "cancelled" || l.invoice_no).sort((a, b) => String(b.load_date).localeCompare(String(a.load_date)) || b.id - a.id);
+  const due = Number(bal.total_due) - Number(bal.total_paid), phone = tenDigits(P.phone);
+  const remind = `Namaskaram ${P.name}, from Aditya Traders. Balance as on ${dDay(today())}: ${inr(due)}. Please arrange payment. Thank you.`;
+  const from = S.cliFrom || "", to = S.cliTo || "", inD = d => (!from || String(d || "") >= from) && (!to || String(d || "") <= to), dated = !!(from || to);
+  const L = loads.filter(l => inD(l.load_date)), PY = pays.filter(p => inD(p.paid_on)), its = id => lines.filter(x => x.load_id === id);
+  /* what this load is worth to this party; null = not entered yet */
+  const amt = l => { if (buyer) return l.invoice_total == null ? null : Number(l.invoice_total); if (!mill) return Number(l.freight_total) ? Number(l.freight_total) : null;
+    const pr = its(l.id).filter(x => x.amount_with_gst != null); return pr.length ? pr.reduce((a, x) => a + Number(x.amount_with_gst), 0) : null; };
+  const part = l => mill && its(l.id).some(x => x.rate == null) && amt(l) != null;
+  const missing = buyer ? "Not billed yet" : mill ? "Rate not entered" : "Freight not entered";
+  const paidOn = id => pays.filter(p => p.load_id === id).reduce((a, p) => a + Number(p.amount), 0);
+  const woods = {}; L.forEach(l => its(l.id).forEach(x => { const k = x.wood_type + "|" + x.unit; woods[k] = (woods[k] || 0) + Number(x.quantity || 0); }));
+  const owedW = buyer ? "Billed" : mill ? "Purchases" : "Freight", paidW = buyer ? "Received" : "Paid", noAmt = L.filter(l => amt(l) == null).length, some = L.filter(part).length;
+  const sum = L.reduce((a, l) => a + (amt(l) || 0), 0), got = PY.reduce((a, p) => a + Number(p.amount), 0);
+  const tile = (v, l, cls = "") => `<div class="tile ${cls}"><div class="n num" style="font-size:20px">${v}</div><div class="l">${l}</div></div>`;
+  const woodTxt = x => `${esc(x.wood_type)}${x.size_grade ? " · " + esc(GRADES[x.size_grade] || x.size_grade) : ""}${mill ? "" : `<span class="mut"> · ${esc(x.sawmill_name)}</span>`}`;
+  const card = l => { const a = amt(l), pd = paidOn(l.id);
+    return `<a class="loadc" href="#/load/${l.id}" data-cl="${l.id}"><div class="t1"><span class="no">${esc(dDay(l.load_date))}</span>${l.vehicle_no ? `<span class="veh">${esc(l.vehicle_no)}</span>` : ""}<span class="grow"></span>${stagePill(l.truck_stage)}</div>
+      <div class="t2">${esc([l.load_no, l.driver_name, mill || !buyer ? l.party_name : l.destination, buyer && l.invoice_no ? "Bill " + l.invoice_no : "", buyer && l.due_date ? "due " + dDay(l.due_date) : ""].filter(Boolean).join(" · "))}</div>
+      ${its(l.id).length ? `<table class="t" style="margin-top:6px">${its(l.id).map(x => `<tr><td>${woodTxt(x)}${mill ? `<div class="tiny mut">${x.rate != null ? inr(x.rate) + " per " + esc(x.unit) : "Rate not entered"}</div>` : ""}</td><td class="r num">${esc(qty(x.quantity, x.unit))}</td></tr>`).join("")}</table>` : `<div class="small mut">No wood items.</div>`}
+      <div class="tot" style="margin-top:6px"><span>${buyer ? "Sale" : mill ? "Purchase" : "Freight"}</span>${a == null ? `<span class="na-pill">${missing}</span>` : `<b class="num">${inr(a)}</b>`}</div>${part(l) ? `<div class="tiny" style="color:var(--red)">Some items have no rate yet</div>` : ""}
+      ${a != null || pd ? `<div class="tot"><span>${paidW} for this load</span><span class="num">${inr(pd)}</span></div>` : ""}</a>`; };
+  $("app").innerHTML = `<div class="card"><div class="tiles" style="margin:0">${tile(inr(bal.total_due), owedW)}${tile(inr(bal.total_paid), paidW)}${tile(inr(due), due < 0 ? "Advance" : buyer ? "To collect" : "To pay", due > 0 ? "alert" : "")}</div>
+      <p class="small mut" style="margin:10px 0 0">${loads.length ? `${loads.length} load${loads.length > 1 ? "s" : ""} from <b>${esc(dDay(loads[loads.length - 1].load_date))}</b> to <b>${esc(dDay(loads[0].load_date))}</b>` : "No loads yet"}${bal.oldest_due ? " · oldest due " + esc(dDay(bal.oldest_due)) : ""}</p>
+      ${P.phone || P.gstin || P.contact_name ? `<p class="small" style="margin:4px 0 0">${esc([P.contact_name, P.phone, P.gstin ? "GSTIN " + P.gstin : ""].filter(Boolean).join(" · "))}</p>` : `<p class="small" style="margin:4px 0 0;color:var(--red)">No phone number saved. Tap Edit details.</p>`}
+      <div class="row" style="margin-top:12px"><button class="btn pri" id="payP">+ Record payment</button>${buyer && phone && due > 0 ? `<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/91${phone}?text=${encodeURIComponent(remind)}">Send reminder</a>` : ""}${phone ? `<a class="btn" href="tel:${phone}">Call</a>` : ""}<a class="btn" id="ledgerP" href="#/ledger/${kind}/${pid}">Ledger</a><button class="btn" id="cliXlsx">Excel</button><button class="btn" id="editP">Edit details</button></div></div>
+    <div class="card"><div class="two"><label class="f" style="margin:0"><span>From</span><input class="in" type="date" id="cliFrom" value="${esc(from)}"></label><label class="f" style="margin:0"><span>To</span><input class="in" type="date" id="cliTo" value="${esc(to)}"></label></div>
+      <div id="cliSum" class="small" style="margin-top:8px"><b>${L.length} load${L.length === 1 ? "" : "s"}</b>${dated ? " in these dates" : ""} · ${owedW} <b class="num">${inr(sum)}</b> · ${paidW} <b class="num">${inr(got)}</b>${dated ? ` · <button class="linkbtn" id="cliAll">Show all dates</button>` : ""}
+      ${Object.keys(woods).length ? `<div class="mut" style="margin-top:4px">${Object.entries(woods).map(([k, v]) => esc(k.split("|")[0] + " " + qty(v, k.split("|")[1]))).join(" · ")}</div>` : ""}
+      ${noAmt || some ? `<div style="color:var(--red);margin-top:4px">${[noAmt ? noAmt + (noAmt > 1 ? " loads: " : " load: ") + missing.toLowerCase() : "", some ? some + " with some rates missing" : ""].filter(Boolean).join(" · ")}. The totals above leave them out.</div>` : ""}</div></div>
+    <div class="sect"><h3>${mill ? "Loads from this mill" : "Loads"}</h3>${mill ? `<a class="small" href="#/mill/${pid}">Weigh slips by date →</a>` : ""}</div>
+    ${L.length ? `<div class="lgrid">${L.map(card).join("")}</div>` : `<div class="empty">${loads.length ? "No loads in these dates." : "No loads yet."}</div>`}
+    <div class="card"><h3>Payments</h3>${PY.length ? `<table class="t" id="cliPays">${PY.map(p => `<tr><td>${esc(dDay(p.paid_on))}<div class="tiny mut">${kind === "transporter" ? (p.paid_by === "party" ? "<b>Paid by party</b> · " : "Paid by Aditya Traders · ") : ""}${esc(MODES[p.mode])}${p.load_id ? " · for " + esc((loads.find(l => l.id === p.load_id) || {}).load_no || "a load") : ""}${p.reference ? " · " + esc(p.reference) : ""}${p.note ? " · " + esc(p.note) : ""}</div></td><td class="r num">${inr(p.amount)}</td></tr>`).join("")}</table>` : `<p class="mut small">${pays.length ? "No payments in these dates." : "No payments entered yet."}</p>`}</div>`;
+  const again = () => renderParty(kind, pid);
+  $("cliFrom").onchange = () => { S.cliFrom = $("cliFrom").value; again(); };
+  $("cliTo").onchange = () => { S.cliTo = $("cliTo").value; again(); };
+  if ($("cliAll")) $("cliAll").onclick = () => { S.cliFrom = S.cliTo = ""; again(); };
+  $("payP").onclick = () => payForm({kind, partyId: mill ? null : pid, sawmillId: mill ? pid : null}, null, again);
+  $("editP").onclick = async () => { const r = mill ? await millForm(P) : await partyForm(kind, P); if (r) again(); };
+  xlBtn("cliXlsx", async () => {
+    const wb = await xlBook(), sub = PARTY_KIND[kind] + (dated ? " · " + (from ? dDay(from) : "start") + " to " + (to ? dDay(to) : dDay(today())) : " · all dates");
+    xlRows(wb, "Loads", P.name + " · loads", L.map(l => ({"Date": l.load_date, "Load": l.load_no, "Truck": l.vehicle_no || "", "Driver": l.driver_name || "", "Stage": STAGE[l.truck_stage] || l.truck_stage, ...(buyer ? {"Sawmills": [...new Set(its(l.id).map(x => x.sawmill_name))].join(", "), "Invoice": l.invoice_no || ""} : {"Buyer": l.party_name || ""}),
+      "Quantity": l.qty_summary && !mill ? l.qty_summary : its(l.id).map(x => qty(x.quantity, x.unit)).join(" + "), [owedW + " (₹)"]: amt(l), [paidW + " (₹)"]: paidOn(l.id) || null, "Note": amt(l) == null ? missing : part(l) ? "Some items have no rate" : ""})), {sub, landscape:true});
+    xlRows(wb, "Wood", P.name + " · wood by load", L.flatMap(l => its(l.id).map(x => ({"Date": l.load_date, "Load": l.load_no, "Sawmill": x.sawmill_name, "Wood": x.wood_type, "Size": GRADES[x.size_grade] || (detailsOf(x).length ? "Others" : ""), "Description": detailText(detailsOf(x)), "Quantity": x.quantity == null ? null : Number(x.quantity), "Unit": x.unit, ...(mill ? {"Rate (₹)": x.rate, "Amount (₹)": x.amount_with_gst} : {})}))), {sub, landscape:true});
+    xlRows(wb, "Payments", P.name + " · payments", PY.map(p => ({"Date": p.paid_on, "Amount (₹)": Number(p.amount), "Mode": MODES[p.mode] || p.mode, "Reference": p.reference || "", "Load": (loads.find(l => l.id === p.load_id) || {}).load_no || "", "Note": p.note || ""})), {sub});
+    await xlSave(wb, `client-${P.name.replace(/[^a-z0-9]+/gi, "-")}-${today()}.xlsx`);
+  });
 }
 
 /* ---------- party ledger: date-wise bills and payments with a running balance ---------- */
@@ -2602,7 +2670,7 @@ async function renderLedger(kind, pid){
     const balW = v => `<b class="num" style="color:${v > 0 ? "var(--red)" : "var(--green)"}">${v < 0 ? "−" + inr(-v) : inr(v)}</b>`;
     $("app").innerHTML = `<div class="card"><div class="row"><label class="f grow" style="margin:0"><span>From</span><input class="in" type="date" id="lgFrom" value="${esc(from)}"></label><label class="f grow" style="margin:0"><span>To</span><input class="in" type="date" id="lgTo" value="${esc(to)}"></label></div>
       <p class="tiny mut" style="margin:8px 0 0">Balance = ${kind === "buyer" ? "still to collect from this buyer" : "still to pay"}. Bills and purchases add to it, payments take away. A minus balance means more was paid than billed (advance).</p></div>
-      <div class="card" id="ledgerCard"><table class="t" id="ledgerTable"><tr><th>Date</th><th>Details</th><th class="r">${owedW}</th><th class="r">${paidW}</th><th class="r">Balance</th></tr>
+      <div class="card" id="ledgerCard" style="overflow-x:auto"><table class="t" id="ledgerTable"><tr><th>Date</th><th>Details</th><th class="r">${owedW}</th><th class="r">${paidW}</th><th class="r">Balance</th></tr>
       ${from ? `<tr><td>${esc(dDay(from))}</td><td class="mut">Opening balance</td><td></td><td></td><td class="r">${balW(opening)}</td></tr>` : ""}
       ${shown.map(e => `<tr data-k="${e.kind}"><td>${e.date ? esc(dDay(e.date)) : "<span class='mut'>No date</span>"}</td><td>${e.load_id ? `<a href="#/load/${e.load_id}">${esc(e.text)}</a>` : esc(e.text)}</td><td class="r num">${e.owed != null ? inr(e.owed) : ""}</td><td class="r num">${e.paid != null ? inr(e.paid) : ""}</td><td class="r">${balW(e.bal)}</td></tr>`).join("")}
       <tr><td></td><td><b>Closing balance</b></td><td class="r num">${inr(shown.reduce((a, e) => a + (e.owed || 0), 0))}</td><td class="r num">${inr(shown.reduce((a, e) => a + (e.paid || 0), 0))}</td><td class="r" id="ledgerClosing">${balW(closing)}</td></tr></table>
@@ -2622,6 +2690,138 @@ async function renderLedger(kind, pid){
     });
   } catch(e) { $("app").innerHTML = `<div class="empty">${esc(errText(e))}</div>`; }
 }
+/* =====================================================================
+   Vehicles (owner, 28 Dec 2026): when a truck is arranged, everyone on the Loads App sees it at once. The list has no buyer and no money
+   (vehicle_notices, filled by the database). The app looks every 30 seconds while it is open; phones that allowed alerts also get a
+   notification when it is closed (vehicle-alert function + sw.js).
+   ===================================================================== */
+const VEH_EVERY = Number(CFG.vehEvery) || 30000;
+let vehTimer = null, vehBusy = null;
+const vehDone = v => ["in_transit","delivered","completed","cancelled"].includes(v.stage);
+async function vehTick(redraw){
+  if (vehBusy) { await vehBusy; if (!redraw) return; }   // one look at a time; a screen that needs a redraw waits for it
+  if (!S.me || !S.me.active || !hasLoads() || S.noVeh) return;
+  let free; vehBusy = new Promise(r => free = r); clearTimeout(vehTimer);
+  try {
+    const got = await q(sb.from("vehicle_notices").select("*").order("stage_at", {ascending:false}).limit(100)), old4 = Date.now() - 4 * 864e5;
+    const rows = got.filter(v => ["truck_fixed","under_loading"].includes(v.stage) || new Date(v.stage_at) > old4).sort((a, b) => String(b.arranged_at).localeCompare(String(a.arranged_at)));
+    const first = !S.veh, old = Object.fromEntries((S.veh || []).map(v => [v.load_id, v.stage + v.stage_at + v.mills + v.driver_name + v.vehicle_no]));
+    const news = first ? [] : rows.filter(v => !old[v.load_id] && v.arranged_by !== S.user.id), changed = first || rows.length !== S.veh.length || rows.some(v => old[v.load_id] !== v.stage + v.stage_at + v.mills + v.driver_name + v.vehicle_no);
+    S.veh = rows;
+    if (news.length) toast("Vehicle arranged: " + news.map(v => v.vehicle_no || v.load_no).join(", "));
+    if (changed || redraw) { vehCard(); if (here() === "#/vehicles" && !redraw) renderVehicleBoard(true); }
+    if (changed && !first) loadLoads(true);
+    vehSend(rows);
+  } catch(e) { if (/does not exist|schema cache|not found/i.test(errText(e) + (e.message || ""))) S.noVeh = true; }   // database not updated yet: the board stays away
+  finally { vehBusy = null; free(); if (!document.hidden) vehTimer = setTimeout(vehTick, VEH_EVERY); }
+}
+/* Ask the server to send alerts that have not gone out. The database gives each one out once, so it does not matter which phone asks. */
+async function vehSend(rows){
+  if (S.noPush) return;
+  const fresh = d => d && Date.now() - new Date(d) < 6 * 36e5;
+  for (const v of rows) {
+    const ev = !v.arranged_pushed_at && ["truck_fixed","under_loading"].includes(v.stage) && fresh(v.arranged_at) ? "arranged" : !v.loaded_pushed_at && v.stage === "loaded" && fresh(v.loaded_at) ? "loaded" : null;
+    if (!ev || (S.asked = S.asked || {})[ev + v.load_id]) continue;
+    S.asked[ev + v.load_id] = 1;
+    const { error } = await sb.functions.invoke("vehicle-alert", {body:{action:"send", load_id:v.load_id, event:ev}});
+    if (error) { S.noPush = true; return; }   // alerts not set up or no signal: the board still works; tried again when the app opens
+  }
+}
+const vehLine = v => `<div class="line" data-veh="${v.load_id}" style="padding:10px 0;border-top:1px solid var(--line)"><div class="row"><span class="veh">${esc(v.vehicle_no || v.load_no)}</span><span class="grow"></span>${stagePill(v.stage)}</div>
+  <div class="small" style="margin-top:4px">${esc([v.driver_name ? "Driver " + v.driver_name : "", v.capacity_t ? Number(v.capacity_t) + " ton" : "", v.mills || "Sawmill not added yet"].filter(Boolean).join(" · "))}</div>
+  <div class="tiny mut">Loading ${esc(dDay(v.load_date))} · arranged by ${esc(person(v.arranged_by))}, ${esc(dShort(v.arranged_at))}</div></div>`;
+/* Home: the trucks being arranged or loaded now, and how to turn alerts on. */
+function vehCard(){
+  const box = $("vehCard"); if (!box || !S.veh) return;
+  const now = S.veh.filter(v => !vehDone(v) && (v.stage !== "loaded" || Date.now() - new Date(v.stage_at) < 864e5));
+  box.innerHTML = `<div class="card"><div class="sect" style="margin:0"><h3>Vehicles arranged</h3><a class="small" href="#/vehicles">All →</a></div>${now.length ? now.slice(0, 4).map(vehLine).join("") + (now.length > 4 ? `<a class="small" href="#/vehicles">${now.length - 4} more →</a>` : "") : `<p class="small mut" style="margin:6px 0 0">No vehicle is arranged or loading now.</p>`}<div id="pushBox"></div></div>`;
+  pushBox(); wireVeh(box); vehSeen(now);
+}
+const wireVeh = box => box.querySelectorAll("[data-veh]").forEach(d => { const l = S.loads.find(x => x.id === Number(d.dataset.veh)); if (l) { d.style.cursor = "pointer"; d.onclick = e => { if (!e.target.closest("a")) location.hash = "#/load/" + l.id; }; } });
+function vehSeen(rows){
+  S.seenSent = S.seenSent || {}; const ids = rows.filter(v => !S.seenSent[v.load_id]).map(v => v.load_id); if (!ids.length) return;
+  ids.forEach(i => S.seenSent[i] = 1); q(sb.rpc("vehicle_mark_seen", {p_load_ids: ids})).catch(() => ids.forEach(i => delete S.seenSent[i]));
+}
+async function renderVehicleBoard(soft){
+  const h0 = "#/vehicles";
+  chrome("Vehicles", {back:true, nav:"home", sub:"Updates by itself"});
+  if (!soft) { $("app").innerHTML = `<div class="empty">Loading…</div>`; await vehTick(true); }
+  if (here() !== h0) return;
+  if (S.noVeh || !S.veh) { $("app").innerHTML = `<div class="empty">The vehicle list is not available now. Try again when there is signal.</div>`; return; }
+  let seen = [];
+  if (isOffice()) try { const ids = S.veh.filter(v => !vehDone(v)).map(v => v.load_id); if (ids.length) seen = await q(sb.from("vehicle_seen").select("load_id,user_id").in("load_id", ids)); } catch(e) {}
+  if (here() !== h0) return;
+  const ppl = Object.values(S.people).filter(p => p.active && p.role !== "mill" && p.role !== "owner");
+  const who = v => { if (!isOffice()) return ""; const ok = ppl.filter(p => p.id === v.arranged_by || seen.some(s => s.load_id === v.load_id && s.user_id === p.id)), no = ppl.filter(p => !ok.includes(p));
+    return `<div class="tiny" style="margin-top:2px">${no.length ? `Seen by ${ok.length} of ${ppl.length}. <span style="color:var(--red)">Not yet: ${esc(no.map(p => p.full_name || p.phone).join(", "))}</span>` : `<span style="color:var(--green)">Everyone has seen it</span>`}</div>`; };
+  const now = S.veh.filter(v => !vehDone(v)), done = S.veh.filter(vehDone);
+  const call = v => v.driver_phone ? `<div style="margin-top:4px"><a class="btn sm" href="tel:${esc(String(v.driver_phone).replace(/[^\d+]/g, ""))}">Call driver</a></div>` : "";
+  $("app").innerHTML = `<div class="card"><h3>Arranged and loading</h3>${now.map(v => vehLine(v) + who(v) + call(v)).join("") || `<p class="small mut">No vehicle is arranged or loading now.</p>`}<div id="pushBox"></div></div>
+    ${done.length ? `<div class="card"><h3>${isOffice() ? "Left or cancelled" : "Finished or cancelled"} · last 4 days</h3>${done.map(vehLine).join("")}</div>` : ""}`;
+  pushBox(); wireVeh($("app")); vehSeen(now);
+}
+/* ---------- phone alerts: on or off for this phone ---------- */
+const pushCan = () => "serviceWorker" in navigator && "PushManager" in window && "Notification" in window && !window.ADITYA_CONFIG;
+const pushSub = async () => { const r = await navigator.serviceWorker.getRegistration(); return r ? r.pushManager.getSubscription() : null; };
+async function pushBox(){
+  const box = $("pushBox"); if (!box) return;
+  if (!pushCan()) { box.innerHTML = isIOS() && !isInstalled() && !window.ADITYA_CONFIG ? `<p class="tiny mut" style="margin:8px 0 0">To get alerts on an iPhone: Share → Add to Home Screen, then open the app from its icon.</p>` : ""; return; }
+  if (Notification.permission === "denied") { box.innerHTML = `<p class="tiny mut" style="margin:8px 0 0">Alerts are blocked on this phone. Allow notifications for this app in the phone's settings.</p>`; return; }
+  let sub = null; try { sub = await pushSub(); } catch(e) {}
+  if (!$("pushBox")) return;
+  if (sub && Notification.permission === "granted") {
+    if (S.pushFor !== S.user.id) { S.pushFor = S.user.id; pushSave(sub).catch(() => { S.pushFor = null; }); }   // the phone may have been used by someone else before
+    $("pushBox").innerHTML = `<p class="tiny mut" style="margin:8px 0 0">Alerts are on for this phone. <button class="linkbtn" id="pushNo">Turn off</button></p>`;
+    $("pushNo").onclick = async () => { await pushOff(); pushBox(); };
+    return;
+  }
+  $("pushBox").innerHTML = `<button class="btn pri block" id="pushYes" style="margin-top:10px">Turn on alerts on this phone</button><p class="tiny mut" style="margin:6px 0 0">You get a notification when a vehicle is arranged or loaded, even with the app closed.</p>`;
+  $("pushYes").onclick = async () => {
+    const b = $("pushYes"); b.disabled = true;
+    try {
+      if (await Notification.requestPermission() !== "granted") { pushBox(); return; }
+      const { data, error } = await sb.functions.invoke("vehicle-alert", {body:{action:"key"}});
+      if (error || !data || !data.key) throw new Error("Alerts are not ready on the server yet. The vehicle list still updates by itself.");
+      const raw = Uint8Array.from(atob(data.key.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
+      const reg = await navigator.serviceWorker.ready;
+      await pushSave(await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:raw}));
+      S.pushFor = S.user.id; toast("Alerts are on.");
+    } catch(e) { toast(errText(e), true); }
+    pushBox();
+  };
+}
+async function pushSave(sub){ const j = sub.toJSON(); await q(sb.rpc("push_subscribe", {p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth})); }
+/* Also on sign out, so the next person on this phone does not get the last one's alerts. Never holds up the sign out. */
+async function pushOff(){
+  if (!pushCan()) return;
+  S.pushFor = null;
+  try { await Promise.race([(async () => { const sub = await pushSub(); if (!sub) return; await q(sb.rpc("push_unsubscribe", {p_endpoint: sub.endpoint})).catch(() => {}); await sub.unsubscribe(); })(), new Promise(r => setTimeout(r, 3000))]); } catch(e) {}
+}
+if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", e => { if (e.data && e.data.open === "#/vehicles") { if (here() === "#/vehicles") renderVehicleBoard(); else location.hash = "#/vehicles"; } });
+
+/* ---------- trucks that left and were never marked Delivered (owner, 28 Dec 2026) ---------- */
+const ROAD_DAYS = 5;
+const roadLate = l => ["loaded","in_transit"].includes(l.truck_stage) && String(l.load_date) < daysAgo(ROAD_DAYS);
+async function renderRoad(){
+  chrome("Trucks not cleared", {back:true, nav:"loads"});
+  await loadLoads(true);
+  if (here() !== "#/road") return;
+  const rows = S.loads.filter(l => ["loaded","in_transit"].includes(l.truck_stage)).sort((a, b) => String(a.load_date).localeCompare(String(b.load_date)) || a.id - b.id);
+  const days = l => Math.round((new Date(today()) - new Date(l.load_date)) / 864e5);
+  $("app").innerHTML = `<p class="small mut" style="margin-top:0">Loaded and In transit trucks, oldest first. Tap <b>Reached</b> when the truck has been unloaded: it becomes Delivered and is ready to bill.</p>
+    ${rows.map(l => `<div class="card" data-road="${l.id}"><div class="row"><a href="#/load/${l.id}"><b>${esc(l.load_no)}</b></a>${l.vehicle_no ? `<span class="veh">${esc(l.vehicle_no)}</span>` : ""}<span class="grow"></span>${stagePill(l.truck_stage)}</div>
+      <div class="small" style="margin-top:4px">${esc(dDay(l.load_date))} · <b ${roadLate(l) ? 'style="color:var(--red)"' : ""}>${days(l)} day${days(l) === 1 ? "" : "s"} ago</b> · ${l.party_name ? esc(l.party_name) : `<span style="color:var(--red)">buyer not set</span>`}${l.qty_summary ? " · " + esc(l.qty_summary) : ""}</div>
+      <div class="row" style="margin-top:8px"><button class="btn sm pri" data-reach="${l.id}">Reached</button>${l.truck_stage === "loaded" ? `<button class="btn sm" data-left="${l.id}">Left: In transit</button>` : ""}${l.party_name ? "" : `<a class="btn sm" href="#/edit/${l.id}">Set buyer</a>`}</div></div>`).join("") || `<div class="empty">Every truck is cleared.</div>`}`;
+  const go = async (b, id, stage) => {
+    const l = rows.find(x => x.id === id);
+    if (!confirm((l.vehicle_no || l.load_no) + " (" + dDay(l.load_date) + "): mark as " + STAGE[stage] + "?")) return;
+    b.disabled = true;
+    try { await q(sb.from("loads").update({truck_stage: stage, change_reason: null}).eq("id", id)); toast((l.vehicle_no || l.load_no) + " is " + STAGE[stage] + "."); renderRoad(); vehTick(true); } catch(e) { b.disabled = false; toast(errText(e), true); }
+  };
+  document.querySelectorAll("[data-reach]").forEach(b => b.onclick = () => go(b, Number(b.dataset.reach), "delivered"));
+  document.querySelectorAll("[data-left]").forEach(b => b.onclick = () => go(b, Number(b.dataset.left), "in_transit"));
+}
+
 /* ---------- a day's payments in one go (all saved together, or none) ---------- */
 function renderDayPayments(){
   chrome("A day's payments", {back:true, nav:"parties"});
@@ -3157,14 +3357,45 @@ async function workerForm(w, unitId = null){
     {id:"grp", label:"Group on the pay sheet (optional)", type:"text", value: w?.grp ?? "", list: [...new Set(Object.values(S.workerGroups || {}).flat())], placeholder:"e.g. Saw, Loading", hint:"The weekly pay sheet shows a subtotal for each group, as in the register."},
     ...(units.length > 1 && !unitId ? [{id:"unit_id", label:"Mill", type:"select", value: u0, options: units.map(u => [u.id, u.name])}] : []),
     ...(w ? [{id:"active", label:"Still working here", type:"check", value: w.active}] : [])
-  ], ok: w ? "Save" : "Add worker"});
+  ], ok: w ? "Save" : "Add worker", danger: w && w.active ? "Remove" : null});
   if (!v) return false;
+  if (v.__danger) return removeWorker(w);
   const rec = {name: v.name.replace(/\s+/g, " "), work: v.work || null, unit_id: v.unit_id ? Number(v.unit_id) : u0,
     daily_wage: v.daily_wage === "" ? null : Number(v.daily_wage), ot_amount: v.ot_amount === "" ? null : Number(v.ot_amount), grp: v.grp ? v.grp.replace(/\s+/g, " ") : null};
   if (w) rec.active = !!v.active;
   try { if (w) await q(sb.from("mill_workers").update(rec).eq("id", w.id)); else await q(sb.from("mill_workers").insert(rec)); toast(w ? "Saved." : "Worker added."); return true; }
-  catch(e) { toast(/duplicate/.test(errText(e)) ? "A worker with this name is already on the sheet." : errText(e), true); return false; }
+  catch(e) { toast(/duplicate/.test(errText(e)) ? "A worker with this name is already on the sheet, or was removed. See Workers to bring him back." : errText(e), true); return false; }
 }
+/* Workers who left (owner's call, 28 Dec 2026): one page to edit or remove. Someone with attendance is taken off the sheet but his days and pay stay;
+   one who was never marked is deleted when the owner removes him. */
+async function removeWorker(w){
+  if (!confirm("Remove " + w.name + " from the attendance sheet?\n\nHis past attendance and pay stay. You can bring him back from Workers.")) return false;
+  try {
+    const used = await q(sb.from("mill_attendance").select("id").eq("worker_id", w.id).limit(1));
+    if (!used.length && isOwner()) await q(sb.from("mill_workers").delete().eq("id", w.id));
+    else await q(sb.from("mill_workers").update({active: false}).eq("id", w.id));
+    toast(w.name + " removed."); return true;
+  } catch(e) { toast(errText(e), true); return false; }
+}
+async function renderWorkers(){
+  const h0 = here();
+  chrome("Workers", {back:true, nav:"matt"});
+  $("app").innerHTML = `<div class="empty">Loading…</div>`;
+  let ws;
+  try { await loadMill(); ws = await q(sb.from("mill_workers").select("*").order("name")); } catch(e) { if (here() === h0) $("app").innerHTML = `<div class="empty">${esc(errText(e))}</div>`; return; }
+  if (here() !== h0) return;
+  const units = S.units.filter(u => ws.some(w => w.unit_id === u.id)), left = ws.filter(w => !w.active);
+  const line = w => `<div class="line" style="padding:10px 14px;border-top:1px solid var(--line)"><div class="row"><div class="grow"><b>${esc(w.name)}</b><div class="small mut">${esc([w.work, w.daily_wage != null ? inr(w.daily_wage) + " a day" : "Wage not set", w.grp].filter(Boolean).join(" · "))}</div></div><button class="btn sm" data-wed="${w.id}">Edit</button><button class="btn sm red" data-wrm="${w.id}">Remove</button></div></div>`;
+  $("app").innerHTML = `<button class="btn pri block" id="addWorker" style="margin-bottom:12px">+ Add worker</button>
+    ${units.map(u => { const on = ws.filter(w => w.unit_id === u.id && w.active); return `<div class="sect"><h3>${esc(u.name)}</h3><span class="small mut">${on.length} working</span></div><div class="card flush">${on.map(line).join("") || `<p class="mut small" style="padding:12px 14px;margin:0">Nobody on the sheet.</p>`}</div>`; }).join("") || `<div class="empty">No workers yet.</div>`}
+    ${left.length ? `<div class="sect"><h3>Removed</h3><span class="small mut">${left.length}</span></div><div class="card flush" id="leftList">${left.map(w => `<div class="line" style="padding:10px 14px;border-top:1px solid var(--line)"><div class="row"><div class="grow"><b>${esc(w.name)}</b><div class="small mut">${esc([unitName(w.unit_id), w.left_on ? "left " + dDay(w.left_on) : ""].filter(Boolean).join(" · "))}</div></div><button class="btn sm" data-wback="${w.id}">Bring back</button></div></div>`).join("")}</div>` : ""}`;
+  const again = () => { if (here() === h0) renderWorkers(); }, by = x => ws.find(w => w.id === Number(x));
+  $("addWorker").onclick = async () => { if (await workerForm(null)) again(); };
+  document.querySelectorAll("[data-wed]").forEach(b => b.onclick = async () => { if (await workerForm(by(b.dataset.wed))) again(); });
+  document.querySelectorAll("[data-wrm]").forEach(b => b.onclick = async () => { if (await removeWorker(by(b.dataset.wrm))) again(); });
+  document.querySelectorAll("[data-wback]").forEach(b => b.onclick = async () => { try { await q(sb.from("mill_workers").update({active: true}).eq("id", Number(b.dataset.wback))); toast("Back on the sheet."); again(); } catch(e) { toast(errText(e), true); } });
+}
+
 async function vehicleForm(v){
   const units = S.units.filter(u => u.active || (v && u.id === v.unit_id));
   const ppl = Object.values(S.people).filter(p => p.active && p.role !== "owner").sort((a, b) => (a.full_name || "").localeCompare(b.full_name || ""));
@@ -3699,7 +3930,7 @@ async function renderMillWeek(uid){
       ${attLegend()}
       <p class="hint">Pay = daily wage × days (a half day is half) + the OT amount for each OT day. Tap a name to set the wage, the OT amount and the group.</p>
       <div class="row" style="margin:10px 0"><button class="btn pri grow" id="mwPdf">Share PDF</button><button class="btn grow" id="mwWa">WhatsApp</button><button class="btn grow" id="mwXlsx">Excel</button></div>
-      <div class="row" style="margin:0 0 12px"><button class="btn sm" id="addWorker">+ Add worker</button></div>
+      <div class="row" style="margin:0 0 12px"><button class="btn sm" id="addWorker">+ Add worker</button><a class="btn sm" href="#/m/workers">Edit or remove workers</a></div>
       <div class="card abs"><h3>Weekly abstract · ${esc(dNum(we))}</h3>
         ${A.lines.map(([k, v]) => `<div class="tot"><span>${esc(k)}</span><span class="num">${inr(v)}</span></div>`).join("")}
         <div class="tot big"><span>Total</span><span class="num">${inr(A.total)}</span></div>
@@ -4199,7 +4430,7 @@ async function renderMillSheet(){
     ${shown.length ? (units.length > 1 ? units.map(u => `<tr><td colspan="8" class="small" style="font-weight:700;background:#f7f3ee">${esc(u.name)}</td></tr>` + rows(shown.filter(w => w.unit_id === u.id))).join("") : rows(shown)) : `<tr><td colspan="8" class="mut">No workers yet. Tap + Add worker.</td></tr>`}</tbody></table></div>
     ${attLegend()}
     <p class="hint">${isOwner() ? "Tap any day to mark or correct it." : "Tap today's box to mark a worker (or use the Mill home screen). For an earlier day, ask the owner."} Tap a name to change it or set it as not working. Under each name: days worked (a half day counts ½), A absent, ½ half days, OT overtime.</p>
-    <div class="row" style="margin:10px 0"><button class="btn pri" id="addWorker">+ Add worker</button><button class="btn" id="msXlsx">Download week (Excel)</button></div>`;
+    <div class="row" style="margin:10px 0"><button class="btn pri" id="addWorker">+ Add worker</button><a class="btn" href="#/m/workers">Edit or remove workers</a><button class="btn" id="msXlsx">Download week (Excel)</button></div>`;
   if (hist.length) h += `<div class="card"><h3>Changes this week</h3>${hist.map(x => { const o = x.old_row || {}, n = x.new_row || {}, w = workers.find(z => z.id === Number((n.worker_id ?? o.worker_id))) || {};
     return `<p class="small" style="margin:6px 0 0">${esc(dShort(x.at))} · <b>${esc(personName(x.actor) || "someone")}</b> ${x.action === "delete" ? "cleared" : "changed"} ${esc(w.name || "")} · ${esc(dNum(x.day))}: ${esc((MARK[o.mark]?.l || "") + (o.overtime ? " + OT" : ""))}${x.action === "delete" ? "" : " → " + esc((MARK[n.mark]?.l || "") + (n.overtime ? " + OT" : ""))}${(o.note || "") !== (n.note || "") && x.action !== "delete" ? " (note)" : ""}</p>`; }).join("")}</div>`;
   $("app").innerHTML = h;
@@ -4469,7 +4700,7 @@ function renderMore(){
   if (S.app === "mill") {
     $("app").innerHTML = appSwitch() + who + `
     ${isOffice() ? item("#/m/sum", "Mill summary", "Week or month: money spent by kind and by vehicle, trips, km" + (can("mill_att") ? ", workers' leaves, half days and OT" : "")) : ""}
-    ${can("mill_att") ? item("#/m/att", "Attendance sheet", "Mill workers' week: present, half day, absent, overtime") : ""}
+    ${can("mill_att") ? item("#/m/att", "Attendance sheet", "Mill workers' week: present, half day, absent, overtime") + item("#/m/workers", "Workers", "Add, edit or remove mill workers; bring back one who returns") : ""}
     ${seesVehicles() ? item("#/m/veh", "Vehicles", isOwner() ? "Vans and lorries, who updates each one, trips and money" : "Trips and money given to the driver") : ""}
     ${doesMillExp() ? item("#/m/exp", isOffice() ? "Mill expenses" : "My expenses", "By week or month") : ""}
     ${isOwner() ? item("#/m/setup", "Our mills", "Our own saw mills") : ""}
@@ -4480,11 +4711,13 @@ function renderMore(){
     return;
   }
   $("app").innerHTML = appSwitch() + who + `
+    ${item("#/vehicles", "Vehicles", "Every arranged truck, its driver, sawmill and stage; phone alerts")}
+    ${isOffice() ? item("#/road", "Trucks not cleared", "Loaded and In transit trucks: mark them Delivered when they reach") : ""}
     ${isOwner() ? item("#/attendance", "Attendance and daily updates", "Everyone's week: present, half day, absent, overtime, places visited, notes, targets, holidays") : item("#/day", "My day", "Mark attendance, places you went, what you did, day-end note")}
     ${can("people") ? item("#/team", "Team and permissions", "Add logins, approve people, roles and permissions, reset passwords") : ""}
     ${canSeeExp() ? item("#/expenses", "Freight and expenses", "Truck freight, fuel, toll, hamali, weighbridge and other travel costs") : ""}
     ${canSeeRates() ? item("#/rates", "Sawmill rates", "Rates by wood, size and unit, with full history") : ""}
-    ${can("finance") ? item("#/parties", "Parties and balances", "Buyers to collect, sawmills and transporters to pay") : ""}
+    ${can("finance") ? item("#/parties", "Parties and balances", "Find a client: loads, dates, sales, payments and balance") : ""}
     ${item("#/mills", "Sawmills", isOffice() ? "Sawmill list, owners, phone numbers, loads by date" : "Sawmill names and villages")}
     ${item("#/export", "Excel export", can("finance") ? "Loads, sawmills, items, prices, expenses, billing, payments, history" : canSeeExp() ? "Loads, sawmills, items, expenses, history" : "Loads, sawmills, wood items, history")}
     ${can("people") ? item("#/settings", "Settings", "Loading rules, size grades, wood types, expense categories") : ""}
@@ -4499,17 +4732,19 @@ async function renderTeam(){
   chrome("Team", {back:true, nav:"more"});
   await Promise.all([loadMasters(), loadMill()]);
   if (here() !== "#/team") return;
-  const ppl = Object.values(S.people);
+  const ppl = Object.values(S.people).filter(p => !p.deleted_at);   // a deleted login stays only as a name on old records
   const units = (S.units || []).filter(u => u.active);
   const millField = p => ({id:"mill_unit_id", label:"Which mill (they see only this mill)", type:"select", value: p?.mill_unit_id ?? (units[0] || {}).id ?? "", options: units.map(u => [u.id, u.name]),
     showIf:["role", "mill"]});
   const roleOpts = [["staff","Staff"],["mill","Mill staff"],["accountant","Accountant"], ...(isOwner() ? [["owner","Owner"]] : [])];
   const permText = p => p.role === "owner" ? "Everything" : PERMS.filter(([k]) => p[k]).map(([, l]) => l.split(":")[0]).join(" · ") || "Loading work only (no money)";
   $("app").innerHTML = `${isOwner() ? `<button class="btn pri block" id="addPerson" style="margin-bottom:12px">+ Add a person</button>` : ""}
-    <p class="small mut">Only an owner makes logins and sets passwords. Owners (Aditya, Bharat: each with his own login) can do everything. The accountant handles bills and payments and views rates and expenses. Loads staff never see any money. Mill staff keep one mill's book and see only that mill. Permissions can be ticked per person; the database enforces them.</p>
+    <p class="small mut">Only an owner makes logins and sets passwords. Owners (Aditya, Bharat: each with his own login) can do everything. The accountant handles bills and payments and views rates and expenses. Loads staff never see any money. Mill staff keep one mill's book and see only that mill. Permissions can be ticked per person; the database enforces them. <b>Old passwords cannot be shown</b> (they are kept scrambled): use Set password, then send the new one from here.</p>
     ${ppl.map(p => `<div class="card"><div class="row">${avatar(p.id, true)}<b class="grow">${esc(p.full_name || "(no name)")}</b><span class="pill">${esc(ROLE_NAME[p.role] || p.role)}</span>${p.active ? "" : `<span class="pill b-payment_pending">Not approved</span>`}</div>
-      <div class="small mut">${esc(p.phone || phoneOf(p.email) || p.email || "")}${p.role === "mill" ? " · " + esc(unitName(p.mill_unit_id) || "No mill chosen yet") : ""}</div><div class="small" style="margin-top:4px">${esc(permText(p))}</div>
-      <div class="row" style="margin-top:10px"><button class="btn sm" data-edit="${p.id}">Edit</button>${p.role === "owner" && !isOwner() ? "" : p.active ? `<button class="btn sm red" data-act="${p.id}">Block</button>` : `<button class="btn sm pri" data-act="${p.id}">Approve</button>`}${p.id !== S.user.id && isOwner() ? `<button class="btn sm" data-pw="${p.id}">Set password</button>` : ""}</div></div>`).join("")}`;
+      <div class="small mut">${esc(p.phone || "")}${p.role === "mill" ? " · " + esc(unitName(p.mill_unit_id) || "No mill chosen yet") : ""}</div><div class="small" style="margin-top:4px" data-signin="${p.id}">Signs in with: <b>${esc(loginOf(p) || "—")}</b></div>
+      ${isOwner() && loginDiffers(p) ? `<div class="banner amber" style="margin:8px 0 0"><span class="grow small">This is not the phone number above, so signing in with that number fails.</span><button class="btn sm" data-fixlogin="${p.id}">Use ${esc(tenDigits(p.phone))}</button></div>` : ""}
+      <div class="small mut" style="margin-top:4px">${esc(permText(p))}</div>
+      <div class="row" style="margin-top:10px"><button class="btn sm" data-edit="${p.id}">Edit</button>${p.role === "owner" && !isOwner() ? "" : p.active ? `<button class="btn sm red" data-act="${p.id}">Block</button>` : `<button class="btn sm pri" data-act="${p.id}">Approve</button>`}${p.id !== S.user.id && isOwner() ? `<button class="btn sm" data-pw="${p.id}">Set password</button><button class="btn sm red" data-del="${p.id}">Delete</button>` : ""}</div></div>`).join("")}`;
   /* 3.18.1: Mill staff get only the two Mill boxes (one mill, no money, no logins); the other roles get the rest too */
   const millOnly = k => MILL_PERMS.includes(k.replace("perm_", ""));
   const permFields = (p, role, live = false) => PERMS.filter(([k]) => k !== "perm_people" || isOwner()).filter(([k]) => live || role !== "mill" || millOnly(k))
@@ -4527,6 +4762,8 @@ async function renderTeam(){
       ...(first.role === "owner" ? [] : permFields(null, first.role))], ok:"Create login"});
     if (!v) return;
     if (v.password.length < 8) return toast("Password must be at least 8 characters.", true);
+    const same = v.login.includes("@") ? null : ppl.find(p => tenDigits(p.phone) === tenDigits(v.login) || loginOf(p) === tenDigits(v.login));
+    if (same) return toast((same.full_name || "Someone") + " already has a login with this phone. Use Set password on it, or delete it first.", true);
     try {
       const perms = Object.fromEntries(PERMS.map(([k]) => [k, !!v[k]]));
       const { data, error } = await sb.functions.invoke("team-admin", {body:{action:"create", full_name:v.full_name, email:toLoginEmail(v.login), phone: v.login.includes("@") ? null : v.login.replace(/\D/g, "").slice(-10), password:v.password, role: first.role === "mill" ? "staff" : first.role, perms}});
@@ -4535,11 +4772,13 @@ async function renderTeam(){
       if (data && data.user_id && (first.role === "mill" || perms.perm_mill || perms.perm_mill_att))
         await q(sb.from("profiles").update({role: first.role, perm_mill: !!perms.perm_mill, perm_mill_att: !!perms.perm_mill_att, mill_unit_id: first.role === "mill" ? Number(v.mill_unit_id) || null : null}).eq("id", data.user_id));
       toast("Login created for " + v.full_name + "."); renderTeam();
+      await showLoginOnce(v.full_name, v.login.includes("@") ? v.login.trim().toLowerCase() : tenDigits(v.login), v.password, v.login.includes("@") ? "" : v.login, first.role);
     } catch(e) { toast(errText(e), true); }
   };
   document.querySelectorAll("[data-edit]").forEach(b => b.onclick = async () => {
     const p = S.people[b.dataset.edit];
-    const v = await sheet({title:"Edit " + (p.full_name || "person"), fields:[{id:"full_name", label:"Name", type:"text", value:p.full_name || ""}, {id:"phone", label:"Phone", type:"tel", value:p.phone || phoneOf(p.email) || ""},
+    const v = await sheet({title:"Edit " + (p.full_name || "person"), fields:[{id:"full_name", label:"Name", type:"text", value:p.full_name || ""}, {id:"phone", label:"Phone", type:"tel", value:p.phone || phoneOf(p.email) || "", hint:"For calls and WhatsApp."},
+      ...(isOwner() ? [{id:"login", label:"Signs in with (phone number or email)", type:"text", value:loginOf(p), required:true, hint:"Change this too when the person's number changes. The password stays the same."}] : []),
       ...(p.role === "owner" && !isOwner() ? [] : [{id:"role", label:"Role", type:"select", value:p.role, options:[...(p.role === "freight" ? [["freight","Freight & expenses"]] : []), ...(p.role === "owner" && isOwner() ? [["owner","Owner"], ...roleOpts.filter(r => r[0] !== "owner")] : roleOpts)]}]),
       ...(units.length && p.role !== "owner" ? [millField(p)] : []),
       ...(p.role === "owner" ? [] : permFields(p, p.role, !(p.role === "owner" && !isOwner())))], ok:"Save"});
@@ -4548,7 +4787,22 @@ async function renderTeam(){
     const rec = {full_name:v.full_name, phone:v.phone || null}; if (v.role) rec.role = v.role;
     if ("mill_unit_id" in v) rec.mill_unit_id = (v.role || p.role) === "mill" ? Number(v.mill_unit_id) || null : null;
     PERMS.forEach(([k]) => { if (k in v) rec[k] = !!v[k] && ((v.role || p.role) !== "mill" || millOnly(k)); });
-    try { await q(sb.from("profiles").update(rec).eq("id", p.id)); toast("Saved."); renderTeam(); } catch(e) { toast(errText(e), true); }
+    try {
+      if (v.login && toLoginEmail(v.login) !== String(p.email || "").toLowerCase()) await teamAdmin({action:"set_login", user_id:p.id, email:toLoginEmail(v.login)});
+      await q(sb.from("profiles").update(rec).eq("id", p.id)); toast("Saved."); renderTeam();
+    } catch(e) { toast(errText(e), true); }
+  });
+  document.querySelectorAll("[data-fixlogin]").forEach(b => b.onclick = async () => {
+    const p = S.people[b.dataset.fixlogin], to = tenDigits(p.phone);
+    if (!confirm((p.full_name || "This person") + " will sign in with " + to + " from now on. The password stays the same. Continue?")) return;
+    b.disabled = true;
+    try { await teamAdmin({action:"set_login", user_id:p.id, email:toLoginEmail(to)}); toast("Now signs in with " + to + "."); renderTeam(); } catch(e) { b.disabled = false; toast(errText(e), true); }
+  });
+  document.querySelectorAll("[data-del]").forEach(b => b.onclick = async () => {
+    const p = S.people[b.dataset.del];
+    if (!confirm("Delete the login of " + (p.full_name || "this person") + " (" + (loginOf(p) || "no phone") + ")?\n\nThey can no longer sign in. What they entered stays in the records under their name. This cannot be undone.")) return;
+    b.disabled = true;
+    try { const r = await teamAdmin({action:"delete", user_id:p.id}); toast(r && r.kept ? "Deleted. The name stays on old records." : "Deleted."); renderTeam(); } catch(e) { b.disabled = false; toast(errText(e), true); }
   });
   document.querySelectorAll("[data-act]").forEach(b => b.onclick = async () => {
     const p = S.people[b.dataset.act];
@@ -4560,8 +4814,26 @@ async function renderTeam(){
     const v = await sheet({title:"New password for " + (p.full_name || "person"), fields:[{id:"password", label:"New password (at least 8 characters)", type:"text", required:true}], ok:"Set password"});
     if (!v) return;
     if (v.password.length < 8) return toast("Password must be at least 8 characters.", true);
-    try { const { data, error } = await sb.functions.invoke("team-admin", {body:{action:"set_password", user_id:p.id, password:v.password}}); if (error) throw new Error((data && data.error) || (await readFnError(error))); toast("Password changed."); } catch(e) { toast(errText(e), true); }
+    try { const { data, error } = await sb.functions.invoke("team-admin", {body:{action:"set_password", user_id:p.id, password:v.password}}); if (error) throw new Error((data && data.error) || (await readFnError(error))); toast("Password changed."); await showLoginOnce(p.full_name, loginOf(p), v.password, p.phone, p.role); } catch(e) { toast(errText(e), true); }
   });
+}
+/* Team (28 Dec 2026): the phone shown and the sign-in number had drifted apart, so people typed a number that was not their login. */
+const tenDigits = v => String(v || "").replace(/\D/g, "").slice(-10);
+const loginOf = p => phoneOf(p.email) || p.email || "";
+const loginDiffers = p => tenDigits(p.phone).length === 10 && loginOf(p) !== tenDigits(p.phone);
+async function teamAdmin(body){
+  const { data, error } = await sb.functions.invoke("team-admin", {body});
+  if (error) throw new Error((data && data.error) || (await readFnError(error)));
+  return data;
+}
+/* The new password is shown once, right after it is set, with Copy and WhatsApp. It is not kept anywhere. */
+async function showLoginOnce(name, login, pw, phone, role){
+  const txt = `Aditya Traders app\n${location.origin}${location.pathname}\nOpen: ${role === "mill" ? "Mills App" : "Loads App"}\nSign in with: ${login}\nPassword: ${pw}`, d = tenDigits(phone);
+  const shown = sheet({title:"Send this to " + (name || "the person"), intro:"Shown only now. After this the password cannot be seen again, only changed.", fields:[{id:"c", type:"html",
+    html:`<dl class="kv" id="credBox"><dt>Signs in with</dt><dd><b>${esc(login)}</b></dd><dt>Password</dt><dd><b>${esc(pw)}</b></dd></dl>
+      <div class="row"><button type="button" class="btn" id="credCopy">Copy</button>${d.length === 10 ? `<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/91${d}?text=${encodeURIComponent(txt)}">Send on WhatsApp</a>` : ""}</div>`}], ok:"Done"});
+  $("credCopy").onclick = async () => { try { await navigator.clipboard.writeText(txt); toast("Copied."); } catch(e) { toast("Could not copy. Press and hold the text instead.", true); } };
+  await shown;
 }
 async function readFnError(error){ try { const j = await error.context.json(); return j.error || error.message; } catch(e) { return error.message || "Could not reach the team service."; } }
 async function renderSettings(){

@@ -60,3 +60,19 @@ self.addEventListener("fetch", event => {
   if (req.mode === "navigate") { if (isAppPage(url)) event.respondWith(appPage(req)); return; }
   if (LIB_HOSTS.includes(url.hostname)) event.respondWith(library(req));
 });
+
+/* Phone alerts (28 Dec 2026): a truck was arranged or loaded. The message comes from the vehicle-alert function and has no money in it. */
+self.addEventListener("push", event => {
+  let d = {}; try { d = event.data.json(); } catch (e) {}
+  event.waitUntil(self.registration.showNotification(d.title || "Aditya Traders", {body: d.body || "Open the app to see the update.", tag: d.tag, renotify: !!d.tag,
+    icon: BASE + "icons/logo-192.png", badge: BASE + "icons/logo-192.png", data: {url: BASE + "#/vehicles"}}));
+});
+self.addEventListener("notificationclick", event => {
+  event.notification.close();
+  event.waitUntil((async () => {
+    const url = event.notification.data.url;
+    for (const c of await self.clients.matchAll({type: "window", includeUncontrolled: true}))
+      if (c.url.startsWith(BASE)) { await c.focus(); c.postMessage({open: "#/vehicles"}); return; }
+    await self.clients.openWindow(url);
+  })());
+});
