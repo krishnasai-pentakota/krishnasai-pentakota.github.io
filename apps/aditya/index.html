@@ -128,6 +128,15 @@ nav.bottom a .dot{position:absolute;top:6px;right:calc(50% - 20px);min-width:18p
 .alloc .sub{font-size:13.5px;color:var(--mut);margin:2px 0 6px}
 .item{border-top:1px dashed var(--line);padding:8px 0}
 .item:first-of-type{border-top:0}
+/* Owner, 29 Dec 2026: wood items side by side (three across on a phone), not one below the other */
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(94px,1fr));gap:6px;margin:6px 0}
+.items .item{border:1px solid var(--line);border-radius:10px;padding:7px 8px;font-size:13px;line-height:1.35;min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column}
+.items .item.wide{grid-column:1/-1}
+.items .price{margin:4px 0 0;padding:4px 0 0;border:0;border-top:1px dashed var(--line);border-radius:0;background:none;font-size:13px}
+.items .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:2px}
+.items .acts .linkbtn{padding:6px 0;min-height:32px;font-size:13px}
+.items .item input.in{padding:8px;font-size:16px;margin:4px 0 2px}
+.items .item input.sug{color:var(--bark,#8a4b12);background:#fff7ea}
 .slip{border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px}
 .slip .hd{display:flex;gap:8px;align-items:center}
 .na-pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12.5px;font-weight:700;background:#e9e6e1;color:#444}
@@ -369,6 +378,7 @@ ul.why{margin:4px 0 0;padding-left:18px}ul.why li{margin:3px 0;font-size:14px}
   main{max-width:1340px}
   body[data-r=load] main{max-width:1000px}
 }
+.remk{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}
 </style>
 </head>
 <body>
@@ -407,7 +417,7 @@ ul.why{margin:4px 0 0;padding-left:18px}ul.why li{margin:3px 0;font-size:14px}
 const CFG = window.ADITYA_CONFIG || {};
 const SUPABASE_URL = CFG.url || "https://yqcsmuycditxkhvdfwyz.supabase.co";
 const SUPABASE_KEY = CFG.key || "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlxY3NtdXljZGl0eGtodmRmd3l6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU1MzI3MzcsImV4cCI6MjExMTEwODczN30.qNVM2PJWVsK35nxS8da07YMh4xxrHpu4r2YNFpxSOJU";
-const APP_VERSION = "3.27 (28 Dec 2026)";
+const APP_VERSION = "3.28 (29 Dec 2026)";
 /* The Aditya Traders logo (5 Dec 2026): mark and name only. Its text is drawn as shapes, so it looks the same without fonts. */
 const LORRY_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 150" role="img" aria-label="A 16-tyre lorry loaded with wood"><rect x="0" y="134" width="320" height="16" fill="#E4D9C5"/><rect x="0" y="133" width="320" height="2" fill="#CDBE9F"/><path d="M14 120 V66 Q14 52 28 50 L64 48 Q74 48 76 58 L80 120 Z" fill="#1D3B2A"/><path d="M22 60 Q22 56 27 56 L58 55 Q64 55 65 61 L67 82 L22 82 Z" fill="#CFE3EA"/><circle cx="45" cy="66" r="6" fill="#7A4A2A"/><path d="M36 82 Q36 72 45 72 Q54 72 54 82 Z" fill="#C2652A"/><rect x="64" y="92" width="10" height="4" rx="2" fill="#F3B733"/><rect x="12" y="112" width="296" height="10" rx="3" fill="#2A2A2A"/><rect x="84" y="58" width="222" height="56" rx="3" fill="#2F5D46"/><g stroke="#8A3E14" stroke-width="1.2"><rect x="90" y="40" width="68" height="16" rx="2" fill="#D98A4E"/><rect x="160" y="40" width="68" height="16" rx="2" fill="#C2652A"/><rect x="230" y="40" width="70" height="16" rx="2" fill="#D98A4E"/><rect x="90" y="57" width="52" height="16" rx="2" fill="#C2652A"/><rect x="144" y="57" width="52" height="16" rx="2" fill="#E3A066"/><rect x="198" y="57" width="52" height="16" rx="2" fill="#C2652A"/><rect x="252" y="57" width="48" height="16" rx="2" fill="#D98A4E"/><rect x="90" y="74" width="68" height="16" rx="2" fill="#E3A066"/><rect x="160" y="74" width="68" height="16" rx="2" fill="#D98A4E"/><rect x="230" y="74" width="70" height="16" rx="2" fill="#C2652A"/><rect x="90" y="91" width="52" height="16" rx="2" fill="#D98A4E"/><rect x="144" y="91" width="52" height="16" rx="2" fill="#C2652A"/><rect x="198" y="91" width="52" height="16" rx="2" fill="#E3A066"/><rect x="252" y="91" width="48" height="16" rx="2" fill="#C2652A"/></g><path d="M88 40 V108 M302 40 V108" stroke="#1D3B2A" stroke-width="3"/><path d="M88 66 H302 M88 84 H302" stroke="#F3EEE4" stroke-width="1.5" stroke-dasharray="4 3" opacity=".8"/><g fill="#1F1F1F"><circle cx="36" cy="124" r="11"/><circle cx="64" cy="124" r="11"/><circle cx="130" cy="124" r="11"/><circle cx="156" cy="124" r="11"/><circle cx="226" cy="124" r="11"/><circle cx="252" cy="124" r="11"/><circle cx="278" cy="124" r="11"/><circle cx="104" cy="124" r="11"/></g><g fill="#9A9A9A"><circle cx="36" cy="124" r="4"/><circle cx="64" cy="124" r="4"/><circle cx="104" cy="124" r="4"/><circle cx="130" cy="124" r="4"/><circle cx="156" cy="124" r="4"/><circle cx="226" cy="124" r="4"/><circle cx="252" cy="124" r="4"/><circle cx="278" cy="124" r="4"/></g></svg>';
 const SAWMILL_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 150" role="img" aria-label="A saw mill with people cutting wood"><rect x="0" y="134" width="320" height="16" fill="#E4D9C5"/><rect x="0" y="133" width="320" height="2" fill="#CDBE9F"/><path d="M10 52 L160 14 L310 52 Z" fill="#1D3B2A"/><rect x="18" y="52" width="284" height="6" fill="#2F5D46"/><rect x="24" y="58" width="8" height="76" fill="#2F5D46"/><rect x="288" y="58" width="8" height="76" fill="#2F5D46"/><rect x="32" y="58" width="256" height="76" fill="#F7F2E8"/><g stroke="#8A3E14" stroke-width="1.2"><rect x="232" y="112" width="52" height="7" rx="2" fill="#D98A4E"/><rect x="232" y="104" width="52" height="7" rx="2" fill="#E3A066"/><rect x="232" y="96" width="52" height="7" rx="2" fill="#C2652A"/><rect x="236" y="88" width="44" height="7" rx="2" fill="#D98A4E"/><rect x="232" y="120" width="52" height="7" rx="2" fill="#C2652A"/></g><rect x="78" y="100" width="124" height="8" rx="2" fill="#5B5246"/><rect x="86" y="108" width="8" height="26" fill="#5B5246"/><rect x="186" y="108" width="8" height="26" fill="#5B5246"/><g transform="translate(140 92)"><path fill="#9AA5A8" d="M0-26 L4-20 L10-24 L12-17 L19-18 L18-11 L25-9 L21-3 L26 2 L20 6 L23 12 L16 13 L16 20 L9 18 L6 25 L0 20 L-6 25 L-9 18 L-16 20 L-16 13 L-23 12 L-20 6 L-26 2 L-21-3 L-25-9 L-18-11 L-19-18 L-12-17 L-10-24 L-4-20 Z"/><circle r="5" fill="#5B5246"/></g><rect x="66" y="88" width="62" height="12" rx="6" fill="#C2652A" stroke="#8A3E14" stroke-width="1.2"/><circle cx="72" cy="94" r="4" fill="#E3A066" stroke="#8A3E14"/><rect x="152" y="91" width="40" height="9" rx="2" fill="#E3A066" stroke="#8A3E14" stroke-width="1.2"/><g fill="#C2652A" opacity=".6"><circle cx="152" cy="84" r="1.4"/><circle cx="158" cy="80" r="1.1"/><circle cx="163" cy="86" r="1.3"/><circle cx="149" cy="78" r="1"/></g><g><circle cx="50" cy="70" r="7" fill="#7A4A2A"/><path d="M41 100 Q41 80 50 80 Q59 80 59 100 Z" fill="#1D3B2A"/><path d="M57 86 L70 92" stroke="#7A4A2A" stroke-width="4" stroke-linecap="round"/><rect x="43" y="100" width="5" height="34" fill="#3A3A3A"/><rect x="52" y="100" width="5" height="34" fill="#3A3A3A"/><path d="M42 66 Q50 58 58 66 Z" fill="#F3B733"/></g><g><circle cx="214" cy="72" r="7" fill="#7A4A2A"/><path d="M205 102 Q205 82 214 82 Q223 82 223 102 Z" fill="#C2652A"/><path d="M206 88 L193 94" stroke="#7A4A2A" stroke-width="4" stroke-linecap="round"/><rect x="207" y="102" width="5" height="32" fill="#3A3A3A"/><rect x="216" y="102" width="5" height="32" fill="#3A3A3A"/><path d="M206 68 Q214 60 222 68 Z" fill="#F3B733"/></g></svg>';
@@ -454,8 +464,10 @@ const FIELD = {details:"Item description", load_date:"Date",truck_stage:"Stage",
   sawmill_id:"Mill",wood_type:"Wood",unit:"Unit",quantity:"Quantity",length_ft:"Length (ft)",size_grade:"Size",line_status:"Line status",loaded_on:"Loaded on",
   rate:"Rate (₹)",adjustment:"Adjustment (₹)",line_id:"Item",cost_type:"Category",amount:"Amount (₹)",paid_to:"Paid to",paid_on:"Paid on",note:"Note",
   invoice_no:"Invoice no",invoice_date:"Invoice date",sale_unit:"Sale unit",sale_qty:"Sale qty",sale_rate:"Sale rate (₹)",sale_adjustment:"Sale adjustment (₹)",gst_amount:"GST (₹)",gst_mode:"GST",gst_rate:"GST rate",gst_manual:"GST typed by hand",gst_reason:"Why GST was typed",paid_by:"Paid by",credit_days:"Credit days",
-  party_kind:"Paid by/to",mode:"Mode",reference:"Reference",kind:"Document",file_name:"File",storage_path:"File",mime_type:"Type",size_bytes:"Size",load_id:"Load"};
-const ENTITY = {load_tallies:"Piece tally", loads:"Load", load_allocations:"Sawmill", load_lines:"Wood item", line_prices:"Purchase rate", load_costs:"Expense", load_billing:"Bill", payments:"Payment", load_files:"Document", sawmill_rates:"Rate card", note:"Update"};
+  remark:"Remarks",section:"Part",party_kind:"Paid by/to",mode:"Mode",reference:"Reference",kind:"Document",file_name:"File",storage_path:"File",mime_type:"Type",size_bytes:"Size",load_id:"Load"};
+const REMARKS = {general:"General details", purchase:"Purchase details", sale:"Sale details", freight:"Freight details", photos:"Photos", overall:"Remarks"};
+const remarkOk = k => seesBuyer() && (k === "purchase" ? canSeeRates() : k === "sale" ? can("finance") : k === "freight" ? canSeeExp() : true);
+const ENTITY = {load_remarks:"Remarks", load_tallies:"Piece tally", loads:"Load", load_allocations:"Sawmill", load_lines:"Wood item", line_prices:"Purchase rate", load_costs:"Expense", load_billing:"Bill", payments:"Payment", load_files:"Document", sawmill_rates:"Rate card", note:"Update"};
 
 // CFG.fetch is only set by the demo page (sample data in the browser); the live app uses the network.
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {auth:{persistSession:true, autoRefreshToken:true}, ...(CFG.fetch ? {global:{fetch: CFG.fetch}} : {})});
@@ -475,7 +487,11 @@ const isAdmin = () => can("finance");
 const canSeeExp = () => can("expenses") || can("finance");
 const canSeeRates = () => can("finance") || can("rates");
 const canTally = () => can("finance");   // owner, 30 Nov 2026: staff do not use the piece tally
-const seesHistory = () => canSeeExp();    // owner, 30 Nov 2026: updates and history are for the owner and accountant only (enforced in the database)
+/* Owner, 29 Dec 2026: client details (buyer, destination, e-way bill, bill papers, remarks, history) are never for a Staff login,
+   even one with Planning or Freight ticked. The database enforces the same (028). */
+const seesBuyer = () => can("finance") || (!isStaffRole() && (can("plan") || can("expenses")));
+const canComplete = () => isOwner() || can("finance");   // 29 Dec 2026: the accountant completes loads too
+const seesHistory = () => canSeeExp() && seesBuyer();    // owner, 30 Nov 2026: updates and history are for the owner and accountant only (enforced in the database)
 const DONE_STAGES = ["delivered","completed"];
 const ROLE_NAME = {owner:"Owner", accountant:"Accountant", freight:"Freight & expenses", staff:"Staff", mill:"Mill staff"};
 /* Owner, 3 Dec 2026: staff stop at Loaded. They see only Under loading and Loaded; a truck that has left
@@ -503,6 +519,7 @@ const person = id => { const p = S.people[id]; return p ? (p.full_name || p.phon
 /* Initials avatar for a person (owner forest, accountant sand, staff amber). */
 const avatar = (id, big) => { const p = S.people[id]; const n = p ? (p.full_name || p.phone || p.email || "?") : "?"; const ini = n.replace(/\(.*?\)/g, "").trim().split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase() || "?"; return `<span class="av ${p ? esc(p.role) : ""}${big ? " big" : ""}" aria-hidden="true">${esc(ini)}</span>`; };
 const millName = id => { const m = S.sawmills.find(x => x.id === id); return m ? m.name + (m.place ? ", " + m.place : "") : (id ? "Mill #" + id : "—"); };
+const buyersOn = () => S.parties.filter(p => p.kind === "buyer" && !p.deleted_at), transOn = () => S.parties.filter(p => p.kind === "transporter" && !p.deleted_at), millsOn = () => S.sawmills.filter(m => !m.deleted_at);   // deleted ones stay only on old records
 const partyName = id => { const p = S.parties.find(x => x.id === id); return p ? p.name + (p.city ? ", " + p.city : "") : (id ? "#" + id : "—"); };
 const stagePill = s => { s = shownStage(s); return s ? `<span class="pill s-${esc(s)}">${esc(STAGE[s] || s)}</span>` : ""; };
 const billPill = s => s ? `<span class="pill b-${esc(s)}">${esc(BILL[s] || s)}</span>` : "";
@@ -917,6 +934,8 @@ async function route(soft){
   if (h === "#/parties") return isAdmin() ? renderParties() : (location.hash = "#/mills");
   if ((m = h.match(/^#\/party\/(buyer|mill|transporter)\/(\d+)$/))) return isAdmin() ? renderParty(m[1], Number(m[2])) : (location.hash = "#/");
   if ((m = h.match(/^#\/ledger\/(buyer|mill|transporter)\/(\d+)$/))) return isAdmin() ? renderLedger(m[1], Number(m[2])) : (location.hash = "#/");
+  if (h === "#/reports") return isAdmin() ? renderReports() : (location.hash = "#/");
+  if ((m = h.match(/^#\/contacts(?:\/(\w+))?$/))) return seesBuyer() ? renderContacts(m[1] || null) : (location.hash = "#/");
   if (h === "#/daypay") return isAdmin() ? renderDayPayments() : (location.hash = "#/");
   if (h === "#/more") return renderMore();
   if (h === "#/day") return isOwner() ? (location.hash = "#/attendance") : renderMyDay();
@@ -963,6 +982,7 @@ WIDE.addEventListener("change", () => updateSide());
    ===================================================================== */
 /* Quick-action icons (simple line drawings inside coloured circles). */
 const ICON = {
+  report:'<path d="M4 20V4M4 20h16"/><path d="M8 16v-5M12.5 16V8M17 16v-3"/>', book:'<path d="M6 3h12v18H6z"/><circle cx="12" cy="10" r="2.4"/><path d="M8.5 16.5c.4-2 1.8-3 3.500-3s3.100 1 3.500 3M3.500 7h2.500M3.500 12h2.500M3.500 17h2.500"/>',
   plus:'<path d="M12 5v14M5 12h14"/>', truck:'<path d="M2 7h11v9H2zM13 10h4l3 3v3h-7z"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>',
   list:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>', chat:'<path d="M4 5h16v11H8l-4 4z"/>',
   mill:'<path d="M4 20V9l8-5 8 5v11M9 20v-6h6v6"/>', rupee:'<path d="M7 5h10M7 9h10M9 5c4 0 6 1.5 6 4s-2 4-6 4H7l7 6"/>',
@@ -1000,6 +1020,8 @@ async function renderHome(){
   if (seesHistory()) qa.push(qaItem("#/updates", "chat", "Updates", "#7a4fb0"));
   if (canSeeExp()) qa.push(qaItem("#/expenses", "fuel", "Expenses", "#c2410c"));
   if (can("finance")) qa.push(qaItem("#/parties", "rupee", "Find a client", "#0f766e"));
+  if (can("finance")) qa.push(qaItem("#/reports", "report", "Reports", "#be185d"));
+  if (seesBuyer()) qa.push(qaItem("#/contacts", "book", "Contacts", "#0369a1"));
   if (canSeeRates()) qa.push(qaItem("#/rates", "rate", "Sawmill rates", "#a16207"));
   qa.push(qaItem("#/mills", "mill", "Mills", "#6d4220"));
   qa.push(qaItem("#/export", "sheet", "Excel", "#15803d"));
@@ -1068,7 +1090,7 @@ function renderLoads(){
   const qq = S.q.trim().toLowerCase();
   let rows = loadSearch(L.filter(l => match(l, S.filter)), qq);
   let h = `<div class="chips" role="group" aria-label="Filter">${filters.map(([k, n]) => `<button class="chip" data-f="${k}" aria-pressed="${S.filter === k}">${esc(n)}<span class="c">${L.filter(l => match(l, k)).length}</span></button>`).join("")}</div>
-    <input class="search" id="search" type="search" placeholder="${isOffice() ? "Search load, truck, driver, buyer, invoice" : "Search load, truck, driver"}" value="${esc(S.q)}" aria-label="Search">`;
+    <input class="search" id="search" type="search" placeholder="${seesBuyer() ? "Search load, truck, driver, buyer, invoice" : "Search load, truck, driver"}" value="${esc(S.q)}" aria-label="Search">`;
   if (S.filter === "check" && rows.length) h += `<div class="row" style="margin-bottom:10px"><span class="grow small mut">Open each load to see what changed, or</span><button class="btn sm" id="markAll">Mark all ${rows.length} checked</button></div>`;
   h += rows.length ? `<div class="lgrid">${rows.map(loadCard).join("")}</div>` : `<div class="empty">${L.length ? "No loads match." : "No loads yet."}</div>`;
   h += `<a class="btn acc block" href="${can("plan") ? "#/new" : "#/register"}" style="margin-top:6px">${can("plan") ? "+ New load" : "+ Add Truck"}</a>`;
@@ -1089,7 +1111,7 @@ function loadCard(l){
   const slipWarn = slipRequired() && (isOffice() ? ["under_loading","loaded","in_transit"] : ["under_loading"]).includes(l.truck_stage) && Number(l.allocs_without_slip) > 0 ? `<span class="pill l-loading">${l.allocs_without_slip} weigh slip${l.allocs_without_slip > 1 ? "s" : ""} missing</span>` : "";
   return `<button class="loadc ${fl === "ok" ? "" : fl}" data-load="${l.id}">
     <div class="t1"><span class="no">${esc(l.load_no)}</span>${l.vehicle_no ? `<span class="veh">${esc(l.vehicle_no)}</span>` : ""}${flag}<span class="grow"></span>${stagePill(l.truck_stage)}${can("finance") && l.bill_stage && l.bill_stage !== "not_ready" ? billPill(l.bill_stage) : ""}</div>
-    <div class="t2">${esc(l.mills_count ? l.mills_count + (l.mills_count > 1 ? " sawmills" : " sawmill") : "No sawmills yet")}${isOffice() ? ` → ${esc(l.party_name || "Party not set")}${l.destination ? ", " + esc(l.destination) : ""}` : ""}</div>
+    <div class="t2">${esc(l.mills_count ? l.mills_count + (l.mills_count > 1 ? " sawmills" : " sawmill") : "No sawmills yet")}${seesBuyer() ? ` → ${esc(l.party_name || "Party not set")}${l.destination ? ", " + esc(l.destination) : ""}` : ""}</div>
     <div class="t3">${l.qty_summary ? `<span class="num">${esc(l.qty_summary)}</span>` : ""}${can("finance") && l.invoice_total != null ? `<span class="num"><b>${inr(l.invoice_total)}</b></span>` : ""}${docWarn}${slipWarn}</div>
     ${pct ? `<div class="bar ${pct >= 100 ? "full" : ""}"><i style="width:${pct}%"></i></div>` : ""}
     <div class="t4 ${fl === "edited" ? "" : "mut"}" ${fl === "edited" ? 'style="color:var(--red)"' : ""}>${esc(dExact(l.last_at || l.created_at))} · ${esc(person(l.last_by || l.created_by))}</div>
@@ -1103,7 +1125,7 @@ async function renderLoad(id, opt = {}){
   const h0 = here();
   chrome("Load", {back:true, nav:"loads"});
   $("app").innerHTML = `<div class="empty">Loading…</div>`;
-  let L, allocs, lines, acts, files, costs = [], bill = null, pays = [], sets, tallies = [];
+  let L, allocs, lines, acts, files, costs = [], bill = null, pays = [], sets, tallies = [], rmk = {}, noRmk = false;
   try {
     [L, allocs, lines, acts, files, sets, tallies] = await Promise.all([
       q(sb.from("v_loads").select("*").eq("id", id).maybeSingle()),
@@ -1117,6 +1139,7 @@ async function renderLoad(id, opt = {}){
     S.settings = Object.fromEntries(sets.map(x => [x.key, Number(x.value)]));
     if (isOffice() && allocs.some(a => !S.sawmills.some(m => m.id === a.sawmill_id))) S.sawmills = await fetchMills();   // a mill saved on another phone: get its owner name
     if (canSeeExp()) costs = await q(sb.from("load_costs").select("*").eq("load_id", id).order("id"));
+    if (seesBuyer()) try { rmk = Object.fromEntries((await q(sb.from("load_remarks").select("section,remark").eq("load_id", id))).map(x => [x.section, x.remark])); } catch(e) { noRmk = true; }   // database not updated yet
     if (can("finance")) [bill, pays] = await Promise.all([
       q(sb.from("load_billing").select("*").eq("load_id", id).maybeSingle()),
       q(sb.from("payments").select("*").eq("load_id", id).order("paid_on").order("id"))
@@ -1143,6 +1166,8 @@ async function renderLoad(id, opt = {}){
   const hasPhoto = files.some(f => f.kind === "Driver with truck");
   const photoGate = photoRequired() && !OWNER_STAGES.includes(L.truck_stage) && !hasPhoto;   // only when the owner made the photo compulsory
   const r = (label, val) => `<dt>${label}</dt><dd>${val}</dd>`;
+  /* Remarks for each part (owner's list, 29 Dec 2026). Only the owner and accountant see them. */
+  const rem = k => noRmk || !remarkOk(k) ? "" : `<div class="remk" data-remk="${k}">${rmk[k] ? `<span class="small"><b>Remarks:</b> <span style="white-space:pre-wrap">${esc(rmk[k])}</span></span> <button class="linkbtn" data-rem="${k}">Edit</button>` : `<button class="linkbtn" data-rem="${k}">+ Remarks</button>`}</div>`;
   let h = "";
 
   if (seesHistory() && L.my_flag === "edited") h += `<div class="banner red"><span class="grow"><b>${fresh.length} change${fresh.length === 1 ? "" : "s"} since you checked</b> (${esc(dExact(since))}).<br>Last: <b>${esc(dExact(L.last_at))}</b> by ${esc(person(L.last_by))}. Shown in red below.</span><button class="btn sm" id="chk">Mark checked</button></div>`;
@@ -1155,7 +1180,7 @@ async function renderLoad(id, opt = {}){
     return a ? `<div class="banner green" id="doneNote" style="margin:10px 0 0"><span class="grow">Completed by <b>${esc(person(a.actor))}</b> · ${esc(dExact(a.at))}${a.reason ? `<br>Note: ${esc(a.reason)}` : ""}</span></div>` : "";
   };
   /* Staff get one big button that says what to do next (owner, 30 Nov 2026). */
-  const staffUi = !seesHistory() && !can("plan");
+  const staffUi = !canSeeExp() && !can("plan");
   const slipOf = a => files.some(f => f.kind === "Weigh slip" && f.allocation_id === a.id);
   const nextStep = () => {
     const st = L.truck_stage;
@@ -1174,7 +1199,7 @@ async function renderLoad(id, opt = {}){
   };
   const step = staffUi && L.truck_stage !== "cancelled" ? nextStep() : null;
   let next = ci >= 0 && ci < stages.length - 1 ? stages[ci + 1] : null;
-  if (next && next[0] === "completed" && !isOwner()) next = null;
+  if (next && next[0] === "completed" && !canComplete()) next = null;
   h += `<div class="card" id="stageCard"><div class="sect"><h3>Truck stage</h3>${stagePill(L.truck_stage)}</div>
     ${L.truck_stage === "cancelled" ? `<p class="mut small">This load was cancelled.</p>` : `<div class="stepper">${stages.map(([k, n], i) => `<div class="step ${i < ci ? "done" : i === ci ? "cur" : ""}"><i></i>${esc(n)}</div>`).join("")}</div>`}
     ${staffUi ? (step ? `<div class="small mut" style="margin-bottom:6px">Next step</div><button class="btn pri block big" id="nextStep">${esc(step.label)}</button>${step.hint ? `<p class="small mut" style="margin:6px 0 0">${esc(step.hint)}</p>` : ""}`
@@ -1201,10 +1226,10 @@ async function renderLoad(id, opt = {}){
   h += `<div class="card"><div class="sect"><h3><span class="stepno">1</span>Truck and driver</h3>${staffLocked ? "" : `<a class="btn sm" href="#/edit/${L.id}">Edit</a>`}</div><dl class="kv">
     ${r("Date", esc(dDay(L.load_date)))}${r("Truck no", esc(L.vehicle_no || "—"))}${r("Capacity", esc(cap || "—"))}
     ${r("Driver", esc([L.driver_name, L.driver_phone].filter(Boolean).join(" · ") || "—"))}${isOwner() ? r("Transporter", esc(L.transporter_name || "—")) : ""}
-    ${isOffice() ? r("Party / consignee", esc(L.party_name ? L.party_name + (L.party_city ? ", " + L.party_city : "") : "—")) + r("Destination", esc([L.destination, L.destination_state].filter(Boolean).join(", ") || "—")) + r("E-way bill", esc(L.eway_bill_no || "—")) : ""}${L.notes ? r("Notes", esc(L.notes)) : ""}</dl>
+    ${seesBuyer() ? r("Party / consignee", esc(L.party_name ? L.party_name + (L.party_city ? ", " + L.party_city : "") : "—")) + r("Destination", esc([L.destination, L.destination_state].filter(Boolean).join(", ") || "—")) + r("E-way bill", esc(L.eway_bill_no || "—")) : ""}${L.notes ? r("Notes", esc(L.notes)) : ""}</dl>
     ${!hasPhoto && photoRequired() ? `<div class="mustbox" id="photoMust">Driver photo with truck is mandatory.<div class="small" style="font-weight:400">A clear photo of the driver standing beside this truck. ${OWNER_STAGES.includes(L.truck_stage) ? "Needed before sawmills are added once the truck is loading." : "Sawmills and loading stay locked until it is uploaded."}</div></div>` : ""}
     <div class="docs">${DOCS_LIST().map(docTile).join("")}</div>
-    <div class="row" style="margin-top:12px">${L.driver_phone ? `<a class="btn sm" href="tel:${esc(String(L.driver_phone).replace(/[^\d+]/g, ""))}">Call driver</a><a class="btn sm wa" target="_blank" rel="noopener" href="https://wa.me/91${esc(String(L.driver_phone).replace(/\D/g, "").slice(-10))}?text=${encodeURIComponent(locText(L))}">Ask location</a>` : ""}</div></div>`;
+    <div class="row" style="margin-top:12px">${L.driver_phone ? `<a class="btn sm" href="tel:${esc(String(L.driver_phone).replace(/[^\d+]/g, ""))}">Call driver</a><a class="btn sm wa" target="_blank" rel="noopener" href="https://wa.me/91${esc(String(L.driver_phone).replace(/\D/g, "").slice(-10))}?text=${encodeURIComponent(locText(L))}">Ask location</a>` : ""}</div>${rem("general")}</div>`;
 
   // ---- step 2: sawmills and wood items
   const guide = capGuide(L);
@@ -1213,6 +1238,7 @@ async function renderLoad(id, opt = {}){
   if (addLocked && !staffLocked) h += `<p class="small mut" style="margin-top:0">${L.truck_stage === "cancelled" ? "Cancelled." : "This load is " + esc(STAGE[L.truck_stage]) + "."} To add a sawmill or a wood item, move it back to Under loading first.</p>`;
   if (photoGate) h += `<p class="small" style="color:var(--red);font-weight:700;margin-top:0">Upload the driver photo with the truck first.</p>`;
   if (guide && L.cft_total) { const pct = Math.min(100, Math.round(Number(L.cft_total) / guide * 100)); h += `<div class="small mut">${esc(qty(L.cft_total, "CFT"))} of ${L.capacity_cft ? "" : "about "}${esc(qty(guide, "CFT"))}${L.capacity_cft ? " capacity" : ` for a ${Number(L.capacity_t)} T lorry (owner's guide)`}</div><div class="bar ${pct >= 100 ? "full" : ""}" style="margin-bottom:12px"><i style="width:${pct}%"></i></div>`; }
+  if (canSeeRates() && can("rates") && lines.length) { const n = lines.filter(x => x.rate == null).length; h += `<button class="btn block ${n ? "pri" : ""}" id="setRates" style="margin-bottom:12px">${n ? `Set rates (${n} item${n > 1 ? "s" : ""} without a rate)` : "Change rates"}</button>`; }
   h += allocs.length ? allocs.map(a => {
     const its = lines.filter(x => x.allocation_id === a.id);
     const chgA = freshIds.has("load_allocations:" + a.id);
@@ -1222,13 +1248,14 @@ async function renderLoad(id, opt = {}){
       ${(canTally() ? tallies : []).filter(t => t.allocation_id === a.id).map(t => { const tt = tallyTotals(t.counts), chgT = freshIds.has("load_tallies:" + t.id);
         return `<div class="tally" ${chgT ? 'style="background:#fff7f6"' : ""}><div class="row"><b class="grow">Piece tally · ${esc(t.wood_type)}</b>${chgT ? `<span class="flag edited">Changed</span>` : ""}<a class="btn sm" href="#/tally/${a.id}/${t.id}" data-opentally="${t.id}">Open tally</a></div>
           <div class="small"><b class="num">${esc(cft2(tt.cft))} CFT</b> · ${esc(pcsTxt(tt.pcs))} pcs · ${esc(Object.keys(tt.th).sort((x, y) => x - y).map(thTxt).join(", "))} thick</div></div>`; }).join("")}
-      ${its.length ? its.map(ln => {
-        const chg = freshIds.has("load_lines:" + ln.id) || freshIds.has("line_prices:" + ln.id);
-        return `<div class="item" ${chg ? 'style="background:#fff7f6"' : ""}><div class="row"><b class="grow">${esc(ln.wood_type)}</b>${chg ? `<span class="flag edited">Changed</span>` : ""}${ln.tally_id && canTally() ? `<span class="na-pill">From tally</span>` : ""}</div>
-          <div class="small"><b class="num">${esc(ln.tally_id ? cft2(ln.quantity) + " CFT" : qty(ln.quantity, ln.unit))}</b> · ${esc(GRADES[ln.size_grade] || (detailsOf(ln).length ? "Others" : "Size not set"))}</div>${detHtml(ln)}
-          ${canSeeRates() ? `<div class="price">Purchase: ${ln.rate != null ? `<b class="num">${inr(ln.rate)}</b> per ${esc(ln.unit)}${Number(ln.adjustment) ? ` ${Number(ln.adjustment) < 0 ? "−" : "+"} ${inr(Math.abs(Number(ln.adjustment)))} adj.` : ""} = <b class="num">${inr(ln.amount)}</b>${ln.gst_mode && ln.gst_mode !== "none" ? ` + ${esc(gstWord(ln.gst_mode, ln.gst_rate))} ${inr(ln.gst_amount)} = <b class="num">${inr(ln.amount_with_gst)}</b>` : ""}` : `<span class="mut">no rate yet</span>`} ${can("rates") ? `<button class="btn sm" data-rate="${ln.id}" style="margin-left:6px">${ln.rate != null ? "Change rate" : "Set rate"}</button>` : ""}</div>` : ""}
-          <div class="row" style="margin-top:6px">${ln.tally_id ? (canTally() ? `<a class="btn sm" href="#/tally/${a.id}/${ln.tally_id}">Open tally</a>` : "") : (staffLocked ? "" : `<button class="btn sm" data-item="${ln.id}">Edit</button>`)}</div></div>`;
-      }).join("") : `<p class="small mut">No wood items yet.</p>`}
+      ${its.length ? `<div class="items">` + its.map(ln => {
+        const chg = freshIds.has("load_lines:" + ln.id) || freshIds.has("line_prices:" + ln.id), adj = Number(ln.adjustment);
+        const acts = [canSeeRates() && can("rates") ? `<button class="linkbtn" data-rate="${ln.id}">${ln.rate != null ? "Rate" : "Set rate"}</button>` : "", ln.tally_id ? (canTally() ? `<a class="linkbtn" href="#/tally/${a.id}/${ln.tally_id}">Tally</a>` : "") : (staffLocked ? "" : `<button class="linkbtn" data-item="${ln.id}">Edit</button>`)].join("");
+        return `<div class="item ${detailsOf(ln).length ? "wide" : ""}" ${chg ? 'style="background:#fff7f6"' : ""}><b>${esc(ln.wood_type)}</b><span>${esc(GRADES[ln.size_grade] || (detailsOf(ln).length ? "Others" : "Size not set"))}</span>
+          <b class="num">${esc(ln.tally_id ? cft2(ln.quantity) + " CFT" : qty(ln.quantity, ln.unit))}</b>${chg ? `<span class="flag edited">Changed</span>` : ""}${ln.tally_id && canTally() ? `<span class="na-pill" style="align-self:flex-start">From tally</span>` : ""}${detHtml(ln)}
+          ${canSeeRates() ? `<div class="price">${ln.rate != null ? `<span class="num">${inr(ln.rate)}</span> per ${esc(ln.unit)}${adj ? `<br>${adj < 0 ? "−" : "+"} ${inr(Math.abs(adj))} adj.` : ""}<br>= <b class="num">${inr(ln.amount)}</b>${ln.gst_mode && ln.gst_mode !== "none" ? `<br>+ ${esc(gstWord(ln.gst_mode, ln.gst_rate))} ${inr(ln.gst_amount)}<br>= <b class="num">${inr(ln.amount_with_gst)}</b>` : ""}` : `<span class="mut">no rate yet</span>`}</div>` : ""}
+          ${acts ? `<div class="acts">${acts}</div>` : ""}</div>`;
+      }).join("") + `</div>` : `<p class="small mut">No wood items yet.</p>`}
       <div class="row" style="margin-top:8px">${addLocked ? "" : `<button class="btn sm ${its.length ? "" : "pri"}" data-additem="${a.id}">+ Add wood item</button>`}${!canTally() || ["loaded","in_transit","delivered","completed","cancelled"].includes(L.truck_stage) ? "" : `<a class="btn sm" href="#/tally/${a.id}/new" data-newtally="${a.id}">+ Piece tally</a>`}${L.truck_stage === "under_loading" && !a.loading_done_at && its.length ? `<button class="btn sm pri" data-ldone="${a.id}">Loading done here + weigh slip</button>` : ""}${staffLocked ? "" : `<button class="btn sm" data-alloc="${a.id}">Edit sawmill</button>`}</div></div>`;
   }).join("") : `<p class="mut small">No sawmills yet. Add each sawmill the truck loads from, then its wood items.</p>`;
   if (can("finance") && L.purchase_total != null) {
@@ -1236,7 +1263,7 @@ async function renderLoad(id, opt = {}){
     h += pg ? `<div class="tot"><span>Purchase (before GST)</span><span class="num">${inr(L.purchase_total)}</span></div><div class="tot"><span>GST on purchases</span><span class="num">${inr(pg)}</span></div><div class="tot big"><span>Purchase total with GST</span><span class="num">${inr(Number(L.purchase_total) + pg)}</span></div>`
       : `<div class="tot big"><span>Purchase total</span><span class="num">${inr(L.purchase_total)}</span></div>`;
   }
-  h += `</div>`;
+  h += rem("purchase") + `</div>`;
 
   // ---- step 3: loading document. Owner, 8 Dec 2026: staff see the preview again (no party, no mill owner) but get no PDF; owner and accountant keep both.
   h += `<div class="card"><div class="sect"><h3><span class="stepno">3</span>Loading document</h3></div>
@@ -1259,13 +1286,13 @@ async function renderLoad(id, opt = {}){
   // The owner uploads the slip; the owner and the accountant see it and export. Staff never get this card or the slip.
   if (can("finance") && ["in_transit","delivered","completed"].includes(L.truck_stage)) {
     const fs = files.filter(f => f.kind === FINAL_SLIP);
-    h += `<div class="card" id="endCard"><div class="sect"><h3><span class="stepno">5</span>Final weigh slip and export</h3></div>
-      <div class="slip"><div class="hd"><b class="grow">Final weigh slip</b>${fs.length ? `<span class="ok-pill">${fs.length} uploaded</span>` : `<span class="na-pill">Not Uploaded</span>`}</div>
+    h += `<div class="card" id="endCard"><div class="sect"><h3><span class="stepno">5</span>Unloading kanta slip and final PDF</h3></div>
+      <div class="slip"><div class="hd"><b class="grow">Unloading kanta slip (final weigh slip)</b>${fs.length ? `<span class="ok-pill">${fs.length} uploaded</span>` : `<span class="na-pill">Not Uploaded</span>`}</div>
         ${fs.length ? `<div class="thumbs">${fs.map(f => fileTile(f)).join("")}</div>${isOwner() ? `<div class="row" style="margin-top:6px">${fs.map((f, i) => `<button class="btn sm" data-delfile="${f.id}">Remove ${fs.length > 1 ? "slip " + (i + 1) : "slip"}</button>`).join("")}</div>` : ""}`
           : `<p class="small mut" style="margin:4px 0 0">The weighbridge slip after the truck is dispatched or delivered.</p>`}
-        ${isOwner() ? `<label class="btn sm" style="margin-top:8px" for="finalPick">Upload final weigh slip</label><input type="file" id="finalPick" accept="image/*,application/pdf" multiple hidden>` : ""}</div>
-      <div class="row" style="margin-top:12px"><button class="btn pri grow" id="endPdf">Export PDF</button><button class="btn grow" id="endXlsx">Export Excel</button></div>
-      <p class="tiny mut" style="margin:6px 0 0">PDF: the owner copy with rates and amounts, with the final weigh slip on the last page. Excel: the same owner copy, the sale bill with GST, the piece tally${canSeeExp() ? ", expenses" : ""}, payments, documents and history. Amounts and totals are formulas, so changes made in Excel add up again.</p></div>`;
+        ${canComplete() ? `<label class="btn sm" style="margin-top:8px" for="finalPick">Upload unloading kanta slip</label><input type="file" id="finalPick" accept="image/*,application/pdf" multiple hidden>` : ""}</div>
+      <div class="row" style="margin-top:12px"><button class="btn pri grow" id="endPdf">Final PDF</button><button class="btn grow" id="endXlsx">Export Excel</button></div>
+      <p class="tiny mut" style="margin:6px 0 0">Final PDF: general, purchase, sale and freight details, remarks, then the vehicle photo, documents, loading and unloading kanta slips. Excel: the owner copy with rates, the sale bill with GST, the piece tally${canSeeExp() ? ", expenses" : ""}, payments, documents and history. Amounts and totals are formulas, so changes made in Excel add up again.</p></div>`;
   }
 
   // ---- billing and payments (finance). 3.18: the bill comes first, then freight (owner's sketch, 6 Dec 2026).
@@ -1286,8 +1313,8 @@ async function renderLoad(id, opt = {}){
     }
     else h += `<p class="mut small">${DONE_STAGES.includes(L.truck_stage) ? "Delivered and ready to bill." : "Create the bill when the load is delivered."}</p>`;
     const bp = pays.filter(p => p.party_kind !== "transporter");
-    h += `<div class="sect" style="margin-top:12px"><h3>Payments on this load</h3><button class="btn sm" id="addPay">+ Record payment</button></div>
-      ${bp.length ? `<table class="t">${bp.map(payRow).join("")}</table>` : `<p class="mut small">No payments from the buyer or to the sawmills yet.</p>`}</div>`;
+    h += `${rem("sale")}${bp.length ? `<div class="sect" style="margin-top:12px"><h3>Payments on this load</h3></div><table class="t">${bp.map(payRow).join("")}</table>` : ""}
+      <p class="tiny mut" style="margin:10px 0 0">Payments are entered in the ledger: ${L.party_id ? `<a href="#/party/buyer/${L.party_id}">${esc(partyName(L.party_id))}</a>` : `<a href="#/parties">Parties</a>`}.</p></div>`;
   }
 
   // ---- freight and expenses (expense / finance people only). Freight payments: who paid how much (owner's answer, 6 Dec 2026).
@@ -1307,7 +1334,7 @@ async function renderLoad(id, opt = {}){
         <div class="tot big"><span>${left < 0 ? "Paid more than the freight" : "Balance to transporter"}</span><span class="num" style="color:${left > 0 ? "var(--red)" : left < 0 ? "var(--amber)" : "var(--green)"}">${inr(Math.abs(left))}</span></div></div>
         ${tp.length ? `<table class="t" style="margin-top:8px">${tp.map(payRow).join("")}</table>` : ""}`;
     }
-    h += `</div>`;
+    h += rem("freight") + `</div>`;
   }
 
   // ---- other photos
@@ -1315,7 +1342,8 @@ async function renderLoad(id, opt = {}){
   h += `<div class="card"><div class="sect"><h3>Other photos and documents</h3></div>
     ${others.length ? `<div class="files">${others.map(f => `<div class="file">${fileTile(f)}<div class="cap"><b>${esc(f.kind)}</b>${freshIds.has("load_files:" + f.id) ? ' <span class="flag edited">New</span>' : ""}<div class="mut">${esc(dShort(f.created_at))} · ${esc(person(f.created_by))}</div>${isOwner() || f.created_by === S.user.id ? `<button class="btn sm red" style="margin-top:6px;width:100%" data-delfile="${f.id}">Remove</button>` : ""}</div></div>`).join("")}</div>` : `<p class="mut small">E-way bill, lorry receipt, loading photos.</p>`}
     <div class="row"><select class="in grow" id="fKind" aria-label="Photo type">${FILE_KINDS.map(k => `<option>${esc(k)}</option>`).join("")}</select><label class="btn" for="fPick" id="fPickBtn">+ Add photo</label></div>
-    <input type="file" id="fPick" accept="image/*,application/pdf" hidden></div>`;
+    <input type="file" id="fPick" accept="image/*,application/pdf" hidden>${rem("photos")}</div>`;
+  if (!noRmk && seesBuyer()) h += `<div class="card" id="remCard"><div class="sect" style="margin-bottom:4px"><h3>Remarks</h3></div><p class="small mut" style="margin:0 0 6px">About the whole load. Staff never see this, or the remarks on each part above.</p>${rem("overall")}</div>`;
 
   // ---- updates and history: owner and accountant only, major changes only (owner, 30 Nov 2026). Staff can still send a short update.
   if (seesHistory()) h += `<div class="card" id="histCard"><div class="sect"><h3>Updates and history</h3><a class="small" href="#/updates">All loads →</a></div><p class="small mut" style="margin:-4px 0 10px">Only rates, freight and charges, bills, payments and updates.</p>
@@ -1341,10 +1369,13 @@ async function renderLoad(id, opt = {}){
     if (needsPhoto(target)) return blockPhoto();
     if (target === "loaded" && slipRequired()) { const miss = allocs.filter(a => !files.some(f => f.kind === "Weigh slip" && f.allocation_id === a.id)); if (miss.length) return toast("Upload the weigh slip for: " + miss.map(a => a.sawmill_name).join(", "), true); }
     const doneStaff = staffUi && target === "loaded";
-    const v = sure ? {} : await sheet({title: target === "completed" ? "Complete " + L.load_no : doneStaff ? "Change stage to Loaded · " + L.load_no : "Move to " + STAGE[target], intro: target === "completed" ? "The last step: you approve the load as complete." : doneStaff ? "The truck moves to <b>Loaded</b>. Then WhatsApp opens with the message to the owner ready: tap Send." : `From <b>${esc(STAGE[L.truck_stage])}</b> to <b>${esc(STAGE[target])}</b>.`, fields: target === "completed" ? [noteField()] : [], ok: target === "completed" ? "Complete" : doneStaff ? "Change to Loaded" : "Move"});
+    const v = sure ? {} : await sheet({title: target === "completed" ? "Complete " + L.load_no : doneStaff ? "Change stage to Loaded · " + L.load_no : "Move to " + STAGE[target], intro: target === "completed" ? (L.truck_stage === "delivered" ? "" : "The truck is marked Delivered too. ") + "The last step: you approve the load as complete." : doneStaff ? "The truck moves to <b>Loaded</b>. Then WhatsApp opens with the message to the owner ready: tap Send." : `From <b>${esc(STAGE[L.truck_stage])}</b> to <b>${esc(STAGE[target])}</b>.`, fields: target === "completed" ? [noteField()] : [], ok: target === "completed" ? "Complete" : doneStaff ? "Change to Loaded" : "Move"});
     if (!v) return;
     const was = L.truck_stage;
-    try { if (target === "loaded") await finishItems(); await q(sb.from("loads").update(stageRec(target, v)).eq("id", id)); toast("Stage updated."); reload(); vehTick(true); }
+    try {
+      if (target === "loaded" || target === "completed") await finishItems();
+      if (target === "completed" && was !== "delivered") await q(sb.from("loads").update({truck_stage:"delivered", change_reason:null}).eq("id", id));   // Completed chosen straight away: Delivered is recorded on the way
+      await q(sb.from("loads").update(stageRec(target, v)).eq("id", id)); toast("Stage updated."); reload(); vehTick(true); }
     catch(e) { return toast(errText(e), true); }
     if (target === "loaded") loadedAlert(L, was, allocs, lines);
   };
@@ -1356,7 +1387,7 @@ async function renderLoad(id, opt = {}){
     moveTo("loaded");
   };
   if ($("setStage")) $("setStage").onclick = async () => {
-    const opts = [...stages.filter(([k]) => k !== "completed" || isOwner() || L.truck_stage === "completed"), ...(can("plan") ? [["cancelled","Cancelled"]] : [])];
+    const opts = [...stages.filter(([k]) => k !== "completed" || canComplete() || L.truck_stage === "completed"), ...(can("plan") ? [["cancelled","Cancelled"]] : [])];
     const v = await sheet({title:"Change stage", fields:[{id:"stage", label:"New stage", type:"select", value:L.truck_stage, options:opts}], ok:"Change"});
     if (!v || v.stage === L.truck_stage) return;
     if (v.stage === "completed") return moveTo("completed");
@@ -1387,11 +1418,17 @@ async function renderLoad(id, opt = {}){
     } catch(e) { toast(errText(e), true); }
   };
   document.querySelectorAll("[data-ldone]").forEach(b => b.onclick = () => loadingDone(allocs.find(x => x.id === Number(b.dataset.ldone))));
+  document.querySelectorAll("[data-rem]").forEach(b => b.onclick = async () => {
+    const k = b.dataset.rem, v = await sheet({title:(k === "overall" ? "Remarks" : "Remarks · " + REMARKS[k]), intro:"Seen by the owner and accountant only. It is printed on the final PDF.", fields:[{id:"remark", label:"Remarks", type:"textarea", value: rmk[k] || ""}], ok:"Save"});
+    if (!v) return;
+    try { await q(sb.from("load_remarks").upsert({load_id:id, section:k, remark:v.remark}, {onConflict:"load_id,section"})); toast("Remarks saved."); reload(); } catch(e) { toast(errText(e), true); }
+  });
   // sawmills and items
   if ($("addAlloc")) $("addAlloc").onclick = () => photoGate ? blockPhoto() : allocForm(L, null, reload);
   document.querySelectorAll("[data-alloc]").forEach(b => { if (b.tagName === "BUTTON") b.onclick = () => allocForm(L, allocs.find(a => a.id === Number(b.dataset.alloc)), reload); });
   document.querySelectorAll("[data-additem]").forEach(b => b.onclick = () => itemForm(allocs.find(a => a.id === Number(b.dataset.additem)), null, reload));
   document.querySelectorAll("[data-item]").forEach(b => b.onclick = () => { const ln = lines.find(x => x.id === Number(b.dataset.item)); itemForm(allocs.find(a => a.id === ln.allocation_id), ln, reload); });
+  if ($("setRates")) $("setRates").onclick = () => ratesForm(L, allocs, lines, reload);
   document.querySelectorAll("[data-rate]").forEach(b => b.onclick = () => rateForm(L, lines.find(x => x.id === Number(b.dataset.rate)), reload));
   // PDF
   const pdfGo = (btnId, owner) => { const b = $(btnId); if (!b) return; const t = b.textContent; b.onclick = async () => { b.disabled = true; b.textContent = "Preparing PDF…"; try { await exportStaffPdf(L, allocs, lines, files, {owner}); toast("PDF ready."); } catch(e) { toast(errText(e), true); } b.disabled = false; b.textContent = t; }; };
@@ -1405,11 +1442,11 @@ async function renderLoad(id, opt = {}){
     const list = [...fp.files]; if (!list.length) return;
     const lb = document.querySelector('label[for="finalPick"]'); if (lb) lb.textContent = "Uploading…";
     try { for (const f of list) await uploadFile(id, f, FINAL_SLIP, null, `final/${id}`); toast(list.length > 1 ? list.length + " final weigh slips saved." : "Final weigh slip saved."); reload(); }
-    catch(e) { toast(errText(e), true); fp.value = ""; if (lb) lb.textContent = "Upload final weigh slip"; }
+    catch(e) { toast(errText(e), true); fp.value = ""; if (lb) lb.textContent = "Upload unloading kanta slip"; }
   };
   const ep = $("endPdf");
-  if (ep) ep.onclick = async () => { ep.disabled = true; ep.textContent = "Preparing PDF…"; try { await exportStaffPdf(L, allocs, lines, files, {owner:true, finalSlips:true}); toast("PDF ready."); } catch(e) { toast(errText(e), true); } ep.disabled = false; ep.textContent = "Export PDF"; };
-  xlBtn("endXlsx", () => loadExcel(L, allocs, lines, files, {owner:true, finalSlips:true, bill}));
+  if (ep) ep.onclick = async () => { ep.disabled = true; ep.textContent = "Preparing PDF…"; try { await exportFinalPdf(L, allocs, lines, files, {bill, costs, pays, rmk}); toast("PDF ready."); } catch(e) { toast(errText(e), true); } ep.disabled = false; ep.textContent = "Final PDF"; };
+  xlBtn("endXlsx", () => loadExcel(L, allocs, lines, files, {owner:true, finalSlips:true, bill, rmk}));
   // weigh slips: each upload goes to its own sawmill
   document.querySelectorAll("input[data-alloc]").forEach(inp => inp.onchange = async () => {
     const list = [...inp.files]; if (!list.length) return;
@@ -1421,7 +1458,6 @@ async function renderLoad(id, opt = {}){
   document.querySelectorAll("[data-receipt]").forEach(a => a.onclick = async e => { e.preventDefault(); try { const u = await signedUrl(a.dataset.receipt); window.open(u, "_blank", "noopener"); } catch(er) { toast(errText(er), true); } });
   // money
   const eb = $("editBill"); if (eb) eb.onclick = () => billForm(L, bill, reload, lines);
-  const ap = $("addPay"); if (ap) ap.onclick = () => payForm({load: L, lines}, null, reload);
   const afp = $("addFrPay"); if (afp) afp.onclick = () => payForm({load: L, lines, freight: true}, null, reload);
   document.querySelectorAll("[data-pay]").forEach(b => b.onclick = () => payForm({load: L, lines}, pays.find(x => x.id === Number(b.dataset.pay)), reload));
   if (files.length) showFileLinks(files);
@@ -1596,14 +1632,14 @@ async function allocForm(L, a, done){
   const freshMills = async () => { try { S.sawmills = await fetchMills(); } catch(e) {} };   // names saved on other phones
   if (!a) await freshMills();
   const v = await sheet({title: a ? "Edit sawmill" : "Add sawmill to " + L.load_no, intro: a ? "" : "Then add its wood items (one sawmill can have several).", fields: [
-    {id:"mill_name", label:"Party name", type:"text", list:[...new Set(S.sawmills.map(m => m.name))], value:a?.sawmill_name ?? "", required:true, placeholder:"The name you call this sawmill", hint:"Pick a saved name or type a new one."}
+    {id:"mill_name", label:"Party name", type:"text", list:[...new Set(millsOn().map(m => m.name))], value:a?.sawmill_name ?? "", required:true, placeholder:"The name you call this sawmill", hint:"Pick a saved name or type a new one."}
   ], ok: a ? "Save" : "Add sawmill", danger: a ? "Remove sawmill" : null});
   if (!v) return;
   const name = String(v.mill_name || "").trim().replace(/\s+/g, " ");
   try {
     if (v.__danger) { if (!confirm("Remove " + a.sawmill_name + " and its wood items from this truck?")) return; await q(sb.from("load_allocations").delete().eq("id", a.id)); toast("Removed."); return done(); }
     if (!name) return toast("Enter the party name.", true);
-    const find = () => (S.sawmills.find(m => norm(m.name) === norm(name)) || {}).id;
+    const find = () => (millsOn().find(m => norm(m.name) === norm(name)) || S.sawmills.find(m => norm(m.name) === norm(name)) || {}).id;
     let millId = a && norm(name) === norm(a.sawmill_name) ? a.sawmill_id : find();
     if (!millId) { await freshMills(); millId = find(); }
     if (!millId) {   // a name nobody has used yet becomes a saved sawmill for everyone
@@ -1717,6 +1753,33 @@ function gstPick(v){
 }
 const gstLive = () => { const m = sv("gst_mode"), sl = sv("gst_slab"), byAmt = sl === "other" && sv("gst_other_by") === "amt", r = byAmt ? "" : sl === "other" ? sv("gst_other") : sl; return {mode:m, rate: (m === "cgst_sgst" || m === "igst") && r !== "" && !isNaN(Number(r)) ? Number(r) : null}; };
 
+/* All the rates of a load on one sheet (owner, 29 Dec 2026): every wood item side by side with its own box, saved together. */
+async function ratesForm(L, allocs, lines, done){
+  const mills = [...new Set(lines.map(x => x.sawmill_id))]; let cards = [], taxes = [], prev = [];
+  try {
+    [cards, taxes, prev] = await Promise.all([
+      qAll(() => sb.from("sawmill_rates").select("*").in("sawmill_id", mills).lte("effective_from", L.load_date).order("effective_from", {ascending:false}).order("id", {ascending:false})),
+      q(sb.from("sawmill_tax").select("*").in("sawmill_id", mills)),
+      q(sb.from("v_lines").select("sawmill_id,wood_type,size_grade,unit,rate").in("sawmill_id", mills).not("rate", "is", null).order("id", {ascending:false}).limit(500))]);
+  } catch(e) { return toast(errText(e), true); }
+  const same = (x, y) => x.sawmill_id === y.sawmill_id && x.wood_type === y.wood_type && x.unit === y.unit;
+  const sug = ln => (cards.find(c => same(c, ln) && c.size_grade === ln.size_grade) || cards.find(c => same(c, ln) && !c.size_grade) || prev.find(c => same(c, ln) && c.size_grade === ln.size_grade) || {}).rate ?? null;
+  const its = lines.map(ln => ({ln, key:[ln.sawmill_id, ln.wood_type, ln.size_grade, ln.unit].join("|"), s: ln.rate == null ? sug(ln) : null})), any = its.some(x => x.s != null);
+  const pr = sheet({title:"Set rates · " + L.load_no, intro:"Rate for each item, then one Save. The same wood and size at the same sawmill fills by itself. Leave a box empty if the rate is not known." + (any ? " <b>Brown rates are suggestions</b> from the rate card or the last load: check them." : ""), fields:[{id:"r", type:"html", html:
+    allocs.map(a => { const xs = its.filter(x => x.ln.allocation_id === a.id); return xs.length ? `<b>${esc(a.sawmill_name)}</b><div class="items">${xs.map(({ln, s}) => `<label class="item"><b>${esc(ln.wood_type)}</b><span>${esc(GRADES[ln.size_grade] || "Others")}</span><span class="num">${esc(qty(ln.quantity, ln.unit))}</span><input class="in ${s != null ? "sug" : ""}" type="number" inputmode="decimal" step="any" min="0" data-rin="${ln.id}" value="${esc(ln.rate ?? s ?? "")}" placeholder="₹ / ${esc(ln.unit)}" aria-label="Rate for ${esc(ln.wood_type + " " + (GRADES[ln.size_grade] || "Others") + " at " + a.sawmill_name)}"><b class="num" data-ramt="${ln.id}"></b></label>`).join("")}</div>` : ""; }).join("") + `<div class="tot big"><span>Purchase, before GST</span><span class="num" id="rTot"></span></div>`}], ok:"Save rates"});
+  const val = {}, hand = new Set(), box = id => document.querySelector(`[data-rin="${id}"]`);
+  const amt = ln => val[ln.id] === "" || isNaN(Number(val[ln.id])) ? null : Math.round((Number(ln.quantity || 0) * Number(val[ln.id]) + Number(ln.adjustment || 0)) * 100) / 100;
+  const run = () => { let t = 0; its.forEach(({ln}) => { val[ln.id] = box(ln.id).value.trim(); const m = amt(ln); t += m || 0; document.querySelector(`[data-ramt="${ln.id}"]`).textContent = m == null ? "" : inr(m); }); $("rTot").textContent = inr(t); };
+  its.forEach(x => box(x.ln.id).addEventListener("input", e => { hand.add(x.ln.id); e.target.classList.remove("sug");
+    its.forEach(y => { if (y !== x && y.key === x.key && y.ln.rate == null && !hand.has(y.ln.id)) { const b = box(y.ln.id); b.value = e.target.value; b.classList.remove("sug"); } }); run(); }));
+  run();
+  if (!await pr) return;
+  if (its.some(({ln}) => val[ln.id] !== "" && !(Number(val[ln.id]) >= 0))) return toast("A rate must be a number, 0 or more.", true);
+  const rec = its.filter(({ln}) => val[ln.id] !== "" && (ln.rate == null || Number(val[ln.id]) !== Number(ln.rate))).map(({ln}) => { const tx = taxes.find(t => t.sawmill_id === ln.sawmill_id), n = ln.rate == null;   // a new rate takes the sawmill's GST setting; a saved one keeps its own
+    return {line_id:ln.id, rate:Number(val[ln.id]), adjustment:Number(ln.adjustment) || 0, gst_mode:(n ? tx?.gst_mode : ln.gst_mode) || "none", gst_rate:(n ? tx?.gst_rate : ln.gst_rate) ?? null, change_reason:null}; });
+  if (!rec.length) return toast("Nothing changed.");
+  try { await q(sb.from("line_prices").upsert(rec, {onConflict:"line_id"})); toast(rec.length + " rate" + (rec.length > 1 ? "s" : "") + " saved."); done(); } catch(e) { toast(errText(e), true); }
+}
 async function rateForm(L, ln, done){
   let card = null, last = null, tax = null;
   try {
@@ -1775,7 +1838,12 @@ async function billForm(L, b, done, lines = []){
   const old = b && b.gst_mode == null && Number(b.gst_amount) > 0;   // a bill from before 3.18 with a typed GST amount
   const gf = gstFields(b ? (b.gst_mode ?? (old ? "typed" : "none")) : "", b?.gst_rate, "", {allowAmount:true, manual:b?.gst_manual, amount:b?.gst_amount, reason:b?.gst_reason});
   if (old) gf[0].options = [...gf[0].options, ["typed", "Typed amount (old bill)"]];
-  const pr = sheet({title: b ? "Edit bill" : "Create bill", intro:`${(bp => bp ? `Billed to <b>${esc(bp.name)}</b>${bp.phone ? " · " + esc(bp.phone) : ""}${bp.gstin ? " · GSTIN " + esc(bp.gstin) : ""}<br>` : "")(partyOf(L))}Invoice total = quantity × rate ± adjustment + GST. Due date = invoice date + credit days.`, fields:[
+  const bl = S.parties.filter(p => p.kind === "buyer" && (!p.deleted_at || p.id === L.party_id));
+  const pr = sheet({title: b ? "Edit bill" : "Create bill", intro:`Invoice total = quantity × rate ± adjustment + GST. Due date = invoice date + credit days.`, fields:[
+    {id:"party_id", label:"Bill to (buyer)", type:"select", value:L.party_id ?? "", required:true, options:[["", "Choose the buyer…"], ...bl.map(p => [p.id, p.name + (p.city ? ", " + p.city : "")]), ["new", "+ Add a new buyer"]], hint:"This is also the buyer on the load. Staff do not see it."},
+    {id:"new_name", label:"New buyer's name", type:"text", required:true, showIf:["party_id", "new"]},
+    {id:"new_phone", label:"New buyer's phone", type:"tel", showIf:["party_id", "new"]},
+    {id:"new_gstin", label:"New buyer's GSTIN", type:"text", showIf:["party_id", "new"]},
     {id:"invoice_no", label:"Invoice no", type:"text", value:b?.invoice_no ?? "", required:true},
     {id:"invoice_date", label:"Invoice date", type:"date", value:b?.invoice_date ?? today(), required:true},
     {id:"sale_unit", label:"Sale unit", type:"select", options:UNITS.map(u => [u, u]), value:b?.sale_unit ?? unit0},
@@ -1793,9 +1861,21 @@ async function billForm(L, b, done, lines = []){
     const gst = sv("gst_mode") === "typed" ? Number(sv("gst_amount") || 0) : byAmt ? Number(sv("gst_manual_amount") || 0) : g.rate == null ? 0 : Math.round(base * g.rate) / 100;
     return calcRows([["Taxable value", base], ...(sv("gst_mode") === "typed" ? [["GST", gst]] : gstSplit(g.mode, g.rate, gst)), ["Invoice total", base + gst, true]]);
   });
+  if (!b) $("sf_party_id").addEventListener("change", e => { const p = bl.find(x => x.id === Number(e.target.value)); if (p) $("sf_credit_days").value = p.credit_days ?? 30; });
   const v = await pr;
   if (!v) return;
   const g = gstPick(v); if (g.err) return toast(g.err, true);
+  try {   // the buyer first: the bill, the ledger and the client page all read it from the load
+    let pid = Number(v.party_id);
+    if (v.party_id === "new") {
+      const n = await q(sb.from("parties").insert({name:v.new_name, phone:v.new_phone || null, gstin:v.new_gstin || null, kind:"buyer", credit_days:num(v.credit_days) ?? 30}).select().single());
+      S.parties = S.parties.concat(n).sort((x, y) => x.name.localeCompare(y.name)); pid = n.id;
+    }
+    if (pid !== L.party_id) {
+      if (L.party_id && (await q(sb.from("payments").select("id").eq("load_id", L.id).eq("party_kind", "buyer").eq("party_id", L.party_id).limit(1))).length) return toast(partyName(L.party_id) + " has already paid for this load. Change or remove that payment first.", true);
+      await q(sb.from("loads").update({party_id: pid, change_reason:null}).eq("id", L.id));
+    }
+  } catch(e) { return toast(errText(e), true); }
   const rec = {load_id:L.id, invoice_no:v.invoice_no, invoice_date:v.invoice_date, sale_unit:v.sale_unit, sale_qty:num(v.sale_qty), sale_rate:num(v.sale_rate), sale_adjustment:num(v.sale_adjustment) || 0, gst_mode:g.gst_mode, gst_rate:g.gst_rate, gst_manual:!!g.gst_manual, gst_reason:g.gst_reason, credit_days:num(v.credit_days), change_reason:v.change_reason || (g.gst_manual ? "GST typed: " + g.gst_reason : null)};
   if (v.gst_mode === "typed") rec.gst_amount = num(v.gst_amount) || 0;   // with GST the database works out the amount
   if (g.gst_manual) rec.gst_amount = g.gst_amount;                       // typed by hand, with its reason (owner, 7 Dec 2026)
@@ -1824,6 +1904,7 @@ async function payForm(ctx, p, done){
     {id:"who", label:"Payment", type:"select", options:opts, value:cur},
     ...(tOpts.length ? [{id:"paid_by", label:"Paid by", type:"choice", options:[["us", "Aditya Traders"], ["party", partyLabel]], value:p?.paid_by ?? "us", showIf:["who", tOpts], required:true, hint:"Party: the buyer paid the lorry directly. This only records who paid; the buyer's bill is not changed."}] : []),
     {id:"amount", label:"Amount (₹)", type:"number", value:p?.amount ?? "", required:true, min:0.01},
+    ...(!L && !p && (ctx.loads || []).length ? [{id:"load_id", label:"For which load", type:"select", value:"", options:[["", "Not for one load (general payment)"], ...ctx.loads.map(l => [l.id, [dDay(l.load_date), l.load_no, l.vehicle_no, ctx.kind === "buyer" && l.invoice_no ? "Bill " + l.invoice_no : ""].filter(Boolean).join(" · ")])], hint: ctx.kind === "buyer" ? "Choose the load and its bill becomes Paid when the full amount is in." : ""}] : []),
     {id:"paid_on", label:"Date", type:"date", value:p?.paid_on ?? today(), required:true},
     {id:"mode", label:"Mode", type:"select", options:Object.entries(MODES), value:p?.mode ?? "bank"},
     {id:"reference", label:"Reference (UTR / cheque no)", type:"text", value:p?.reference ?? ""},
@@ -1834,7 +1915,7 @@ async function payForm(ctx, p, done){
     if (v.__danger) { if (!confirm("Remove this payment?")) return; await q(sb.from("payments").delete().eq("id", p.id)); toast("Removed."); return done(); }
     const [kind, idv] = v.who.split(":");
     const rec = {party_kind:kind, party_id: kind === "mill" ? null : Number(idv), sawmill_id: kind === "mill" ? Number(idv) : null, paid_by: kind === "transporter" && v.paid_by === "party" ? "party" : "us", amount:num(v.amount), paid_on:v.paid_on, mode:v.mode, reference:v.reference || null, note:v.note || null, change_reason:v.change_reason || null};
-    if (p) await q(sb.from("payments").update(rec).eq("id", p.id)); else await q(sb.from("payments").insert({...rec, load_id: L ? L.id : null}));
+    if (p) await q(sb.from("payments").update(rec).eq("id", p.id)); else await q(sb.from("payments").insert({...rec, load_id: L ? L.id : Number(v.load_id) || null}));
     toast("Payment saved."); done();
   } catch(e) { toast(errText(e), true); }
 }
@@ -2018,7 +2099,7 @@ async function renderTally(allocId, tallyId){
 const SIZE_ORDER = {small:0, medium:1, large:2};
 /* The buyer on the loading document (owner, 7 Dec 2026): name, city and phone, for the owner and accountant only. */
 function partyOf(L){
-  if (isStaffRole() || !isOffice() || !L.party_id) return null;
+  if (!seesBuyer() || !L.party_id) return null;
   const p = (S.parties || []).find(x => x.id === L.party_id);
   if (!p && !L.party_name) return null;
   return {name: p ? p.name + (p.city ? ", " + p.city : "") : L.party_name, phone: p && p.phone ? p.phone : "", gstin: p && p.gstin ? p.gstin : ""};
@@ -2189,6 +2270,100 @@ async function exportStaffPdf(L, allocs, lines, files, {owner = false, finalSlip
   for (let i = 1; i <= n; i++) { doc.setPage(i); doc.setFontSize(7.5); doc.setTextColor(110); doc.text(plain(`Aditya Traders - ${L.load_no}${owner ? " - owner copy" : ""} - page ${i} of ${n}`), 105, 290, {align:"center"}); }
   doc.save(`${L.load_no}_${owner ? "owner_copy" : "loading_details"}.pdf`);
 }
+/* The final PDF of a load (the owner's handwritten list, 29 Dec 2026): General, Purchase, Sale and Freight details, each with its remarks,
+   then Remarks, then the photos: vehicle, documents, loading kanta slips, unloading kanta slip. Owner and accountant only. */
+async function exportFinalPdf(L, allocs, lines, files, {bill = null, costs = [], pays = [], rmk = {}} = {}){
+  if (!can("finance")) return;
+  await loadJs(JSPDF_URL, () => window.jspdf && window.jspdf.jsPDF);
+  await loadJs(AUTOTABLE_URL, () => window.jspdf && window.jspdf.jsPDF && window.jspdf.jsPDF.API && window.jspdf.jsPDF.API.autoTable);
+  const { jsPDF } = window.jspdf, doc = new jsPDF({unit:"mm", format:"a4"}), M = 12, W = 210 - 2 * M, BOTTOM = 282;
+  const plain = t => String(t ?? "").replace(/[–—]/g, "-").replace(/×/g, "x").replace(/·/g, "-").replace(/₹/g, "Rs. ").replace(/[“”]/g, '"').replace(/[‘’]/g, "'").replace(/[^\x20-\x7E\n]/g, "");
+  const dd = d => d ? new Date(String(d).length === 10 ? d + "T00:00:00+05:30" : d).toLocaleDateString("en-GB", {timeZone:"Asia/Kolkata"}).replace(/\//g, "-") : "-";
+  const nf = v => v == null || v === "" ? "-" : Number(v).toLocaleString("en-IN", {maximumFractionDigits:3}), rs = v => v == null ? "-" : "Rs. " + Number(v).toLocaleString("en-IN", {maximumFractionDigits:2});
+  const grid = {theme:"grid", styles:{font:"helvetica", fontSize:9, cellPadding:1.7, lineColor:[60, 60, 60], lineWidth:0.2, textColor:[20, 20, 20]}, margin:{left:M, right:M, bottom:15}};
+  const kcol = {fontStyle:"bold", fillColor:[244, 241, 236]}, green = {fillColor:[27, 67, 50], textColor:255, fontStyle:"bold"}, R = {halign:"right"}, B = {fontStyle:"bold"};
+  let y = 26;
+  const room = n => { if (y + n > BOTTOM) { doc.addPage(); y = 14; } };
+  const title = t => { room(24); doc.setFont("helvetica", "bold"); doc.setFontSize(11); doc.setTextColor(27, 67, 50); doc.text(t, M, y + 4); doc.setTextColor(20); y += 6; };
+  const table = o => { doc.autoTable({...grid, startY:y, ...o}); y = doc.lastAutoTable.finalY; };
+  const pairs = rows => table({body: rows.map(r => r.map(plain)), columnStyles:{0:{...kcol, cellWidth:32}, 1:{cellWidth:W / 2 - 32}, 2:{...kcol, cellWidth:32}, 3:{cellWidth:W / 2 - 32}}});
+  /* A remark in Telugu cannot be typed with the PDF's own letters, so it is drawn as a picture. */
+  const remark = (k, own) => {
+    const t = own ?? String(rmk[k] || "").trim();
+    if (!/[^\x00-\x7F–—×·₹“”‘’…]/.test(t)) table({body:[["Remarks", plain(t) || "-"]], columnStyles:{0:{...kcol, cellWidth:32}, 1:{cellWidth:W - 32}}});
+    else {
+      const c = document.createElement("canvas"), g = c.getContext("2d"), px = 8, cw = Math.round((W - 36) * px), f = "28px 'Noto Sans Telugu','Nirmala UI',Gautami,sans-serif", out = [];
+      g.font = f; t.split("\n").forEach(p => { let ln = ""; p.split(" ").forEach(w => { const n = ln ? ln + " " + w : w; if (g.measureText(n).width > cw && ln) { out.push(ln); ln = w; } else ln = n; }); out.push(ln); });
+      c.width = cw; c.height = out.length * 42 + 10; g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.fillStyle = "#141414"; g.font = f; g.textBaseline = "top"; out.forEach((l, i) => g.fillText(l, 0, i * 42 + 6));
+      const h = Math.min(c.height / px, 240); room(h + 3);
+      table({body:[["Remarks", ""]], columnStyles:{0:{...kcol, cellWidth:32}, 1:{cellWidth:W - 32, minCellHeight:h + 2}}});
+      doc.addImage(c.toDataURL("image/png"), "PNG", M + 34, y - h - 1, W - 36, h);
+    }
+    y += 5;
+  };
+  try { const lg = await logoPng(); doc.addImage(lg.data, "PNG", M, 5, 17 * lg.ratio, 17); } catch(e) {}
+  doc.setFont("helvetica", "bold"); doc.setFontSize(15); doc.text("LOAD DETAILS - FINAL", 105, 14, {align:"center"});
+  doc.setFont("helvetica", "normal"); doc.setFontSize(8.5); doc.text("For the owner and accountant only - not a tax invoice", 105, 19, {align:"center"});
+
+  const bp = partyOf(L) || {}, loadedOn = lines.map(x => x.loaded_on).filter(Boolean).sort().pop();
+  title("1. General details");
+  pairs([["Load", L.load_no, "Stage", STAGE[L.truck_stage] || L.truck_stage], ["Loading date", dd(loadedOn || L.load_date), "Truck number", L.vehicle_no || "-"],
+    ["Driver", L.driver_name || "-", "Driver phone", L.driver_phone || "-"], ["Truck capacity", L.capacity_t ? nf(L.capacity_t) + " T" : "-", "Transporter", L.transporter_name || "-"],
+    ["Sold to", bp.name || "Not entered", "Destination", [L.destination, L.destination_state].filter(Boolean).join(", ") || "-"], ["Loaded from", allocs.map(a => a.sawmill_name).join(", ") || "-", "E-way bill", L.eway_bill_no || "-"]]);
+  remark("general");
+
+  const d = loadDoc(L, allocs, lines, true), tot = d.rows.reduce((a, x) => a + (x.amount || 0), 0), gst = Math.round(d.rows.reduce((a, x) => a + (x.gst || 0), 0) * 100) / 100, miss = d.rows.filter(x => x.rate == null).length;
+  title("2. Purchase details");
+  table({head:[["Sawmill", "Wood", "Size", "Quantity", "Unit", "Rate", "Amount"]], headStyles:green, showHead:"everyPage",
+    body: d.rows.length ? [...d.rows.map(x => [...(x.first ? [{content:plain(x.mill + (x.millOwner ? "\nOwner: " + x.millOwner : "")), rowSpan:x.span, styles:{...B, valign:"middle"}}] : []), plain(x.product), x.size, x.qty, x.unit, x.rate == null ? "Not entered" : rs(x.rate), x.amount == null ? "-" : rs(x.amount)]),
+      [{content:"Quantity: " + plain(d.qtyByUnit) + (miss ? ` (${miss} item${miss > 1 ? "s" : ""} without a rate)` : ""), colSpan:5, styles:B}, {content:"Total", styles:B}, {content:rs(tot), styles:{...B, ...R}}],
+      ...(gst ? [[{content:"GST on purchases", colSpan:6}, {content:rs(gst), styles:R}], [{content:"Purchase total with GST", colSpan:6, styles:B}, {content:rs(tot + gst), styles:{...B, ...R}}]] : [])] : [[{content:"No wood items", colSpan:7}]],
+    columnStyles:{0:{cellWidth:38}, 1:{cellWidth:46}, 2:{cellWidth:17}, 3:{cellWidth:20, halign:"right"}, 4:{cellWidth:14}, 5:{cellWidth:24, halign:"right"}, 6:{cellWidth:27, halign:"right"}}});
+  remark("purchase");
+
+  title("3. Sale details");
+  if (bill) {
+    const taxable = Math.max(Number(bill.sale_qty || 0) * Number(bill.sale_rate || 0) + Number(bill.sale_adjustment || 0), 0), split = bill.gst_mode && bill.gst_mode !== "none" ? gstSplit(bill.gst_mode, bill.gst_rate, bill.gst_amount) : Number(bill.gst_amount) ? [["GST", bill.gst_amount]] : [];
+    pairs([["Bill to", bp.name || "Not entered", "GSTIN", bp.gstin || "-"], ["Invoice no", bill.invoice_no || "-", "Invoice date", dd(bill.invoice_date)], ["Sale quantity", nf(bill.sale_qty) + " " + (bill.sale_unit || ""), "Sale rate", rs(bill.sale_rate)]]);
+    table({body:[...(Number(bill.sale_adjustment) ? [["Adjustment", rs(bill.sale_adjustment)]] : []), ["Sale value" + (split.length ? " (before GST)" : ""), rs(taxable)], ...split.map(([k, x]) => [plain(k), rs(x)]), [{content:"Invoice total", styles:B}, {content:rs(L.invoice_total), styles:B}],
+      ["Received", rs(L.received || 0)], [{content:"Balance", styles:B}, {content:rs(Number(L.invoice_total || 0) - Number(L.received || 0)), styles:B}]], columnStyles:{0:{cellWidth:W - 45}, 1:{cellWidth:45, halign:"right"}}});
+  } else table({body:[["Bill not created yet"]]});
+  remark("sale");
+
+  title("4. Freight details");
+  const sum = a => a.reduce((t, x) => t + Number(x.amount || 0), 0), tp = pays.filter(x => x.party_kind === "transporter"), fr = sum(costs.filter(c => c.cost_type === "Truck Freight"));
+  table({head:[["Freight / expense", "Paid to", "Date", "Remarks", "Amount"]], headStyles:green,
+    body: costs.length ? [...costs.map(c => [plain(c.cost_type), plain(c.paid_to || "-"), dd(c.paid_on), plain(c.note || "-"), rs(c.amount)]), [{content:"Total", colSpan:4, styles:B}, {content:rs(sum(costs)), styles:{...B, ...R}}],
+      ...(tp.length ? [[{content:"Freight paid by Aditya Traders", colSpan:4}, {content:rs(sum(tp.filter(x => x.paid_by !== "party"))), styles:R}], [{content:"Freight paid by the buyer", colSpan:4}, {content:rs(sum(tp.filter(x => x.paid_by === "party"))), styles:R}], [{content:"Freight balance", colSpan:4, styles:B}, {content:rs(fr - sum(tp)), styles:{...B, ...R}}]] : [])] : [[{content:"No freight or expenses entered", colSpan:5}]],
+    columnStyles:{0:{cellWidth:46}, 1:{cellWidth:38}, 2:{cellWidth:22}, 3:{cellWidth:50}, 4:{cellWidth:30, halign:"right"}}});
+  remark("freight");
+
+  title("5. Remarks");
+  remark("overall", [rmk.overall, L.notes ? "Note on the load: " + L.notes : ""].map(x => String(x || "").trim()).filter(Boolean).join("\n"));
+
+  // photos: two side by side, each fitted in its box
+  title("6. Photos"); remark("photos");
+  const of = (...k) => files.filter(f => k.includes(f.kind)), millOf = f => (allocs.find(a => a.id === f.allocation_id) || {}).sawmill_name;
+  const groups = [["Vehicle photo", of("Driver with truck", "Loading photo")], ["Documents", files.filter(f => !["Driver with truck", "Loading photo", "Weigh slip", FINAL_SLIP].includes(f.kind))], ["Loading kanta slip", of("Weigh slip")], ["Unloading kanta slip", of(FINAL_SLIP)]];
+  const GAP = 6, CW = (W - GAP) / 2, PH = 105;
+  for (const [name, fs] of groups) {
+    const head = () => { doc.setFont("helvetica", "bold"); doc.setFontSize(10); doc.setTextColor(20); doc.text(name, M, y + 4); y += 6; };
+    if (!fs.length) { room(20); head(); doc.setFont("helvetica", "normal"); doc.setFontSize(8.5); doc.text("Not uploaded", M, y + 3); y += 8; continue; }
+    for (let i = 0; i < fs.length; i += 2) {
+      const row = await Promise.all(fs.slice(i, i + 2).map(async f => { let img = null; if (/^image\//.test(f.mime_type || "")) try { img = await photoData(f.storage_path, 1400); } catch(e) {}
+        const k = img ? Math.min(CW / img.w, PH / img.h) : 0; return {f, img, w: img ? img.w * k : CW, h: img ? img.h * k : 10}; }));
+      const rh = Math.max(...row.map(c => c.h)) + 6; room(rh + (i ? 0 : 6)); if (!i) head();   // the heading stays with its first photo
+      row.forEach((c, j) => { const x = M + j * (CW + GAP);
+        doc.setFont("helvetica", "normal"); doc.setFontSize(8.5); doc.text(doc.splitTextToSize(plain(c.f.kind === FINAL_SLIP ? "After unloading" : c.f.kind + (millOf(c.f) ? " - " + millOf(c.f) : "")), CW)[0], x, y + 3);
+        if (c.img) { doc.addImage(c.img.data, "JPEG", x, y + 5, c.w, c.h); doc.setDrawColor(60); doc.setLineWidth(0.2); doc.rect(x, y + 5, c.w, c.h); }
+        else doc.text(doc.splitTextToSize(plain(/^image\//.test(c.f.mime_type || "") ? "The photo could not be added. Open it in the app." : `PDF file "${c.f.file_name || c.f.kind}": open it in the app.`), CW), x, y + 9); });
+      y += rh + 3;
+    }
+  }
+  const n = doc.getNumberOfPages();
+  for (let i = 1; i <= n; i++) { doc.setPage(i); doc.setFont("helvetica", "normal"); doc.setFontSize(7.5); doc.setTextColor(110); doc.text(plain(`Aditya Traders - ${L.load_no} - final - prepared by ${S.me.full_name || ""}, ${dExact(new Date().toISOString())} - page ${i} of ${n}`), 105, 291, {align:"center"}); }
+  doc.save(`${L.load_no}${L.vehicle_no ? "_" + L.vehicle_no : ""}_final.pdf`);
+}
 /* WhatsApp alert to the owner when a truck is marked Loaded (owner, 7 Dec 2026).
    No WhatsApp Business API: the app opens WhatsApp with the owner's number and the message written; the person taps Send.
    One alert per load: only when the truck first reaches Loaded from an earlier stage, never again after edits.
@@ -2233,7 +2408,7 @@ function waText(L, lines){
   const out = [`*Aditya Traders · ${L.load_no}*`, `Stage: ${STAGE[L.truck_stage]}`];
   if (L.vehicle_no) out.push(`Truck: ${L.vehicle_no}${L.capacity_t ? " (" + Number(L.capacity_t) + " T)" : ""}`);
   if (L.driver_name || L.driver_phone) out.push(`Driver: ${[L.driver_name, L.driver_phone].filter(Boolean).join(", ")}`);
-  if (L.party_name && isOffice()) out.push(`Buyer: ${L.party_name}${L.destination ? ", " + L.destination : ""}`);
+  if (L.party_name && seesBuyer()) out.push(`Buyer: ${L.party_name}${L.destination ? ", " + L.destination : ""}`);
   (lines || []).forEach(ln => out.push(`• ${ln.sawmill_name}: ${ln.wood_type}${ln.size_grade ? " " + GRADES[ln.size_grade] : ""}${detailsOf(ln).length ? " (" + detailText(detailsOf(ln)) + ")" : ""} ${qty(ln.quantity, ln.unit)}`));
   if (L.eway_bill_no) out.push(`E-way bill: ${L.eway_bill_no}`);
   out.push(`Updated: ${dExact(L.last_at || L.created_at)}`);
@@ -2252,7 +2427,7 @@ async function renderLoadForm(id, register){
   let L = null;
   if (id) { try { L = await q(sb.from("loads").select("*").eq("id", id).maybeSingle()); if (here() !== h0) return; } catch(e) { $("app").innerHTML = `<div class="empty">${esc(errText(e))}</div>`; return; } if (!L) { $("app").innerHTML = `<div class="empty">This load is not available to you, or it was deleted.</div>`; return; } }
   else L = (register ? lsGet("at2_reg") : lsGet("at2_draft")) || {load_date: today()};
-  const buyers = S.parties.filter(p => p.kind === "buyer"), trans = S.parties.filter(p => p.kind === "transporter");
+  const buyers = S.parties.filter(p => p.kind === "buyer" && (!p.deleted_at || p.id === L.party_id)), trans = S.parties.filter(p => p.kind === "transporter" && (!p.deleted_at || p.id === L.transporter_id));
   const sel = (name, list, val, label) => `<select class="in" name="${name}"><option value="">— choose —</option>${list.map(x => `<option value="${x.id}" ${x.id === val ? "selected" : ""}>${esc(label(x))}</option>`).join("")}<option value="__new">+ Add new…</option></select>`;
   const docPick = (key, label, must) => `<div class="doc ${must ? "req" : "na"}" id="reg-${key}"><b>${label}</b><span class="st" id="reg-${key}-st">${must ? "Required" : "Not Provided"}</span>
      <div class="thumbs" style="justify-content:center" id="reg-${key}-prev"></div>
@@ -2275,12 +2450,12 @@ async function renderLoadForm(id, register){
        <div class="docs">${docPick("driver", "Driver with truck", photoRequired())}${docPick("licence", "Driving licence")}${docPick("cbook", "C-Book / RC")}</div>
        <p class="small mut">${photoRequired() ? "Driving licence and C-Book are optional. The driver photo is compulsory." : "All three are optional. Add them if you have them."}</p>` : ""}
    </div>
-   ${register ? "" : !isOffice() ? `<div class="card"><h3>Notes</h3><label class="f"><span>Notes</span><textarea class="in" name="notes">${esc(L.notes || "")}</textarea></label></div>` : `<div class="card"><h3>Party and destination</h3>
+   ${register ? "" : !seesBuyer() ? `<div class="card"><h3>Notes</h3><label class="f"><span>Notes</span><textarea class="in" name="notes">${esc(L.notes || "")}</textarea></label></div>` : `<div class="card"><h3>Party and destination</h3>
      <label class="f"><span>Party / consignee (buyer)</span>${sel("party_id", buyers, L.party_id, p => p.name + (p.city ? ", " + p.city : ""))}</label>
      <div class="two"><label class="f"><span>Destination</span><input class="in" name="destination" value="${esc(L.destination || "")}"></label>
        <label class="f"><span>State</span><input class="in" name="destination_state" list="states" value="${esc(L.destination_state || "")}"><datalist id="states"><option value="Rajasthan"><option value="Haryana"><option value="Punjab"><option value="Uttar Pradesh"><option value="Delhi"><option value="Gujarat"><option value="Odisha"></datalist></label></div>
      <label class="f"><span>E-way bill no</span><input class="in" name="eway_bill_no" inputmode="numeric" value="${esc(L.eway_bill_no || "")}"></label>
-     <label class="f"><span>Notes</span><textarea class="in" name="notes">${esc(L.notes || "")}</textarea></label></div>`}
+     <label class="f"><span>Notes (staff see this)</span><textarea class="in" name="notes">${esc(L.notes || "")}</textarea><div class="hint">Do not write client details here. Use Remarks on the load's page: staff never see those.</div></label></div>`}
    ${register ? `<p class="small mut">Next: add the sawmills and their wood items on the truck's page.</p>` : id ? "" : `<p class="small mut">This load starts in Planning (owner only). Staff see it from Under loading.</p>`}
   </form>
   <div class="savebar"><div class="in2"><button class="btn" id="fCancel">Cancel</button><button class="btn pri" id="fSave">${id ? "Save changes" : register ? "Save and continue" : "Save load"}</button></div></div>`;
@@ -2313,7 +2488,7 @@ async function renderLoadForm(id, register){
     if (s.value !== "__new") return draft();
     const kind = s.name === "party_id" ? "buyer" : "transporter";
     const p = await partyForm(kind, null);
-    if (p) s.innerHTML = `<option value="">— choose —</option>${S.parties.filter(x => x.kind === kind).map(x => `<option value="${x.id}" ${x.id === p.id ? "selected" : ""}>${esc(x.name + (x.city ? ", " + x.city : ""))}</option>`).join("")}<option value="__new">+ Add new…</option>`;
+    if (p) s.innerHTML = `<option value="">— choose —</option>${S.parties.filter(x => x.kind === kind && !x.deleted_at).map(x => `<option value="${x.id}" ${x.id === p.id ? "selected" : ""}>${esc(x.name + (x.city ? ", " + x.city : ""))}</option>`).join("")}<option value="__new">+ Add new…</option>`;
     else s.value = "";
     draft();
   });
@@ -2451,29 +2626,43 @@ async function partyForm(kind, p){
     toast("Saved."); return r;
   } catch(e) { toast(errText(e), true); return null; }
 }
+/* Delete a party or sawmill (owner's list, 29 Dec 2026). Never used: gone. Used: hidden from every list, kept on its old loads and money, and can be brought back. */
+async function deleteNamed(kind, id, name, bal = 0){
+  if (!confirm("Delete " + name + "?\n\nIt goes from every list. Old loads, bills and payments keep the name, and you can bring it back later." + (Math.abs(bal) >= 1 ? "\n\nBALANCE STILL OPEN: " + inr(bal) + ". It stays in Parties, marked Deleted, until the balance is zero." : ""))) return false;
+  try { const r = await q(sb.rpc("v2_delete_named", {p_kind: kind, p_id: id})); toast(name + (r === "deleted" ? " deleted." : " deleted. Old loads keep the name.")); await loadMasters(); return true; } catch(e) { toast(errText(e), true); return false; }
+}
+async function bringBack(kind, id){
+  try { await q(sb.from(kind === "party" ? "parties" : "sawmills").update({deleted_at: null}).eq("id", id)); toast("Back in the lists."); await loadMasters(); return true; } catch(e) { toast(errText(e), true); return false; }
+}
+const goneList = (rows, attr) => rows.length ? `<details style="margin-top:14px" class="gone"><summary class="small mut">Deleted (${rows.length})</summary><div class="card flush" style="margin-top:8px">${rows.map(x => `<div class="row" style="padding:10px 14px;border-top:1px solid var(--line)"><span class="grow">${esc(x.name)}</span><button class="btn sm" ${attr}="${x.id}">Bring back</button></div>`).join("")}</div></details>` : "";
 function renderMills(){
   /* Owner, 3 Dec 2026: staff see each mill's name and village/area only (no phone, no owner name, no buttons).
      The database does not send mill contacts to staff phones. The owner and accountant search a mill and open its loads by date. */
   const office = isOffice();
   chrome("Mills", {nav:"parties"});
   const qq = (S.millQ || "").trim().toLowerCase();
-  const list = S.sawmills.filter(m => !qq || [m.name, m.place, m.area, office ? m.contact_name : ""].join(" ").toLowerCase().includes(qq));
+  const list = millsOn().filter(m => !qq || [m.name, m.place, m.area, office ? m.contact_name : ""].join(" ").toLowerCase().includes(qq));
   const areas = [...new Set(list.map(m => m.area || m.place || "Other"))].sort();
   const where = m => [...new Set([m.place, m.area].filter(Boolean))].join(", ");
   const row = m => office
-    ? `<div class="line" style="padding:12px 14px;border-top:1px solid var(--line)"><div class="h"><a class="grow" href="#/mill/${m.id}"><b>${esc(m.name)}</b></a><button class="btn sm" data-editmill="${m.id}">Edit</button></div><div class="small mut">${esc([m.place, m.contact_name, m.phone].filter(Boolean).join(" · ") || "No details")}</div><div class="row" style="margin-top:6px"><a class="btn sm" href="#/mill/${m.id}">Loads by date</a>${m.phone ? `<a class="btn sm" href="tel:${esc(m.phone.replace(/[^\d+]/g, ""))}">Call</a>` : ""}</div></div>`
+    ? `<div class="line" style="padding:12px 14px;border-top:1px solid var(--line)"><div class="h"><a class="grow" href="#/mill/${m.id}"><b>${esc(m.name)}</b></a><button class="btn sm" data-editmill="${m.id}">Edit</button>${canComplete() ? `<button class="btn sm red" data-delmill="${m.id}">Delete</button>` : ""}</div><div class="small mut">${esc([m.place, m.contact_name, m.phone].filter(Boolean).join(" · ") || "No details")}</div><div class="row" style="margin-top:6px"><a class="btn sm" href="#/mill/${m.id}">Loads by date</a>${m.phone ? `<a class="btn sm" href="tel:${esc(m.phone.replace(/[^\d+]/g, ""))}">Call</a>` : ""}</div></div>`
     : `<div class="line" style="padding:12px 14px;border-top:1px solid var(--line)"><b>${esc(m.name)}</b>${where(m) ? `<div class="small mut">${esc(where(m))}</div>` : ""}</div>`;
   $("app").innerHTML = `${office ? `<div class="row" style="margin-bottom:10px"><button class="btn pri grow" id="addMill">+ Add mill</button><button class="btn grow" id="askMills">Ask mills about loads</button></div>` : ""}
     <input class="search" id="millSearch" type="search" placeholder="Search mill name or village" value="${esc(S.millQ || "")}" aria-label="Search mills" autocomplete="off">
-    ${list.length ? areas.map(a => `<div class="sect" style="margin-top:6px"><h3>${esc(a)}</h3></div><div class="card flush">${list.filter(m => (m.area || m.place || "Other") === a).map(row).join("")}</div>`).join("") : `<div class="empty">${S.sawmills.length ? "No mill matches." : "No mills yet."}</div>`}`;
+    ${list.length ? areas.map(a => `<div class="sect" style="margin-top:6px"><h3>${esc(a)}</h3></div><div class="card flush">${list.filter(m => (m.area || m.place || "Other") === a).map(row).join("")}</div>`).join("") : `<div class="empty">${qq ? "No mill matches." : "No mills yet."}</div>`}${canComplete() ? goneList(S.sawmills.filter(m => m.deleted_at), "data-millback") : ""}`;
   const ms = $("millSearch"); ms.oninput = () => { S.millQ = ms.value; const pos = ms.selectionStart; renderMills(); const m2 = $("millSearch"); m2.focus(); m2.setSelectionRange(pos, pos); };
   if (!office) return;
   $("addMill").onclick = async () => { if (await millForm(null)) renderMills(); };
+  document.querySelectorAll("[data-delmill]").forEach(b => b.onclick = async () => {
+    const m = S.sawmills.find(x => x.id === Number(b.dataset.delmill)); let bal = 0;
+    try { const r = (await q(sb.from("v_balances").select("total_due,total_paid").eq("party_kind", "mill").eq("sawmill_id", m.id)))[0]; if (r) bal = Number(r.total_due) - Number(r.total_paid); } catch(e) { return toast(errText(e), true); }
+    if (await deleteNamed("sawmill", m.id, m.name, bal)) renderMills(); });
+  document.querySelectorAll("[data-millback]").forEach(b => b.onclick = async () => { if (await bringBack("sawmill", Number(b.dataset.millback))) renderMills(); });
   document.querySelectorAll("[data-editmill]").forEach(b => b.onclick = async () => { if (await millForm(S.sawmills.find(m => m.id === Number(b.dataset.editmill)))) renderMills(); });
   $("askMills").onclick = async () => {
     const v = await sheet({title:"Ask mills about loads", intro:"Opens a ready WhatsApp message for each mill with a phone number. Tap each one to send.", fields:[{id:"msg", label:"Message", type:"textarea", value:"Namaskaram, Aditya Traders here. Is any Mango / Teak load ready this week? Please reply with approx CFT and the date."}], ok:"Show mills"});
     if (!v) return;
-    const withPhone = S.sawmills.filter(m => m.phone);
+    const withPhone = millsOn().filter(m => m.phone);
     $("app").innerHTML = `<div class="card"><h3>Send to each mill</h3><p class="small mut">${esc(v.msg)}</p>${withPhone.length ? withPhone.map(m => `<div class="tot"><span>${esc(m.name)}<span class="mut small"> · ${esc(m.area || m.place || "")}</span></span><a class="btn sm wa" target="_blank" rel="noopener" href="https://wa.me/91${esc(m.phone.replace(/\D/g, "").slice(-10))}?text=${encodeURIComponent(v.msg)}">Send</a></div>`).join("") : `<p class="mut">No mills have a phone number yet.</p>`}<button class="btn block" style="margin-top:12px" onclick="location.hash='#/mills';dispatchEvent(new HashChangeEvent('hashchange'))">Done</button></div>`;
   };
 }
@@ -2532,9 +2721,9 @@ async function renderParties(){
   const label = {buyer:"Buyers · to collect", mill:"Mills · to pay", transporter:"Transporters · to pay"};
   bal = bal.map(b => { const p = b.party_id ? S.parties.find(x => x.id === b.party_id) || {} : S.sawmills.find(x => x.id === b.sawmill_id) || {};
     const ls = b.party_kind === "buyer" ? S.loads.filter(l => l.party_id === b.party_id && l.truck_stage !== "cancelled") : [];
-    return {...b, bal: Number(b.total_due) - Number(b.total_paid), last: ls.map(l => l.load_date).sort().pop(), trucks: ls.length,
-      find: [b.name, b.place, p.state, p.area, p.contact_name, p.gstin, b.phone, tenDigits(b.phone)].filter(Boolean).join(" ").toLowerCase()}; });
-  const row = (b, all) => `<a class="loadc" href="#/party/${b.party_kind}/${b.party_id || b.sawmill_id}"><div class="t1"><span class="no grow">${esc(b.name)}</span>${all ? `<span class="pill">${PARTY_KIND[b.party_kind]}</span>` : ""}<b class="num" style="color:${b.bal > 0 ? "var(--red)" : "var(--green)"}">${inr(b.bal)}</b></div>
+    return {...b, gone: !!p.deleted_at, bal: Number(b.total_due) - Number(b.total_paid), last: ls.map(l => l.load_date).sort().pop(), trucks: ls.length,
+      find: [b.name, b.place, p.state, p.area, p.contact_name, p.gstin, b.phone, tenDigits(b.phone)].filter(Boolean).join(" ").toLowerCase()}; }).filter(b => !b.gone || Math.abs(b.bal) >= 1);   // a deleted one with money still open stays in sight
+  const row = (b, all) => `<a class="loadc" href="#/party/${b.party_kind}/${b.party_id || b.sawmill_id}"><div class="t1"><span class="no grow">${esc(b.name)}</span>${b.gone ? `<span class="pill b-payment_pending">Deleted</span>` : ""}${all ? `<span class="pill">${PARTY_KIND[b.party_kind]}</span>` : ""}<b class="num" style="color:${b.bal > 0 ? "var(--red)" : "var(--green)"}">${inr(b.bal)}</b></div>
       <div class="t2">${esc([b.place, b.party_kind === "buyer" ? (b.trucks ? b.trucks + (b.trucks > 1 ? " loads" : " load") + ", last " + dDay(b.last) : "no loads yet") : "", b.party_kind !== "buyer" && Number(b.bills) ? b.bills + " loads" : "", b.party_kind === "buyer" && Number(b.bills) ? b.bills + (Number(b.bills) > 1 ? " bills" : " bill") : "", b.oldest_due ? "oldest due " + dDay(b.oldest_due) : ""].filter(Boolean).join(" · "))}</div></a>`;
   $("app").innerHTML = `<input class="search" id="partySearch" type="search" placeholder="Find a client: name, city, phone or GSTIN" value="${esc(S.partyQ || "")}" aria-label="Find a client" autocomplete="off"><div id="partyBody"></div>`;
   const draw = () => {
@@ -2549,7 +2738,8 @@ async function renderParties(){
     <div class="card"><div class="row"><span class="grow mut">${esc(label[tab])}</span><b class="num" style="font-size:20px">${inr(total)}</b></div></div>
     ${rows.map(b => row(b)).join("") || `<div class="empty">Nothing here yet.</div>`}
     <div class="row"><a class="btn block" id="dayPayBtn" href="#/daypay">Enter a day's payments</a></div>
-    <div class="row">${tab === "mill" ? `<a class="btn block" href="#/mills">Manage mills</a>` : `<button class="btn pri block" id="addParty">+ Add ${tab === "buyer" ? "buyer" : "transporter"}</button>`}</div>`;
+    <div class="row">${tab === "mill" ? `<a class="btn block" href="#/mills">Manage mills</a>` : `<button class="btn pri block" id="addParty">+ Add ${tab === "buyer" ? "buyer" : "transporter"}</button>`}</div>${tab === "mill" ? "" : goneList(S.parties.filter(p => p.kind === tab && p.deleted_at), "data-partyback")}`;
+    box.querySelectorAll("[data-partyback]").forEach(b => b.onclick = async () => { if (await bringBack("party", Number(b.dataset.partyback))) renderParties(); });
     box.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { S.partyTab = b.dataset.tab; draw(); });
     const ap = $("addParty"); if (ap) ap.onclick = async () => { if (await partyForm(tab, null)) renderParties(); };
   };
@@ -2601,7 +2791,7 @@ async function renderParty(kind, pid){
   $("app").innerHTML = `<div class="card"><div class="tiles" style="margin:0">${tile(inr(bal.total_due), owedW)}${tile(inr(bal.total_paid), paidW)}${tile(inr(due), due < 0 ? "Advance" : buyer ? "To collect" : "To pay", due > 0 ? "alert" : "")}</div>
       <p class="small mut" style="margin:10px 0 0">${loads.length ? `${loads.length} load${loads.length > 1 ? "s" : ""} from <b>${esc(dDay(loads[loads.length - 1].load_date))}</b> to <b>${esc(dDay(loads[0].load_date))}</b>` : "No loads yet"}${bal.oldest_due ? " · oldest due " + esc(dDay(bal.oldest_due)) : ""}</p>
       ${P.phone || P.gstin || P.contact_name ? `<p class="small" style="margin:4px 0 0">${esc([P.contact_name, P.phone, P.gstin ? "GSTIN " + P.gstin : ""].filter(Boolean).join(" · "))}</p>` : `<p class="small" style="margin:4px 0 0;color:var(--red)">No phone number saved. Tap Edit details.</p>`}
-      <div class="row" style="margin-top:12px"><button class="btn pri" id="payP">+ Record payment</button>${buyer && phone && due > 0 ? `<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/91${phone}?text=${encodeURIComponent(remind)}">Send reminder</a>` : ""}${phone ? `<a class="btn" href="tel:${phone}">Call</a>` : ""}<a class="btn" id="ledgerP" href="#/ledger/${kind}/${pid}">Ledger</a><button class="btn" id="cliXlsx">Excel</button><button class="btn" id="editP">Edit details</button></div></div>
+      <div class="row" style="margin-top:12px"><button class="btn pri" id="payP">+ Record payment</button>${buyer && phone && due > 0 ? `<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/91${phone}?text=${encodeURIComponent(remind)}">Send reminder</a>` : ""}${phone ? `<a class="btn" href="tel:${phone}">Call</a>` : ""}<a class="btn" id="ledgerP" href="#/ledger/${kind}/${pid}">Ledger</a><button class="btn" id="cliXlsx">Excel</button><button class="btn" id="editP">Edit details</button>${P.deleted_at ? `<button class="btn" id="backP">Bring back</button>` : `<button class="btn red" id="delP">Delete</button>`}</div>${P.deleted_at ? `<p class="small" style="margin:8px 0 0;color:var(--red)">Deleted: hidden from the lists.</p>` : ""}</div>
     <div class="card"><div class="two"><label class="f" style="margin:0"><span>From</span><input class="in" type="date" id="cliFrom" value="${esc(from)}"></label><label class="f" style="margin:0"><span>To</span><input class="in" type="date" id="cliTo" value="${esc(to)}"></label></div>
       <div id="cliSum" class="small" style="margin-top:8px"><b>${L.length} load${L.length === 1 ? "" : "s"}</b>${dated ? " in these dates" : ""} · ${owedW} <b class="num">${inr(sum)}</b> · ${paidW} <b class="num">${inr(got)}</b>${dated ? ` · <button class="linkbtn" id="cliAll">Show all dates</button>` : ""}
       ${Object.keys(woods).length ? `<div class="mut" style="margin-top:4px">${Object.entries(woods).map(([k, v]) => esc(k.split("|")[0] + " " + qty(v, k.split("|")[1]))).join(" · ")}</div>` : ""}
@@ -2613,7 +2803,9 @@ async function renderParty(kind, pid){
   $("cliFrom").onchange = () => { S.cliFrom = $("cliFrom").value; again(); };
   $("cliTo").onchange = () => { S.cliTo = $("cliTo").value; again(); };
   if ($("cliAll")) $("cliAll").onclick = () => { S.cliFrom = S.cliTo = ""; again(); };
-  $("payP").onclick = () => payForm({kind, partyId: mill ? null : pid, sawmillId: mill ? pid : null}, null, again);
+  $("payP").onclick = () => payForm({kind, partyId: mill ? null : pid, sawmillId: mill ? pid : null, loads: loads.slice(0, 100)}, null, again);
+  if ($("delP")) $("delP").onclick = async () => { if (await deleteNamed(mill ? "sawmill" : "party", pid, P.name, due)) location.hash = "#/parties"; };
+  if ($("backP")) $("backP").onclick = async () => { if (await bringBack(mill ? "sawmill" : "party", pid)) again(); };
   $("editP").onclick = async () => { const r = mill ? await millForm(P) : await partyForm(kind, P); if (r) again(); };
   xlBtn("cliXlsx", async () => {
     const wb = await xlBook(), sub = PARTY_KIND[kind] + (dated ? " · " + (from ? dDay(from) : "start") + " to " + (to ? dDay(to) : dDay(today())) : " · all dates");
@@ -2765,6 +2957,7 @@ const pushCan = () => "serviceWorker" in navigator && "PushManager" in window &&
 const pushSub = async () => { const r = await navigator.serviceWorker.getRegistration(); return r ? r.pushManager.getSubscription() : null; };
 async function pushBox(){
   const box = $("pushBox"); if (!box) return;
+  if (!["owner", "accountant"].includes(S.me.role)) { box.innerHTML = ""; return; }   // owner, 29 Dec 2026: staff look at this list; notifications go to the owner and accountant
   if (!pushCan()) { box.innerHTML = isIOS() && !isInstalled() && !window.ADITYA_CONFIG ? `<p class="tiny mut" style="margin:8px 0 0">To get alerts on an iPhone: Share → Add to Home Screen, then open the app from its icon.</p>` : ""; return; }
   if (Notification.permission === "denied") { box.innerHTML = `<p class="tiny mut" style="margin:8px 0 0">Alerts are blocked on this phone. Allow notifications for this app in the phone's settings.</p>`; return; }
   let sub = null; try { sub = await pushSub(); } catch(e) {}
@@ -2799,6 +2992,112 @@ async function pushOff(){
 }
 if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", e => { if (e.data && e.data.open === "#/vehicles") { if (here() === "#/vehicles") renderVehicleBoard(); else location.hash = "#/vehicles"; } });
 
+/* ---------- Reports: a week, a month or a year (owner, 29 Dec 2026) ----------
+   Loads, purchases, sales and freight go by the loading date; payments by the day they were paid. What was never entered is counted, not shown as ₹0 profit. */
+async function renderReports(){
+  const h0 = "#/reports", kind = S.repKind || "month", t = today(), at = S.repAt || t;
+  const mEnd = d => addDays(addDays(d.slice(0, 7) + "-28", 4).slice(0, 7) + "-01", -1), mName = (d, o) => new Date(d + "T00:00:00Z").toLocaleDateString("en-IN", {timeZone:"UTC", ...o});
+  const from = kind === "week" ? weekStartOf(at) : kind === "month" ? at.slice(0, 7) + "-01" : at.slice(0, 4) + "-01-01", to = kind === "week" ? addDays(from, 6) : kind === "month" ? mEnd(from) : at.slice(0, 4) + "-12-31";
+  const label = kind === "week" ? weekLabel(from) + " " + to.slice(0, 4) : kind === "month" ? mName(from, {month:"long", year:"numeric"}) : from.slice(0, 4);
+  chrome("Reports", {back:true, nav:"home", sub:label});
+  $("app").innerHTML = `<div class="empty">Loading…</div>`;
+  let L, P, lines = [];
+  try {
+    [L, P] = await Promise.all([qAll(() => sb.from("v_loads").select("*").gte("load_date", from).lte("load_date", to).neq("truck_stage", "cancelled").order("id")), qAll(() => sb.from("payments").select("party_kind,paid_by,amount,paid_on").gte("paid_on", from).lte("paid_on", to).order("id"))]);
+    for (let i = 0; i < L.length; i += 100) lines.push(...await qAll(() => sb.from("v_lines").select("id,load_id,unit,quantity,rate,amount_with_gst").in("load_id", L.slice(i, i + 100).map(l => l.id)).order("id")));
+  } catch(e) { if (here() === h0) $("app").innerHTML = `<div class="empty">${esc(errText(e))}</div>`; return; }
+  if (here() !== h0) return;
+  const add = (a, f) => Math.round(a.reduce((x, y) => x + Number(f(y) || 0), 0) * 100) / 100;
+  const sums = (ls, ps) => { const ids = new Set(ls.map(l => l.id)), li = lines.filter(x => ids.has(x.load_id)); return {loads: ls.length, purchase: add(li, x => x.amount_with_gst), sales: add(ls, l => l.invoice_total), freight: add(ls, l => l.freight_total), other: add(ls, l => Number(l.costs_total || 0) - Number(l.freight_total || 0)),
+    received: add(ps.filter(p => p.party_kind === "buyer"), p => p.amount), mills: add(ps.filter(p => p.party_kind === "mill"), p => p.amount), lorry: add(ps.filter(p => p.party_kind === "transporter" && p.paid_by !== "party"), p => p.amount), noBill: ls.filter(l => l.invoice_total == null).length, noRate: new Set(li.filter(x => x.rate == null).map(x => x.load_id)).size, noFr: ls.filter(l => !Number(l.freight_total)).length}; };
+  const A = sums(L, P), units = {}; lines.forEach(x => { if (x.quantity != null) units[x.unit] = (units[x.unit] || 0) + Number(x.quantity); });
+  // the parts of the period: days of a week, weeks of a month, months of a year
+  const parts = []; if (kind === "year") for (let i = 1; i <= 12; i++) { const f = from.slice(0, 5) + String(i).padStart(2, "0") + "-01"; parts.push([mName(f, {month:"short"}), f, mEnd(f)]); }
+  else for (let f = from; f <= to;) { const e = kind === "week" ? f : [addDays(weekStartOf(f), 6), to].sort()[0]; parts.push([kind === "week" ? wdName(f) + " " + dNum(f) : dNum(f) + " – " + dNum(e), f, e]); f = addDays(e, 1); }
+  const rows = parts.filter(p => p[1] <= t || L.some(l => l.load_date >= p[1] && l.load_date <= p[2])).map(([n, f, e]) => ({n, ...sums(L.filter(l => l.load_date >= f && l.load_date <= e), P.filter(p => p.paid_on >= f && p.paid_on <= e))}));
+  const by = {}; L.forEach(l => { const k = l.party_id || 0, b = by[k] = by[k] || {id: l.party_id, name: l.party_name || "Buyer not set", loads:0, sales:0, noBill:0}; b.loads++; b.sales += Number(l.invoice_total || 0); if (l.invoice_total == null) b.noBill++; });
+  const clients = Object.values(by).sort((a, b) => b.sales - a.sales || b.loads - a.loads);
+  const tile = (v, l) => `<div class="tile"><div class="n num" style="font-size:20px">${v}</div><div class="l">${l}</div></div>`;
+  const shift = n => kind === "week" ? addDays(from, 7 * n) : kind === "month" ? (n < 0 ? addDays(from, -1) : addDays(to, 1)) : String(Number(from.slice(0, 4)) + n) + "-06-15";
+  const gaps = [A.noRate ? A.noRate + " with no purchase rate" : "", A.noBill ? A.noBill + " not billed" : "", A.noFr ? A.noFr + " with no freight" : ""].filter(Boolean);
+  $("app").innerHTML = `<div class="chips">${[["week", "Week"], ["month", "Month"], ["year", "Year"]].map(([k, n]) => `<button class="chip" data-rk="${k}" aria-pressed="${kind === k}">${n}</button>`).join("")}</div>
+    <div class="card"><div class="sect" style="margin:0"><button class="btn sm" id="rpPrev" aria-label="Earlier">‹</button><h3 class="grow" id="rpLabel" style="text-align:center">${esc(label)}</h3><button class="btn sm" id="rpNext" aria-label="Later" ${to >= t ? "disabled" : ""}>›</button></div></div>
+    <div class="tiles" id="rpTiles">${tile(A.loads, "Loads")}${tile(inr(A.purchase), "Purchases")}${tile(inr(A.sales), "Sales billed")}${tile(inr(A.freight), "Truck freight")}${tile(inr(A.other), "Other expenses")}${tile(inr(A.received), "Received from buyers")}${tile(inr(A.mills), "Paid to sawmills")}${tile(inr(A.lorry), "Paid to transporters")}</div>
+    ${Object.keys(units).length ? `<p class="small mut">Wood loaded: ${Object.entries(units).map(([u, v]) => esc(qty(v, u))).join(" · ")}</p>` : ""}
+    ${gaps.length ? `<div class="banner amber" id="rpGaps"><span class="grow small"><b>These totals are not complete.</b> Of ${A.loads} load${A.loads > 1 ? "s" : ""}: ${gaps.join(", ")}.</span></div>` : ""}
+    <div class="card flush" style="overflow-x:auto"><table class="t" id="rpRows"><thead><tr><th>${kind === "week" ? "Day" : kind === "month" ? "Week" : "Month"}</th><th class="r">Loads</th><th class="r">Purchases</th><th class="r">Sales</th><th class="r">Freight, expenses</th><th class="r">Received</th></tr></thead><tbody>${rows.map(r => `<tr><td style="white-space:nowrap">${esc(r.n)}</td><td class="r num">${r.loads}</td><td class="r num">${inr(r.purchase)}</td><td class="r num">${inr(r.sales)}</td><td class="r num">${inr(r.freight + r.other)}</td><td class="r num">${inr(r.received)}</td></tr>`).join("")}</tbody></table></div>
+    <div class="card"><h3>By client</h3>${clients.length ? `<table class="t" id="rpClients">${clients.map(c => `<tr><td>${c.id ? `<a href="#/party/buyer/${c.id}">${esc(c.name)}</a>` : esc(c.name)}<div class="tiny mut">${c.loads} load${c.loads > 1 ? "s" : ""}${c.noBill ? " · " + c.noBill + " not billed" : ""}</div></td><td class="r num">${c.sales ? inr(c.sales) : `<span class="na-pill">Not billed yet</span>`}</td></tr>`).join("")}</table>` : `<p class="mut small">No loads.</p>`}</div>
+    <button class="btn block" id="rpXlsx">Download Excel</button>`;
+  document.querySelectorAll("[data-rk]").forEach(b => b.onclick = () => { S.repKind = b.dataset.rk; renderReports(); });
+  $("rpPrev").onclick = () => { S.repAt = shift(-1); renderReports(); }; $("rpNext").onclick = () => { S.repAt = shift(1); renderReports(); };
+  xlBtn("rpXlsx", async () => { const wb = await xlBook(), o = {sub:label, landscape:true};
+    xlRows(wb, "Summary", "Report", rows.map(r => ({"Period":r.n, "Loads":r.loads, "Purchases (₹)":r.purchase, "Sales billed (₹)":r.sales, "Truck freight (₹)":r.freight, "Other expenses (₹)":r.other, "Received (₹)":r.received, "Paid to sawmills (₹)":r.mills, "Paid to transporters (₹)":r.lorry, "Loads not billed":r.noBill, "Loads with no purchase rate":r.noRate})), {...o, sum:["Loads", "Loads not billed", "Loads with no purchase rate"]});
+    xlRows(wb, "Clients", "By client", clients.map(c => ({"Client":c.name, "Loads":c.loads, "Sales billed (₹)":c.sales, "Loads not billed":c.noBill})), {...o, sum:["Loads", "Loads not billed"]});
+    xlRows(wb, "Loads", "Loads", L.map(l => ({"Date":l.load_date, "Load":l.load_no, "Truck":l.vehicle_no || "", "Buyer":l.party_name || "", "Quantity":l.qty_summary || "", "Purchases (₹)":add(lines.filter(x => x.load_id === l.id), x => x.amount_with_gst) || null, "Sale (₹)":l.invoice_total == null ? null : Number(l.invoice_total), "Freight (₹)":Number(l.freight_total) || null, "Stage":STAGE[l.truck_stage] || l.truck_stage})), o);
+    await xlSave(wb, `report-${kind}-${from}.xlsx`); });
+}
+
+/* ---------- Contacts in folders (owner's list, 29 Dec 2026). Owner and accountant only. ----------
+   Buyers, sawmills, transporters, drivers and the team fill themselves from the app; other folders are the owner's own. */
+async function renderContacts(fid){
+  const h0 = here();
+  chrome("Contacts", {back:true, nav:"more"});
+  $("app").innerHTML = `<div class="empty">Loading…</div>`;
+  let folders, own;
+  try { [folders, own] = await Promise.all([q(sb.from("contact_folders").select("*").order("name")), qAll(() => sb.from("contacts").select("*").order("name").order("id"))]); }
+  catch(e) { if (here() === h0) $("app").innerHTML = `<div class="empty">${esc(errText(e))}</div>`; return; }
+  if (here() !== h0) return;
+  const seen = new Set(), drivers = S.loads.filter(l => { const k = tenDigits(l.driver_phone); if (k.length !== 10 || seen.has(k)) return false; seen.add(k); return true; });
+  const auto = [["buyers", "Buyers", buyersOn().map(p => ({name:p.name, phone:p.phone, place:p.city, href:can("finance") ? "#/party/buyer/" + p.id : ""}))],
+    ["sawmills", "Sawmills", millsOn().map(m => ({name:m.name, phone:m.phone, place:[m.contact_name, m.place].filter(Boolean).join(" · "), href:"#/mill/" + m.id}))],
+    ["transporters", "Transporters", transOn().map(p => ({name:p.name, phone:p.phone, place:p.city}))],
+    ["drivers", "Drivers", drivers.map(l => ({name:l.driver_name || "Driver", phone:l.driver_phone, place:l.vehicle_no})).sort((a, b) => a.name.localeCompare(b.name))],
+    ["team", "Our team", Object.values(S.people).filter(p => p.active && !p.deleted_at && p.phone).map(p => ({name:p.full_name || "", phone:p.phone, place:ROLE_NAME[p.role] || p.role})).sort((a, b) => a.name.localeCompare(b.name))]];
+  const all = [...auto.map(([id, name, list]) => ({id, name, list})), ...folders.map(f => ({id:String(f.id), name:f.name, own:f, list:own.filter(c => c.folder_id === f.id)}))], F = all.find(f => f.id === fid);
+  if (fid && !F) { location.replace("#/contacts"); return; }
+  const line = (c, where) => { const d = tenDigits(c.phone);
+    return `<div class="line" style="padding:10px 14px;border-top:1px solid var(--line)"><div class="row"><div class="grow">${c.href ? `<a href="${c.href}"><b>${esc(c.name)}</b></a>` : `<b>${esc(c.name)}</b>`}<div class="small mut">${esc([where, c.place, c.phone || "No phone number"].filter(Boolean).join(" · "))}</div>${c.note ? `<div class="small">${esc(c.note)}</div>` : ""}</div>
+      ${d.length === 10 ? `<a class="btn sm" href="tel:${d}">Call</a><a class="btn sm wa" target="_blank" rel="noopener" href="https://wa.me/91${d}">WhatsApp</a>` : ""}${c.folder_id ? `<button class="btn sm" data-ced="${c.id}">Edit</button>` : ""}</div></div>`; };
+  const again = () => { if (here() === h0) renderContacts(fid); };
+  const folderForm = async f => { const v = await sheet({title: f ? "Rename folder" : "Add folder", fields:[{id:"name", label:"Folder name", type:"text", value:f?.name ?? "", required:true, placeholder:"e.g. Mechanics, Weighbridges, Labour"}], ok: f ? "Save" : "Add folder"});
+    if (!v) return null; const name = v.name.replace(/\s+/g, " ").slice(0, 60);
+    try { const r = f ? await q(sb.from("contact_folders").update({name}).eq("id", f.id).select().single()) : await q(sb.from("contact_folders").insert({name}).select().single()); toast("Saved."); return r; } catch(e) { toast(/duplicate/i.test(e.message || "") ? "There is already a folder with this name." : errText(e), true); return null; } };
+  const contactForm = async c => { const v = await sheet({title: c ? "Edit contact" : "Add contact", fields:[{id:"name", label:"Name", type:"text", value:c?.name ?? "", required:true}, {id:"phone", label:"Phone", type:"tel", value:c?.phone ?? ""}, {id:"place", label:"Place or work", type:"text", value:c?.place ?? ""}, {id:"note", label:"Note", type:"textarea", value:c?.note ?? ""},
+      {id:"folder_id", label:"Folder", type:"select", value:c?.folder_id ?? F.own.id, options:folders.map(f => [f.id, f.name])}], ok:"Save", danger: c ? "Delete" : null});
+    if (!v) return; if (v.__danger && !confirm("Delete " + c.name + "?")) return;
+    const rec = v.__danger ? null : {name:v.name.slice(0, 80), phone:v.phone.slice(0, 30) || null, place:v.place.slice(0, 80) || null, note:v.note.slice(0, 500) || null, folder_id:Number(v.folder_id)};
+    try { await q(v.__danger ? sb.from("contacts").delete().eq("id", c.id) : c ? sb.from("contacts").update(rec).eq("id", c.id) : sb.from("contacts").insert(rec)); toast(v.__danger ? "Deleted." : "Saved."); again(); } catch(e) { toast(errText(e), true); } };
+  const wire = () => document.querySelectorAll("[data-ced]").forEach(b => b.onclick = () => contactForm(own.find(c => c.id === Number(b.dataset.ced))));
+  if (F) {
+    chrome(F.name, {back:true, nav:"more", sub:"Contacts"});
+    $("app").innerHTML = `${F.own ? `<div class="row" style="margin-bottom:12px"><button class="btn pri grow" id="cAdd">+ Add contact</button><button class="btn" id="fRen">Rename</button><button class="btn red" id="fDel">Delete folder</button></div>` : `<p class="small mut" style="margin-top:0">This folder fills itself from the app.</p>`}
+      <div class="card flush" id="cList">${F.list.map(c => line(c)).join("") || `<p class="mut small" style="padding:12px 14px;margin:0">No contacts yet.</p>`}</div>`;
+    if (F.own) {
+      $("cAdd").onclick = () => contactForm(null);
+      $("fRen").onclick = async () => { if (await folderForm(F.own)) again(); };
+      $("fDel").onclick = async () => { if (!confirm("Delete the folder " + F.name + (F.list.length ? " and the " + F.list.length + " contact" + (F.list.length > 1 ? "s" : "") + " in it" : "") + "? This cannot be undone.")) return;
+        try { await q(sb.from("contact_folders").delete().eq("id", F.own.id)); toast("Folder deleted."); location.hash = "#/contacts"; } catch(e) { toast(errText(e), true); } };
+    }
+    wire(); return;
+  }
+  $("app").innerHTML = `<input class="search" id="cSearch" type="search" placeholder="Search any name, number or place" aria-label="Search contacts" autocomplete="off"><div id="cBody"></div>`;
+  const draw = () => { const w = $("cSearch").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    if (w.length) { const hit = all.flatMap(f => f.list.filter(c => w.every(x => [c.name, c.phone, tenDigits(c.phone), c.place, c.note].join(" ").toLowerCase().includes(x))).map(c => [c, f.name])); $("cBody").innerHTML = `<div class="card flush">${hit.map(([c, n]) => line(c, n)).join("") || `<p class="mut small" style="padding:12px 14px;margin:0">Nobody matches.</p>`}</div>`; wire(); return; }
+    $("cBody").innerHTML = `<button class="btn pri block" id="fAdd" style="margin-bottom:12px">+ Add folder</button>${all.map(f => `<a class="loadc" href="#/contacts/${f.id}" data-folder="${esc(f.name)}"><div class="t1"><span class="no grow">${esc(f.name)}</span><span class="small mut">${f.list.length}</span></div></a>`).join("")}`;
+    $("fAdd").onclick = async () => { const r = await folderForm(null); if (r) location.hash = "#/contacts/" + r.id; }; };
+  $("cSearch").oninput = draw; draw();
+}
+
+/* ---------- the app's link, to send to a new person (owner, 29 Dec 2026) ---------- */
+const shareCard = () => `<div class="card row"><div class="grow"><b>Share app link</b><div class="small mut">Send the link and the install steps to a new person.</div></div><button type="button" class="btn" id="shareApp">Share</button></div>`;
+async function shareApp(){
+  const url = location.origin + location.pathname, txt = `Aditya Traders app\n${url}\n\nAndroid: open the link in Chrome, tap the 3 dots at the top, then "Add to Home screen" and "Install".\niPhone: open the link in Safari, tap Share, then "Add to Home Screen".\n\nSign in with your phone number and password.`;
+  const shown = sheet({title:"Share app link", intro:"The person also needs a login: add them in Team first.", fields:[{id:"s", type:"html", html:`<p id="shareTxt" class="small" style="white-space:pre-wrap;background:#f7f3ee;padding:10px;border-radius:8px;margin:0 0 10px;overflow-wrap:anywhere">${esc(txt)}</p>
+    <div class="row"><button type="button" class="btn" id="shCopy">Copy link</button><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt)}">Send on WhatsApp</a></div>`}], ok:"Done"});
+  $("shCopy").onclick = async () => { try { await navigator.clipboard.writeText(url); toast("Link copied."); } catch(e) { toast("Could not copy. Press and hold the link instead.", true); } };
+  await shown;
+}
+
 /* ---------- trucks that left and were never marked Delivered (owner, 28 Dec 2026) ---------- */
 const ROAD_DAYS = 5;
 const roadLate = l => ["loaded","in_transit"].includes(l.truck_stage) && String(l.load_date) < daysAgo(ROAD_DAYS);
@@ -2810,8 +3109,8 @@ async function renderRoad(){
   const days = l => Math.round((new Date(today()) - new Date(l.load_date)) / 864e5);
   $("app").innerHTML = `<p class="small mut" style="margin-top:0">Loaded and In transit trucks, oldest first. Tap <b>Reached</b> when the truck has been unloaded: it becomes Delivered and is ready to bill.</p>
     ${rows.map(l => `<div class="card" data-road="${l.id}"><div class="row"><a href="#/load/${l.id}"><b>${esc(l.load_no)}</b></a>${l.vehicle_no ? `<span class="veh">${esc(l.vehicle_no)}</span>` : ""}<span class="grow"></span>${stagePill(l.truck_stage)}</div>
-      <div class="small" style="margin-top:4px">${esc(dDay(l.load_date))} · <b ${roadLate(l) ? 'style="color:var(--red)"' : ""}>${days(l)} day${days(l) === 1 ? "" : "s"} ago</b> · ${l.party_name ? esc(l.party_name) : `<span style="color:var(--red)">buyer not set</span>`}${l.qty_summary ? " · " + esc(l.qty_summary) : ""}</div>
-      <div class="row" style="margin-top:8px"><button class="btn sm pri" data-reach="${l.id}">Reached</button>${l.truck_stage === "loaded" ? `<button class="btn sm" data-left="${l.id}">Left: In transit</button>` : ""}${l.party_name ? "" : `<a class="btn sm" href="#/edit/${l.id}">Set buyer</a>`}</div></div>`).join("") || `<div class="empty">Every truck is cleared.</div>`}`;
+      <div class="small" style="margin-top:4px">${esc(dDay(l.load_date))} · <b ${roadLate(l) ? 'style="color:var(--red)"' : ""}>${days(l)} day${days(l) === 1 ? "" : "s"} ago</b> · ${l.party_name ? esc(l.party_name) : seesBuyer() ? `<span style="color:var(--red)">buyer not set</span>` : ""}${l.qty_summary ? " · " + esc(l.qty_summary) : ""}</div>
+      <div class="row" style="margin-top:8px"><button class="btn sm pri" data-reach="${l.id}">Reached</button>${l.truck_stage === "loaded" ? `<button class="btn sm" data-left="${l.id}">Left: In transit</button>` : ""}${l.party_name || !seesBuyer() ? "" : `<a class="btn sm" href="#/edit/${l.id}">Set buyer</a>`}</div></div>`).join("") || `<div class="empty">Every truck is cleared.</div>`}`;
   const go = async (b, id, stage) => {
     const l = rows.find(x => x.id === id);
     if (!confirm((l.vehicle_no || l.load_no) + " (" + dDay(l.load_date) + "): mark as " + STAGE[stage] + "?")) return;
@@ -2826,9 +3125,9 @@ async function renderRoad(){
 function renderDayPayments(){
   chrome("A day's payments", {back:true, nav:"parties"});
   const opts = [["", "Choose party…"],
-    ...S.parties.filter(p => p.kind === "buyer").map(p => ["buyer:" + p.id, "Received from buyer: " + p.name]),
-    ...S.sawmills.map(m => ["mill:" + m.id, "Paid to mill: " + m.name]),
-    ...S.parties.filter(p => p.kind === "transporter").map(p => ["transporter:" + p.id, "Paid to transporter: " + p.name])];
+    ...buyersOn().map(p => ["buyer:" + p.id, "Received from buyer: " + p.name]),
+    ...millsOn().map(m => ["mill:" + m.id, "Paid to mill: " + m.name]),
+    ...transOn().map(p => ["transporter:" + p.id, "Paid to transporter: " + p.name])];
   const row = i => `<div class="card dprow" data-i="${i}"><label class="f"><span>Party</span><select class="in dpWho">${opts.map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join("")}</select></label>
     <div class="row"><label class="f grow" style="margin:0"><span>Amount (₹)</span><input class="in dpAmt" type="number" min="0.01" step="0.01" inputmode="decimal"></label><label class="f grow" style="margin:0"><span>Reference (UTR / cheque no)</span><input class="in dpRef" type="text"></label></div></div>`;
   $("app").innerHTML = `<div class="card"><div class="row"><label class="f grow" style="margin:0"><span>Date</span><input class="in" type="date" id="dpDate" value="${esc(today())}"></label><label class="f grow" style="margin:0"><span>Mode</span><select class="in" id="dpMode">${Object.entries(MODES).map(([k, l]) => `<option value="${k}" ${k === "bank" ? "selected" : ""}>${esc(l)}</option>`).join("")}</select></label></div>
@@ -2903,8 +3202,8 @@ async function renderRates(){
   chrome("Sawmill rates", {back:true, nav:"home"});
   await loadMasters();   // sawmills may have been added on other phones
   if (here() !== "#/rates") return;
-  const millId = S.rateMill || (S.sawmills[0] || {}).id;
-  let h = `<div class="card"><label class="f" style="margin:0"><span>Sawmill</span><select class="in" id="rMill">${S.sawmills.map(m => `<option value="${m.id}" ${m.id === millId ? "selected" : ""}>${esc(m.name + (m.place ? ", " + m.place : ""))}</option>`).join("")}</select></label></div>`;
+  const millId = S.rateMill || (millsOn()[0] || {}).id;
+  let h = `<div class="card"><label class="f" style="margin:0"><span>Sawmill</span><select class="in" id="rMill">${S.sawmills.filter(m => !m.deleted_at || m.id === millId).map(m => `<option value="${m.id}" ${m.id === millId ? "selected" : ""}>${esc(m.name + (m.place ? ", " + m.place : ""))}</option>`).join("")}</select></label></div>`;
   if (!millId) { $("app").innerHTML = h + `<div class="empty">Add sawmills first.</div>`; return; }
   let rates = [], bal = null, tax = null;
   try {
@@ -2920,7 +3219,7 @@ async function renderRates(){
     <p style="margin:0"><b>${esc(tax ? gstWord(tax.gst_mode, tax.gst_rate) : "Without GST")}</b></p>
     <p class="tiny mut" style="margin:6px 0 0">New purchase rates for this sawmill start with this. Each item can still be changed; items already priced keep their own GST.</p></div>`;
   h += `<div class="card"><div class="sect"><h3>Current rates</h3>${can("rates") ? `<button class="btn sm pri" id="rAdd">+ New rate</button>` : `<span class="small mut">entered by the owner</span>`}</div>
-    ${current.length ? `<table class="t"><tr><th>Wood</th><th>Size</th><th class="r">Rate</th><th>From</th></tr>${current.map(r => `<tr><td>${esc(r.wood_type)}</td><td>${esc(GRADES[r.size_grade] || "Any")}</td><td class="r num">${inr(r.rate)} / ${esc(r.unit)}</td><td>${esc(dDay(r.effective_from))}</td></tr>`).join("")}</table>` : `<p class="mut small">No rates yet.</p>`}
+    ${current.length ? [...new Set(current.map(r => r.wood_type + "|" + r.unit))].map(k => { const [w, u] = k.split("|"); return `<b>${esc(w)}</b> <span class="small mut">per ${esc(u)}</span><div class="items">${[...Object.entries(GRADES).reverse(), ["", "Any size"]].map(([g, n]) => { const r = current.find(x => x.wood_type === w && x.unit === u && (x.size_grade || "") === g); return r ? `<div class="item"><span>${esc(n)}</span><b class="num" style="font-size:16px">${inr(r.rate)}</b><span class="tiny mut">from ${esc(dDay(r.effective_from))}</span></div>` : ""; }).join("")}</div>`; }).join("") : `<p class="mut small">No rates yet.</p>`}
     <p class="small mut">A new rate applies from its date. Rates already saved on past loads never change.</p></div>
     <div class="card"><h3>Rate history</h3>${rates.length ? rates.map(r => `<div class="tl"><div class="when">${avatar(r.created_by)}<b>${esc(dExact(r.created_at))}</b> · ${esc(person(r.created_by))}</div><div class="what">${esc(r.wood_type)} · ${esc(GRADES[r.size_grade] || "Any size")} · <b class="num">${inr(r.rate)} / ${esc(r.unit)}</b> from ${esc(dDay(r.effective_from))}</div>${r.change_reason ? `<div class="why">Reason: ${esc(r.change_reason)}</div>` : ""}</div>`).join("") : `<p class="mut small">No history.</p>`}</div>`;
   $("app").innerHTML = h;
@@ -2933,15 +3232,20 @@ async function renderRates(){
     catch(e) { toast(errText(e), true); }
   };
   if ($("rAdd")) $("rAdd").onclick = async () => {
-    const v = await sheet({title:"New rate · " + millName(millId), intro:"The previous rate stays in the history.", fields:[
+    const G = [...Object.entries(GRADES).reverse(), ["any", "Any size"]], val = {};
+    const pr = sheet({title:"New rates · " + millName(millId), intro:"Type the sizes you want to change. The previous rates stay in the history.", fields:[
       {id:"wood_type", label:"Wood type", type:"select", options:S.woods.map(w => [w, w])},
-      {id:"size_grade", label:"Size", type:"select", options:[["", "Any size"], ...Object.entries(GRADES)]},
       {id:"unit", label:"Per unit", type:"select", options:UNITS.map(u => [u, u])},
-      {id:"rate", label:"Rate (₹)", type:"number", required:true, min:0},
+      {id:"rates", type:"html", html:`<div class="items" style="grid-template-columns:repeat(4,1fr)">${G.map(([g, n]) => `<label class="item"><span>${esc(n)}</span><input class="in" id="sf_rate_${g}" type="number" inputmode="decimal" step="any" min="0" placeholder="₹" aria-label="Rate for ${esc(n)}"></label>`).join("")}</div>`},
       {id:"effective_from", label:"Effective from", type:"date", value:today(), required:true},
-      reasonField(true)], ok:"Save rate"});
+      reasonField(true)], ok:"Save rates"});
+    G.forEach(([g]) => { val[g] = ""; $("sf_rate_" + g).addEventListener("input", e => val[g] = e.target.value.trim()); });
+    const v = await pr;
     if (!v) return;
-    try { await q(sb.from("sawmill_rates").insert({sawmill_id:millId, wood_type:v.wood_type, size_grade:v.size_grade || null, unit:v.unit, rate:num(v.rate), effective_from:v.effective_from, change_reason:v.change_reason})); toast("Rate saved."); renderRates(); }
+    const put = G.filter(([g]) => val[g] !== "");
+    if (!put.length) return toast("Type at least one rate.", true);
+    if (put.some(([g]) => !(Number(val[g]) >= 0))) return toast("A rate must be a number, 0 or more.", true);
+    try { await q(sb.from("sawmill_rates").insert(put.map(([g]) => ({sawmill_id:millId, wood_type:v.wood_type, size_grade: g === "any" ? null : g, unit:v.unit, rate:Number(val[g]), effective_from:v.effective_from, change_reason:v.change_reason})))); toast(put.length > 1 ? "Rates saved." : "Rate saved."); renderRates(); }
     catch(e) { toast(errText(e), true); }
   };
 }
@@ -3047,7 +3351,7 @@ async function markMine(mark, rec){
   } catch(e) { toast(errText(e), true); }
 }
 async function visitForm(v){
-  const names = [...new Set(S.sawmills.map(m => m.name))];
+  const names = [...new Set(millsOn().map(m => m.name))];
   const r = await sheet({title: v ? "Edit place" : "Add place", fields:[
     {id:"place", label:"Place", type:"text", list:names, value:v?.place ?? "", required:true, placeholder:"A mill name or any place", hint:"Pick a mill from the list or type the place."},
     {id:"work", label:"What did you do there?", type:"textarea", value:v?.work ?? "", required:true, placeholder:"e.g. Checked 300 CFT teak; loading tomorrow"}
@@ -3101,7 +3405,7 @@ async function renderAttendance(){
       : `<tr><td colspan="8" class="mut">No staff or accountant logins yet. Add them in More → Team.</td></tr>`}</tbody></table></div>
     ${attLegend()}
     <p class="hint">Tap a day to see it or correct it. Tap a name for the week's places, notes and target. Under each name: days worked (a half day counts ½), A = absent, – = not marked, OT = overtime days.</p>
-    <div class="row" style="margin:10px 0"><button class="btn" id="awXlsx">Download week (Excel)</button></div>
+    <div class="row" style="margin:10px 0"><button class="btn" id="awXlsx">Download week (Excel)</button>${ppl.length ? `<button class="btn red" id="awDel">Delete a person</button>` : ""}</div>
     <div class="card"><div class="sect" style="margin:0 0 6px"><h3>Holidays</h3><button class="btn sm pri" id="addHol">+ Add holiday</button></div>
       ${upcoming.length || Object.keys(W.hols).length ? [...new Map([...Object.values(W.hols), ...upcoming].map(x => [x.day, x])).values()].sort((a, b) => a.day.localeCompare(b.day)).map(x => `<div class="line" style="padding:8px 0;border-top:1px solid var(--line)"><div class="h"><span class="grow"><b>${esc(dLong(x.day))}</b> · ${esc(x.name)}</span><button class="btn sm" data-delhol="${x.day}">Remove</button></div></div>`).join("") : `<p class="small mut" style="margin:0">No holidays marked. Festival or closed days you mark here are not counted as absences.</p>`}</div>`;
   $("app").innerHTML = h;
@@ -3109,6 +3413,10 @@ async function renderAttendance(){
   $("awNext").onclick = () => { S.attWeek = addDays(ws, 7); renderAttendance(); };
   if ($("awNow")) $("awNow").onclick = () => { S.attWeek = null; renderAttendance(); };
   document.querySelectorAll("[data-cell]").forEach(b => { const go = () => { const [pid, d] = b.dataset.cell.split("|"); dayDetail(S.people[pid], d, W); }; b.onclick = go; b.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } }; });
+  if ($("awDel")) $("awDel").onclick = async () => {
+    const v = await sheet({title:"Delete a person", intro:"For someone who has left. They come off this sheet and can no longer sign in. Past attendance and everything they entered stay under their name.", fields:[{id:"pid", label:"Person", type:"select", required:true, options:[["", "Choose…"], ...ppl.map(p => [p.id, (p.full_name || p.phone || "No name") + " · " + (ROLE_NAME[p.role] || p.role)])]}], ok:"Delete"});
+    if (v && await deletePerson(S.people[v.pid])) renderAttendance();
+  };
   $("addHol").onclick = async () => {
     const v = await sheet({title:"Add holiday", fields:[{id:"day", label:"Date", type:"date", value:t, required:true}, {id:"name", label:"Name", type:"text", required:true, placeholder:"e.g. Sankranti, mill closed"}], ok:"Add holiday"});
     if (!v) return;
@@ -3173,7 +3481,9 @@ async function renderPersonWeek(pid){
       ${vis.map(v => `<p class="small" style="margin:0 0 4px"><b>${esc(v.place)}</b> · ${esc(hhmm(v.created_at))} · ${esc(v.work)}</p>`).join("")}
       ${r && r.day_note ? `<p class="small" style="margin:4px 0 0"><b>Day-end note:</b> ${esc(r.day_note)}</p>` : ""}</div>`; }).join("");
   if (hist.length) h += `<div class="card"><h3>Changes this week</h3>${hist.map(x => `<p class="small" style="margin:6px 0 0">${esc(dShort(x.at))} · <b>${esc((S.people[x.actor] || {}).full_name || "someone")}</b> ${esc(histText(x))}</p>`).join("")}</div>`;
+  if (p.id !== S.user.id) h += `<button class="btn red" id="pwDel" style="margin:4px 0 14px">Delete ${esc(p.full_name || "this person")}</button>`;
   $("app").innerHTML = h;
+  if ($("pwDel")) $("pwDel").onclick = async () => { if (await deletePerson(p)) location.hash = "#/attendance"; };
   $("pwPrev").onclick = () => { S.attWeek = addDays(ws, -7); renderPersonWeek(pid); };
   $("pwNext").onclick = () => { S.attWeek = addDays(ws, 7); renderPersonWeek(pid); };
   document.querySelectorAll("[data-editday]").forEach(b => b.onclick = () => ownerEditDay(p, b.dataset.editday, W.att.find(a => a.day === b.dataset.editday), W));
@@ -3357,7 +3667,7 @@ async function workerForm(w, unitId = null){
     {id:"grp", label:"Group on the pay sheet (optional)", type:"text", value: w?.grp ?? "", list: [...new Set(Object.values(S.workerGroups || {}).flat())], placeholder:"e.g. Saw, Loading", hint:"The weekly pay sheet shows a subtotal for each group, as in the register."},
     ...(units.length > 1 && !unitId ? [{id:"unit_id", label:"Mill", type:"select", value: u0, options: units.map(u => [u.id, u.name])}] : []),
     ...(w ? [{id:"active", label:"Still working here", type:"check", value: w.active}] : [])
-  ], ok: w ? "Save" : "Add worker", danger: w && w.active ? "Remove" : null});
+  ], ok: w ? "Save" : "Add worker", danger: w && w.active ? "Delete" : null});
   if (!v) return false;
   if (v.__danger) return removeWorker(w);
   const rec = {name: v.name.replace(/\s+/g, " "), work: v.work || null, unit_id: v.unit_id ? Number(v.unit_id) : u0,
@@ -3369,12 +3679,12 @@ async function workerForm(w, unitId = null){
 /* Workers who left (owner's call, 28 Dec 2026): one page to edit or remove. Someone with attendance is taken off the sheet but his days and pay stay;
    one who was never marked is deleted when the owner removes him. */
 async function removeWorker(w){
-  if (!confirm("Remove " + w.name + " from the attendance sheet?\n\nHis past attendance and pay stay. You can bring him back from Workers.")) return false;
+  if (!confirm("Delete " + w.name + " from the attendance sheet?\n\nThe past attendance and pay stay in the old weeks. You can bring the worker back from Workers.")) return false;
   try {
     const used = await q(sb.from("mill_attendance").select("id").eq("worker_id", w.id).limit(1));
     if (!used.length && isOwner()) await q(sb.from("mill_workers").delete().eq("id", w.id));
     else await q(sb.from("mill_workers").update({active: false}).eq("id", w.id));
-    toast(w.name + " removed."); return true;
+    toast(w.name + " deleted."); return true;
   } catch(e) { toast(errText(e), true); return false; }
 }
 async function renderWorkers(){
@@ -3385,10 +3695,10 @@ async function renderWorkers(){
   try { await loadMill(); ws = await q(sb.from("mill_workers").select("*").order("name")); } catch(e) { if (here() === h0) $("app").innerHTML = `<div class="empty">${esc(errText(e))}</div>`; return; }
   if (here() !== h0) return;
   const units = S.units.filter(u => ws.some(w => w.unit_id === u.id)), left = ws.filter(w => !w.active);
-  const line = w => `<div class="line" style="padding:10px 14px;border-top:1px solid var(--line)"><div class="row"><div class="grow"><b>${esc(w.name)}</b><div class="small mut">${esc([w.work, w.daily_wage != null ? inr(w.daily_wage) + " a day" : "Wage not set", w.grp].filter(Boolean).join(" · "))}</div></div><button class="btn sm" data-wed="${w.id}">Edit</button><button class="btn sm red" data-wrm="${w.id}">Remove</button></div></div>`;
+  const line = w => `<div class="line" style="padding:10px 14px;border-top:1px solid var(--line)"><div class="row"><div class="grow"><b>${esc(w.name)}</b><div class="small mut">${esc([w.work, w.daily_wage != null ? inr(w.daily_wage) + " a day" : "Wage not set", w.grp].filter(Boolean).join(" · "))}</div></div><button class="btn sm" data-wed="${w.id}">Edit</button><button class="btn sm red" data-wrm="${w.id}">Delete</button></div></div>`;
   $("app").innerHTML = `<button class="btn pri block" id="addWorker" style="margin-bottom:12px">+ Add worker</button>
     ${units.map(u => { const on = ws.filter(w => w.unit_id === u.id && w.active); return `<div class="sect"><h3>${esc(u.name)}</h3><span class="small mut">${on.length} working</span></div><div class="card flush">${on.map(line).join("") || `<p class="mut small" style="padding:12px 14px;margin:0">Nobody on the sheet.</p>`}</div>`; }).join("") || `<div class="empty">No workers yet.</div>`}
-    ${left.length ? `<div class="sect"><h3>Removed</h3><span class="small mut">${left.length}</span></div><div class="card flush" id="leftList">${left.map(w => `<div class="line" style="padding:10px 14px;border-top:1px solid var(--line)"><div class="row"><div class="grow"><b>${esc(w.name)}</b><div class="small mut">${esc([unitName(w.unit_id), w.left_on ? "left " + dDay(w.left_on) : ""].filter(Boolean).join(" · "))}</div></div><button class="btn sm" data-wback="${w.id}">Bring back</button></div></div>`).join("")}</div>` : ""}`;
+    ${left.length ? `<div class="sect"><h3>Deleted</h3><span class="small mut">${left.length}</span></div><div class="card flush" id="leftList">${left.map(w => `<div class="line" style="padding:10px 14px;border-top:1px solid var(--line)"><div class="row"><div class="grow"><b>${esc(w.name)}</b><div class="small mut">${esc([unitName(w.unit_id), w.left_on ? "left " + dDay(w.left_on) : ""].filter(Boolean).join(" · "))}</div></div><button class="btn sm" data-wback="${w.id}">Bring back</button></div></div>`).join("")}</div>` : ""}`;
   const again = () => { if (here() === h0) renderWorkers(); }, by = x => ws.find(w => w.id === Number(x));
   $("addWorker").onclick = async () => { if (await workerForm(null)) again(); };
   document.querySelectorAll("[data-wed]").forEach(b => b.onclick = async () => { if (await workerForm(by(b.dataset.wed))) again(); });
@@ -3930,7 +4240,7 @@ async function renderMillWeek(uid){
       ${attLegend()}
       <p class="hint">Pay = daily wage × days (a half day is half) + the OT amount for each OT day. Tap a name to set the wage, the OT amount and the group.</p>
       <div class="row" style="margin:10px 0"><button class="btn pri grow" id="mwPdf">Share PDF</button><button class="btn grow" id="mwWa">WhatsApp</button><button class="btn grow" id="mwXlsx">Excel</button></div>
-      <div class="row" style="margin:0 0 12px"><button class="btn sm" id="addWorker">+ Add worker</button><a class="btn sm" href="#/m/workers">Edit or remove workers</a></div>
+      <div class="row" style="margin:0 0 12px"><button class="btn sm" id="addWorker">+ Add worker</button><a class="btn sm" href="#/m/workers">Edit or delete workers</a></div>
       <div class="card abs"><h3>Weekly abstract · ${esc(dNum(we))}</h3>
         ${A.lines.map(([k, v]) => `<div class="tot"><span>${esc(k)}</span><span class="num">${inr(v)}</span></div>`).join("")}
         <div class="tot big"><span>Total</span><span class="num">${inr(A.total)}</span></div>
@@ -4430,7 +4740,7 @@ async function renderMillSheet(){
     ${shown.length ? (units.length > 1 ? units.map(u => `<tr><td colspan="8" class="small" style="font-weight:700;background:#f7f3ee">${esc(u.name)}</td></tr>` + rows(shown.filter(w => w.unit_id === u.id))).join("") : rows(shown)) : `<tr><td colspan="8" class="mut">No workers yet. Tap + Add worker.</td></tr>`}</tbody></table></div>
     ${attLegend()}
     <p class="hint">${isOwner() ? "Tap any day to mark or correct it." : "Tap today's box to mark a worker (or use the Mill home screen). For an earlier day, ask the owner."} Tap a name to change it or set it as not working. Under each name: days worked (a half day counts ½), A absent, ½ half days, OT overtime.</p>
-    <div class="row" style="margin:10px 0"><button class="btn pri" id="addWorker">+ Add worker</button><a class="btn" href="#/m/workers">Edit or remove workers</a><button class="btn" id="msXlsx">Download week (Excel)</button></div>`;
+    <div class="row" style="margin:10px 0"><button class="btn pri" id="addWorker">+ Add worker</button><a class="btn" href="#/m/workers">Edit or delete workers</a><button class="btn" id="msXlsx">Download week (Excel)</button></div>`;
   if (hist.length) h += `<div class="card"><h3>Changes this week</h3>${hist.map(x => { const o = x.old_row || {}, n = x.new_row || {}, w = workers.find(z => z.id === Number((n.worker_id ?? o.worker_id))) || {};
     return `<p class="small" style="margin:6px 0 0">${esc(dShort(x.at))} · <b>${esc(personName(x.actor) || "someone")}</b> ${x.action === "delete" ? "cleared" : "changed"} ${esc(w.name || "")} · ${esc(dNum(x.day))}: ${esc((MARK[o.mark]?.l || "") + (o.overtime ? " + OT" : ""))}${x.action === "delete" ? "" : " → " + esc((MARK[n.mark]?.l || "") + (n.overtime ? " + OT" : ""))}${(o.note || "") !== (n.note || "") && x.action !== "delete" ? " (note)" : ""}</p>`; }).join("")}</div>`;
   $("app").innerHTML = h;
@@ -4700,13 +5010,13 @@ function renderMore(){
   if (S.app === "mill") {
     $("app").innerHTML = appSwitch() + who + `
     ${isOffice() ? item("#/m/sum", "Mill summary", "Week or month: money spent by kind and by vehicle, trips, km" + (can("mill_att") ? ", workers' leaves, half days and OT" : "")) : ""}
-    ${can("mill_att") ? item("#/m/att", "Attendance sheet", "Mill workers' week: present, half day, absent, overtime") + item("#/m/workers", "Workers", "Add, edit or remove mill workers; bring back one who returns") : ""}
+    ${can("mill_att") ? item("#/m/att", "Attendance sheet", "Mill workers' week: present, half day, absent, overtime") + item("#/m/workers", "Workers", "Add, edit or delete mill workers; bring back one who returns") : ""}
     ${seesVehicles() ? item("#/m/veh", "Vehicles", isOwner() ? "Vans and lorries, who updates each one, trips and money" : "Trips and money given to the driver") : ""}
     ${doesMillExp() ? item("#/m/exp", isOffice() ? "Mill expenses" : "My expenses", "By week or month") : ""}
     ${isOwner() ? item("#/m/setup", "Our mills", "Our own saw mills") : ""}
     ${can("people") ? item("#/team", "Team and permissions", "Add logins, Mill permissions, reset passwords") : ""}
-    ${installCard()}<button class="btn block red" id="signOut" style="margin-top:6px">Sign out</button><footer>Version ${APP_VERSION}</footer>`;
-    wireSwitch();
+    ${shareCard()}${installCard()}<button class="btn block red" id="signOut" style="margin-top:6px">Sign out</button><footer>Version ${APP_VERSION}</footer>`;
+    wireSwitch(); $("shareApp").onclick = shareApp;
     $("signOut").onclick = () => signOutNow($("signOut"));
     return;
   }
@@ -4718,11 +5028,13 @@ function renderMore(){
     ${canSeeExp() ? item("#/expenses", "Freight and expenses", "Truck freight, fuel, toll, hamali, weighbridge and other travel costs") : ""}
     ${canSeeRates() ? item("#/rates", "Sawmill rates", "Rates by wood, size and unit, with full history") : ""}
     ${can("finance") ? item("#/parties", "Parties and balances", "Find a client: loads, dates, sales, payments and balance") : ""}
+    ${can("finance") ? item("#/reports", "Reports", "Week, month or year: loads, purchases, sales, freight, expenses and payments") : ""}
+    ${seesBuyer() ? item("#/contacts", "Contacts", "Phone numbers in folders: buyers, sawmills, drivers and your own folders") : ""}
     ${item("#/mills", "Sawmills", isOffice() ? "Sawmill list, owners, phone numbers, loads by date" : "Sawmill names and villages")}
     ${item("#/export", "Excel export", can("finance") ? "Loads, sawmills, items, prices, expenses, billing, payments, history" : canSeeExp() ? "Loads, sawmills, items, expenses, history" : "Loads, sawmills, wood items, history")}
     ${can("people") ? item("#/settings", "Settings", "Loading rules, size grades, wood types, expense categories") : ""}
-    ${installCard()}<button class="btn block red" id="signOut" style="margin-top:6px">Sign out</button><footer>Version ${APP_VERSION}</footer>`;
-  wireSwitch();
+    ${shareCard()}${installCard()}<button class="btn block red" id="signOut" style="margin-top:6px">Sign out</button><footer>Version ${APP_VERSION}</footer>`;
+  wireSwitch(); $("shareApp").onclick = shareApp;
   $("signOut").onclick = () => signOutNow($("signOut"));
 }
 const PERMS = [["perm_finance", "Bills, payments, balances (and view rates and expenses)"], ["perm_rates", "Enter sawmill rates"], ["perm_expenses", "Enter freight and other charges"], ["perm_plan", "Planning and Truck fixed"], ["perm_people", "Logins, permissions and settings"], ["perm_mill", "Mill entries: today's mill expenses (sees only their own)"], ["perm_mill_att", "Mill attendance sheet: marks the mill workers (the supervisor)"]];
@@ -4738,7 +5050,7 @@ async function renderTeam(){
     showIf:["role", "mill"]});
   const roleOpts = [["staff","Staff"],["mill","Mill staff"],["accountant","Accountant"], ...(isOwner() ? [["owner","Owner"]] : [])];
   const permText = p => p.role === "owner" ? "Everything" : PERMS.filter(([k]) => p[k]).map(([, l]) => l.split(":")[0]).join(" · ") || "Loading work only (no money)";
-  $("app").innerHTML = `${isOwner() ? `<button class="btn pri block" id="addPerson" style="margin-bottom:12px">+ Add a person</button>` : ""}
+  $("app").innerHTML = `${isOwner() ? `<button class="btn pri block" id="addPerson" style="margin-bottom:12px">+ Add a person</button>` : ""}<button class="btn block" id="shareApp" style="margin-bottom:12px">Share app link</button>
     <p class="small mut">Only an owner makes logins and sets passwords. Owners (Aditya, Bharat: each with his own login) can do everything. The accountant handles bills and payments and views rates and expenses. Loads staff never see any money. Mill staff keep one mill's book and see only that mill. Permissions can be ticked per person; the database enforces them. <b>Old passwords cannot be shown</b> (they are kept scrambled): use Set password, then send the new one from here.</p>
     ${ppl.map(p => `<div class="card"><div class="row">${avatar(p.id, true)}<b class="grow">${esc(p.full_name || "(no name)")}</b><span class="pill">${esc(ROLE_NAME[p.role] || p.role)}</span>${p.active ? "" : `<span class="pill b-payment_pending">Not approved</span>`}</div>
       <div class="small mut">${esc(p.phone || "")}${p.role === "mill" ? " · " + esc(unitName(p.mill_unit_id) || "No mill chosen yet") : ""}</div><div class="small" style="margin-top:4px" data-signin="${p.id}">Signs in with: <b>${esc(loginOf(p) || "—")}</b></div>
@@ -4750,6 +5062,7 @@ async function renderTeam(){
   const permFields = (p, role, live = false) => PERMS.filter(([k]) => k !== "perm_people" || isOwner()).filter(([k]) => live || role !== "mill" || millOnly(k))
     .map(([k, l]) => ({id:k, label:l, type:"check", value: p ? !!p[k] && (p.role !== "mill" || millOnly(k)) : !!(ROLE_DEFAULTS[role] || {})[k],
       ...(live && !millOnly(k) ? {showIf:["role", roleOpts.map(r => r[0]).filter(r => r !== "mill").concat(p && p.role === "freight" ? ["freight"] : [])]} : {})}));
+  $("shareApp").onclick = shareApp;
   if ($("addPerson")) $("addPerson").onclick = async () => {
     const first = await sheet({title:"Add a person", fields:[{id:"role", label:"Role", type:"select", value:"staff", options:roleOpts}], ok:"Next"});
     if (!first) return;
@@ -4799,10 +5112,8 @@ async function renderTeam(){
     try { await teamAdmin({action:"set_login", user_id:p.id, email:toLoginEmail(to)}); toast("Now signs in with " + to + "."); renderTeam(); } catch(e) { b.disabled = false; toast(errText(e), true); }
   });
   document.querySelectorAll("[data-del]").forEach(b => b.onclick = async () => {
-    const p = S.people[b.dataset.del];
-    if (!confirm("Delete the login of " + (p.full_name || "this person") + " (" + (loginOf(p) || "no phone") + ")?\n\nThey can no longer sign in. What they entered stays in the records under their name. This cannot be undone.")) return;
     b.disabled = true;
-    try { const r = await teamAdmin({action:"delete", user_id:p.id}); toast(r && r.kept ? "Deleted. The name stays on old records." : "Deleted."); renderTeam(); } catch(e) { b.disabled = false; toast(errText(e), true); }
+    if (await deletePerson(S.people[b.dataset.del])) renderTeam(); else b.disabled = false;
   });
   document.querySelectorAll("[data-act]").forEach(b => b.onclick = async () => {
     const p = S.people[b.dataset.act];
@@ -4821,6 +5132,10 @@ async function renderTeam(){
 const tenDigits = v => String(v || "").replace(/\D/g, "").slice(-10);
 const loginOf = p => phoneOf(p.email) || p.email || "";
 const loginDiffers = p => tenDigits(p.phone).length === 10 && loginOf(p) !== tenDigits(p.phone);
+async function deletePerson(p){
+  if (!confirm("Delete " + (p.full_name || "this person") + " (" + (loginOf(p) || "no phone") + ")?\n\nThey can no longer sign in. What they entered stays in the records under their name. This cannot be undone.")) return false;
+  try { const r = await teamAdmin({action:"delete", user_id:p.id}); toast(r && r.kept ? "Deleted. The name stays on old records." : "Deleted."); await loadMasters(); return true; } catch(e) { toast(errText(e), true); return false; }
+}
 async function teamAdmin(body){
   const { data, error } = await sb.functions.invoke("team-admin", {body});
   if (error) throw new Error((data && data.error) || (await readFnError(error)));
@@ -5003,7 +5318,7 @@ const xlBtn = (id, fn) => { const b = $(id); if (!b) return; const t = b.textCon
 
 /* The load's Excel (owner, 9 Dec 2026): the same layout as its PDF. owner = the copy with rates; staff copy = no money.
    Owner copy also gets the sale bill and the load's tally, expenses, payments, documents and history. */
-async function loadExcel(L, allocs, lines, files, {owner = false, finalSlips = false, bill = null} = {}){
+async function loadExcel(L, allocs, lines, files, {owner = false, finalSlips = false, bill = null, rmk = {}} = {}){
   owner = owner && canSeeRates(); finalSlips = finalSlips && owner && can("finance");
   const wb = await xlBook(), d = loadDoc(L, allocs, lines, owner);
   const ws = xlSheet(wb, owner ? "Owner copy" : "Loading sheet", owner ? "Truck loading details - owner copy" : "Truck loading / dispatch details",
@@ -5028,7 +5343,7 @@ async function loadExcel(L, allocs, lines, files, {owner = false, finalSlips = f
   xlTable(ws, cols, d.rows, {total: owner ? "Purchase amount" + (missing ? ` (${missing} item${missing > 1 ? "s" : ""} without a rate)` : "") : "Total", empty:"No wood items yet."});
   const slips = allocs.map(a => { const n = files.filter(f => f.kind === "Weigh slip" && f.allocation_id === a.id).length; return a.sawmill_name + ": " + (n ? n + " uploaded" : "not uploaded"); }).join("; ");
   const fin = files.filter(f => f.kind === FINAL_SLIP).length;
-  xlKV(ws, [["Quantity by unit", d.qtyByUnit], ["Weigh slips", slips || "-"], ...(finalSlips ? [["Final weigh slip", fin ? fin + " uploaded" : "Not uploaded"]] : []), ["Remarks", L.notes || "-"],
+  xlKV(ws, [["Quantity by unit", d.qtyByUnit], ["Weigh slips", slips || "-"], ...(finalSlips ? [["Final weigh slip", fin ? fin + " uploaded" : "Not uploaded"]] : []), ["Remarks", L.notes || "-"], ...(owner ? Object.entries(REMARKS).filter(([k]) => rmk[k]).map(([k, t]) => [k === "overall" ? "Remarks (office)" : "Remarks: " + t.toLowerCase(), rmk[k]]) : []),
     ["Prepared by", (S.me.full_name || "") + " · " + dExact(new Date().toISOString())]], {span: cols.length});
   ws.xlWidths[2] = Math.max(ws.xlWidths[2] || 0, 22);
   if (owner && can("finance") && bill) saleBillSheet(wb, L, bill);
