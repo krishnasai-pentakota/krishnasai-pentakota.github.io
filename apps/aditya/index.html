@@ -72,6 +72,7 @@ nav.bottom a .dot{position:absolute;top:6px;right:calc(50% - 20px);min-width:18p
 /* tiles */
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:12px}
 .tile{display:block;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px;cursor:pointer;text-decoration:none;color:var(--ink)}
+.mxu{display:flex;align-items:center;gap:10px;width:100%;padding:11px 0;border:0;border-top:1px solid var(--line);background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}.mxu .small{display:block}
 .tile .n{font:600 28px/1.1 var(--serif)}
 .tile .l{font-size:14px;color:var(--mut);margin-top:2px}
 .tile.alert{border-color:#f0b9b3;background:#fff8f7}
@@ -417,7 +418,7 @@ ul.why{margin:4px 0 0;padding-left:18px}ul.why li{margin:3px 0;font-size:14px}
 const CFG = window.ADITYA_CONFIG || {};
 const SUPABASE_URL = CFG.url || "https://yqcsmuycditxkhvdfwyz.supabase.co";
 const SUPABASE_KEY = CFG.key || "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlxY3NtdXljZGl0eGtodmRmd3l6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU1MzI3MzcsImV4cCI6MjExMTEwODczN30.qNVM2PJWVsK35nxS8da07YMh4xxrHpu4r2YNFpxSOJU";
-const APP_VERSION = "3.28 (29 Dec 2026)";
+const APP_VERSION = "3.29 (30 Dec 2026)";
 /* The Aditya Traders logo (5 Dec 2026): mark and name only. Its text is drawn as shapes, so it looks the same without fonts. */
 const LORRY_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 150" role="img" aria-label="A 16-tyre lorry loaded with wood"><rect x="0" y="134" width="320" height="16" fill="#E4D9C5"/><rect x="0" y="133" width="320" height="2" fill="#CDBE9F"/><path d="M14 120 V66 Q14 52 28 50 L64 48 Q74 48 76 58 L80 120 Z" fill="#1D3B2A"/><path d="M22 60 Q22 56 27 56 L58 55 Q64 55 65 61 L67 82 L22 82 Z" fill="#CFE3EA"/><circle cx="45" cy="66" r="6" fill="#7A4A2A"/><path d="M36 82 Q36 72 45 72 Q54 72 54 82 Z" fill="#C2652A"/><rect x="64" y="92" width="10" height="4" rx="2" fill="#F3B733"/><rect x="12" y="112" width="296" height="10" rx="3" fill="#2A2A2A"/><rect x="84" y="58" width="222" height="56" rx="3" fill="#2F5D46"/><g stroke="#8A3E14" stroke-width="1.2"><rect x="90" y="40" width="68" height="16" rx="2" fill="#D98A4E"/><rect x="160" y="40" width="68" height="16" rx="2" fill="#C2652A"/><rect x="230" y="40" width="70" height="16" rx="2" fill="#D98A4E"/><rect x="90" y="57" width="52" height="16" rx="2" fill="#C2652A"/><rect x="144" y="57" width="52" height="16" rx="2" fill="#E3A066"/><rect x="198" y="57" width="52" height="16" rx="2" fill="#C2652A"/><rect x="252" y="57" width="48" height="16" rx="2" fill="#D98A4E"/><rect x="90" y="74" width="68" height="16" rx="2" fill="#E3A066"/><rect x="160" y="74" width="68" height="16" rx="2" fill="#D98A4E"/><rect x="230" y="74" width="70" height="16" rx="2" fill="#C2652A"/><rect x="90" y="91" width="52" height="16" rx="2" fill="#D98A4E"/><rect x="144" y="91" width="52" height="16" rx="2" fill="#C2652A"/><rect x="198" y="91" width="52" height="16" rx="2" fill="#E3A066"/><rect x="252" y="91" width="48" height="16" rx="2" fill="#C2652A"/></g><path d="M88 40 V108 M302 40 V108" stroke="#1D3B2A" stroke-width="3"/><path d="M88 66 H302 M88 84 H302" stroke="#F3EEE4" stroke-width="1.5" stroke-dasharray="4 3" opacity=".8"/><g fill="#1F1F1F"><circle cx="36" cy="124" r="11"/><circle cx="64" cy="124" r="11"/><circle cx="130" cy="124" r="11"/><circle cx="156" cy="124" r="11"/><circle cx="226" cy="124" r="11"/><circle cx="252" cy="124" r="11"/><circle cx="278" cy="124" r="11"/><circle cx="104" cy="124" r="11"/></g><g fill="#9A9A9A"><circle cx="36" cy="124" r="4"/><circle cx="64" cy="124" r="4"/><circle cx="104" cy="124" r="4"/><circle cx="130" cy="124" r="4"/><circle cx="156" cy="124" r="4"/><circle cx="226" cy="124" r="4"/><circle cx="252" cy="124" r="4"/><circle cx="278" cy="124" r="4"/></g></svg>';
 const SAWMILL_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 150" role="img" aria-label="A saw mill with people cutting wood"><rect x="0" y="134" width="320" height="16" fill="#E4D9C5"/><rect x="0" y="133" width="320" height="2" fill="#CDBE9F"/><path d="M10 52 L160 14 L310 52 Z" fill="#1D3B2A"/><rect x="18" y="52" width="284" height="6" fill="#2F5D46"/><rect x="24" y="58" width="8" height="76" fill="#2F5D46"/><rect x="288" y="58" width="8" height="76" fill="#2F5D46"/><rect x="32" y="58" width="256" height="76" fill="#F7F2E8"/><g stroke="#8A3E14" stroke-width="1.2"><rect x="232" y="112" width="52" height="7" rx="2" fill="#D98A4E"/><rect x="232" y="104" width="52" height="7" rx="2" fill="#E3A066"/><rect x="232" y="96" width="52" height="7" rx="2" fill="#C2652A"/><rect x="236" y="88" width="44" height="7" rx="2" fill="#D98A4E"/><rect x="232" y="120" width="52" height="7" rx="2" fill="#C2652A"/></g><rect x="78" y="100" width="124" height="8" rx="2" fill="#5B5246"/><rect x="86" y="108" width="8" height="26" fill="#5B5246"/><rect x="186" y="108" width="8" height="26" fill="#5B5246"/><g transform="translate(140 92)"><path fill="#9AA5A8" d="M0-26 L4-20 L10-24 L12-17 L19-18 L18-11 L25-9 L21-3 L26 2 L20 6 L23 12 L16 13 L16 20 L9 18 L6 25 L0 20 L-6 25 L-9 18 L-16 20 L-16 13 L-23 12 L-20 6 L-26 2 L-21-3 L-25-9 L-18-11 L-19-18 L-12-17 L-10-24 L-4-20 Z"/><circle r="5" fill="#5B5246"/></g><rect x="66" y="88" width="62" height="12" rx="6" fill="#C2652A" stroke="#8A3E14" stroke-width="1.2"/><circle cx="72" cy="94" r="4" fill="#E3A066" stroke="#8A3E14"/><rect x="152" y="91" width="40" height="9" rx="2" fill="#E3A066" stroke="#8A3E14" stroke-width="1.2"/><g fill="#C2652A" opacity=".6"><circle cx="152" cy="84" r="1.4"/><circle cx="158" cy="80" r="1.1"/><circle cx="163" cy="86" r="1.3"/><circle cx="149" cy="78" r="1"/></g><g><circle cx="50" cy="70" r="7" fill="#7A4A2A"/><path d="M41 100 Q41 80 50 80 Q59 80 59 100 Z" fill="#1D3B2A"/><path d="M57 86 L70 92" stroke="#7A4A2A" stroke-width="4" stroke-linecap="round"/><rect x="43" y="100" width="5" height="34" fill="#3A3A3A"/><rect x="52" y="100" width="5" height="34" fill="#3A3A3A"/><path d="M42 66 Q50 58 58 66 Z" fill="#F3B733"/></g><g><circle cx="214" cy="72" r="7" fill="#7A4A2A"/><path d="M205 102 Q205 82 214 82 Q223 82 223 102 Z" fill="#C2652A"/><path d="M206 88 L193 94" stroke="#7A4A2A" stroke-width="4" stroke-linecap="round"/><rect x="207" y="102" width="5" height="32" fill="#3A3A3A"/><rect x="216" y="102" width="5" height="32" fill="#3A3A3A"/><path d="M206 68 Q214 60 222 68 Z" fill="#F3B733"/></g></svg>';
@@ -480,7 +481,7 @@ const S = {user:null, me:null, app:"loads", units:[], vehicles:[], loads:[], saw
    The owner login (shared by Aditya and Bharat) has everything; others only what the owner ticks. */
 const isOwner = () => !!S.me && S.me.active && S.me.role === "owner";
 const isStaffRole = () => !!S.me && S.me.role === "staff";   // owner, 7 Dec 2026: staff get no loading document, no preview and no PDF
-const MILL_PERMS = ["mill", "mill_att"];
+const MILL_PERMS = ["mill", "mill_att", "personal"];
 /* 3.18.1: a Mill staff login has only the Mill permissions (the database ignores any other box, 022) */
 const can = p => !!S.me && S.me.active && (S.me.role === "owner" || ((S.me.role !== "mill" || MILL_PERMS.includes(p)) && !!S.me["perm_" + p]));
 const isAdmin = () => can("finance");
@@ -580,7 +581,7 @@ function sheet({title, intro = "", fields = [], ok = "Save", danger = null, canc
       if (f.type === "html") return `<div class="f">${f.html}</div>`;
       if (f.type === "choice") return `<div class="f"><span class="${req}">${esc(f.label)}</span><input type="hidden" id="sf_${f.id}" value="${esc(f.value ?? "")}"><div class="seg" role="group" aria-label="${esc(f.label)}">${f.options.map(([v, l]) => `<button type="button" class="segb" data-seg="${esc(f.id)}" data-v="${esc(v)}" aria-pressed="${String(v) === String(f.value ?? "")}">${esc(l)}</button>`).join("")}</div>${f.hint ? `<div class="hint">${esc(f.hint)}</div>` : ""}</div>`;
       if (f.type === "sizes") return `<div class="f"><span class="${req}">${esc(f.label)}</span><div class="three sizes3">${Object.entries(GRADES).map(([g, l], i) => `<label><span>${esc(l)}</span><input class="in" id="sf_${f.id}${i ? "_" + g : ""}" data-g="${g}" type="number" inputmode="decimal" step="any" min="0" value="${esc((f.value || {})[g] ?? "")}" aria-label="${esc(l)}"></label>`).join("")}</div>${f.hint ? `<div class="hint">${esc(f.hint)}</div>` : ""}</div>`;
-      if (f.type === "check") return `<label class="row" style="margin-bottom:12px"><input type="checkbox" id="sf_${f.id}" ${f.value ? "checked" : ""} style="width:22px;height:22px"> <span>${esc(f.label)}</span></label>`;
+      if (f.type === "check") return `<label class="row" style="margin-bottom:12px;flex-wrap:nowrap"><input type="checkbox" id="sf_${f.id}" ${f.value ? "checked" : ""} style="width:22px;height:22px;flex:none"> <span>${esc(f.label)}</span></label>`;
       return `<label class="f"><span class="${req}">${esc(f.label)}</span><input class="in" id="sf_${f.id}" type="${f.type || "text"}" ${f.type === "number" ? `inputmode="${f.step === "1" ? "numeric" : "decimal"}" step="${f.step || "any"}"` : ""} ${f.list ? `list="sl_${f.id}"` : ""} value="${esc(f.value ?? "")}" placeholder="${esc(f.placeholder || "")}" autocomplete="off">${f.list ? `<datalist id="sl_${f.id}">${f.list.map(x => `<option value="${esc(x)}">`).join("")}</datalist>` : ""}${f.hint ? `<div class="hint">${esc(f.hint)}</div>` : ""}</label>`;
     };
     bg.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(title)}"><h2>${esc(title)}</h2>${intro ? `<p class="mut small" style="margin-top:-6px">${intro}</p>` : ""}
@@ -899,7 +900,7 @@ async function route(soft){
   document.body.dataset.r = /^#\/(new|register|edit\/)/.test(h) ? "form" : /^#\/load\/\d+$/.test(h) ? "load" : /^#\/tally\//.test(h) ? "tally" : "page";
   /* Two sides (3.16): a Mill screen puts the app on the Mill side, a Loads screen on the Loads side. More and Team belong to both. */
   if (MILL_ROUTE.test(h)) { if (!hasMill()) { location.hash = "#/"; return; } useApp("mill"); }
-  else if (h !== "#/" && !/^#\/(more|team)$/.test(h)) { if (!hasLoads()) { location.hash = "#/m"; return; } useApp("loads"); }
+  else if (h !== "#/" && !/^#\/(more|team|personal)$/.test(h)) { if (!hasLoads()) { location.hash = "#/m"; return; } useApp("loads"); }
   if (h === "#/" && S.app === "mill") { location.hash = "#/m"; return; }
   if (h === "#/m") return renderMillHome();
   if ((m = h.match(/^#\/m\/u\/(\d+)$/))) return renderMillUnit(Number(m[1]));
@@ -914,6 +915,7 @@ async function route(soft){
   if (h === "#/m/veh") return seesVehicles() ? renderVehicles() : (location.hash = "#/m");
   if ((m = h.match(/^#\/m\/veh\/(\d+)$/))) return seesVehicles() ? renderVehicle(Number(m[1])) : (location.hash = "#/m");
   if (h === "#/m/exp") return doesMillExp() ? renderMillExpenses() : (location.hash = "#/m");
+  if ((m = h.match(/^#\/m\/exp\/(\d+)$/))) { S.mxUnit = Number(m[1]); location.replace("#/m/exp"); return; }   // from a mill's page: that mill's expenses
   if (h === "#/m/sum") return isOffice() ? renderMillSummary() : (location.hash = "#/m");
   if (h === "#/m/setup") return isOwner() ? renderMillSetup() : (location.hash = "#/m");
   if (h === "#/") { if (!S.loadedAt || !soft) await loadLoads(true); return here() === h ? renderHome() : undefined; }
@@ -941,6 +943,7 @@ async function route(soft){
   if (h === "#/day") return isOwner() ? (location.hash = "#/attendance") : renderMyDay();
   if (h === "#/attendance") return isOwner() ? renderAttendance() : (location.hash = "#/day");
   if ((m = h.match(/^#\/attendance\/([0-9a-f-]{36})$/))) return isOwner() ? renderPersonWeek(m[1]) : (location.hash = "#/day");
+  if (h === "#/personal") return can("personal") ? renderPersonal() : (location.hash = "#/more");
   if (h === "#/team") return can("people") ? renderTeam() : (location.hash = "#/");
   if (h === "#/settings") return can("people") ? renderSettings() : (location.hash = "#/");
   if (h === "#/export") return renderExport();
@@ -1942,12 +1945,12 @@ async function shrink(file){
     return blob && blob.size < file.size ? new File([blob], file.name.replace(/\.[^.]+$/, "") + ".jpg", {type:"image/jpeg"}) : file;
   } catch(e) { return file; }
 }
-async function uploadObject(original, folder){
+async function uploadObject(original, folder, bucket = BUCKET){
   const file = await shrink(original);
   if (file.size > 10 * 1024 * 1024) throw new Error("File is bigger than 10 MB.");
   const ext = (file.name.match(/\.([a-z0-9]+)$/i) || [, file.type === "application/pdf" ? "pdf" : "jpg"])[1].toLowerCase();
   const path = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
-  const up = await sb.storage.from(BUCKET).upload(path, file, {contentType:file.type || undefined, upsert:false});
+  const up = await sb.storage.from(bucket).upload(path, file, {contentType:file.type || undefined, upsert:false});
   if (up.error) throw up.error;
   return path;
 }
@@ -1958,9 +1961,9 @@ async function uploadFile(loadId, original, kind, allocationId, folder){
   try { await q(sb.from("load_files").insert({load_id:loadId, allocation_id: allocationId || null, kind, storage_path:path, file_name:file.name, mime_type:/^image\//.test(file.type) ? "image/jpeg" : (file.type || null), size_bytes:original.size})); }
   catch(e) { await sb.storage.from(BUCKET).remove([path]); throw e; }
 }
-async function signedUrl(path){
+async function signedUrl(path, bucket = BUCKET){
   if (CFG.fileUrl) return CFG.fileUrl(path);
-  const { data, error } = await sb.storage.from(BUCKET).createSignedUrl(path, 3600);
+  const { data, error } = await sb.storage.from(bucket).createSignedUrl(path, 3600);
   if (error) throw error; return data.signedUrl;
 }
 function loadJs(src, ready){ return new Promise((ok, bad) => { if (ready()) return ok(); const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => bad(new Error("Could not load the PDF tool. Check the signal and try again.")); document.head.appendChild(s); }); }
@@ -3547,7 +3550,7 @@ async function loadMill(){
     S.units = u; S.vehicles = v;
   } catch(e) { S.units = S.units || []; S.vehicles = S.vehicles || []; }
 }
-const XKIND = {mill:"Mill expense", monthly:"Monthly expense", driver:"Money to driver", fuel:"Vehicle fuel", repair:"Vehicle repair", vehicle:"Other vehicle expense"};
+const XKIND = {mill:"Mill expense", monthly:"Monthly expense", driver:"Money to driver", fuel:"Vehicle fuel", repair:"Vehicle repair", vehicle:"Other vehicle expense", cash:"Cash book"};
 const VKINDS = ["driver", "fuel", "repair", "vehicle"];
 const VKIND_NAME = {van:"Van", lorry:"Lorry", other:"Vehicle"};
 const VSTATUS = {running:"Running", repair:"Under repair", idle:"Not running"};
@@ -3577,7 +3580,7 @@ async function millExpForm(x, preset = {}){
   const fields = [
     {id:"kind", label:"What for", type:"select", value: x?.kind ?? preset.kind ?? kinds[0], options: kinds.map(k => [k, XKIND[k]])},
     ...(vkinds.length && vs.length ? [{id:"vehicle_id", label:"Vehicle", type:"select", value: x?.vehicle_id ?? preset.vehicle_id ?? vs[0].id, options: vs.map(v => [v.id, v.vehicle_no]), showIf:["kind", vkinds]}] : []),
-    ...(units.length > 1 ? [{id:"unit_id", label:"Mill", type:"select", value: x?.unit_id ?? units[0].id, options: units.map(u => [u.id, u.name]), showIf:["kind", ["mill", "monthly"]]}] : []),
+    ...(units.length > 1 ? [{id:"unit_id", label:"Mill", type:"select", value: x?.unit_id ?? preset.unit_id ?? units[0].id, options: units.map(u => [u.id, u.name]), showIf:["kind", ["mill", "monthly"]]}] : []),
     ...(anyDay ? [{id:"day", label:"Date", type:"date", value: x?.day ?? preset.day ?? t, required:true}] : []),
     {id:"item", label:"Item", type:"text", value: x?.item ?? preset.item ?? "", required:true, list:["Rope", "Diesel", "Petrol", "Engine oil", "Saw blade", "Tea and snacks", "Given to driver", "Tyre", "Puncture", "Power bill", "Rent", "Salaries"], placeholder:"e.g. Rope, Diesel, Engine oil"},
     {id:"qty", label:"Quantity (optional)", type:"number", step:"any", min:0, value: x?.qty ?? ""},
@@ -3724,9 +3727,9 @@ async function vehicleForm(v){
   try { if (v) await q(sb.from("vehicles").update(rec).eq("id", v.id)); else await q(sb.from("vehicles").insert(rec)); toast(v ? "Saved." : "Vehicle added."); await loadMill(); return true; }
   catch(e) { toast(/duplicate/.test(errText(e)) ? "This vehicle number is already added." : errText(e), true); return false; }
 }
-const xLine = (x, canEdit) => `<div class="line" style="padding:9px 0;border-top:1px solid var(--line)"><div class="h"><span class="grow"><b>${esc(x.item)}</b>${x.qty != null ? ` <span class="small mut">${esc(fmtKm(x.qty))}${x.qty_unit ? " " + esc(x.qty_unit) : ""}</span>` : ""}</span><b class="num">${inr(x.amount)}</b>${canEdit ? `<button class="btn sm" data-x="${x.id}">Edit</button>` : ""}</div>
-  <div class="small mut">${esc(XKIND[x.kind] || x.kind)}${x.vehicle_id ? " · " + esc(vehNo(x.vehicle_id)) : ""}${isOffice() && x.created_by !== S.me.id ? " · " + esc(personName(x.created_by)) : ""}${x.note ? " · " + esc(x.note) : ""}</div></div>`;
-const canEditX = x => isOwner() || (x.created_by === S.me.id && (isOffice() || x.day === today()));
+const xLine = (x, canEdit, showMill) => `<div class="line" style="padding:9px 0;border-top:1px solid var(--line)"><div class="h"><span class="grow"><b>${esc(x.item)}</b>${x.qty != null ? ` <span class="small mut">${esc(fmtKm(x.qty))}${x.qty_unit ? " " + esc(x.qty_unit) : ""}</span>` : ""}</span><b class="num">${inr(x.amount)}</b>${canEdit ? `<button class="btn sm" data-x="${x.id}">Edit</button>` : x.cash ? `<a class="btn sm" href="${mbHref(x.unit_id, "/cash")}">Open</a>` : ""}</div>
+  <div class="small mut">${esc(XKIND[x.kind] || x.kind)}${x.vehicle_id ? " · " + esc(vehNo(x.vehicle_id)) : ""}${showMill ? " · " + esc(xUnitName(xUnit(x))) : ""}${isOffice() && x.created_by !== S.me.id ? " · " + esc(personName(x.created_by)) : ""}${x.note ? " · " + esc(x.note) : ""}</div></div>`;
+const canEditX = x => !x.cash && (isOwner() || (x.created_by === S.me.id && (isOffice() || x.day === today())));
 const runLine = (r, canEdit) => `<div class="line" style="padding:9px 0;border-top:1px solid var(--line)"><div class="h"><span class="grow"><b>${r.from_place ? esc(r.from_place) + " → " : ""}${esc(r.to_place)}</b></span>${kmOf(r) ? `<span class="small num">${esc(fmtKm(kmOf(r)))} km</span>` : ""}${canEdit ? `<button class="btn sm" data-run="${r.id}">Edit</button>` : ""}</div>
   ${r.purpose || r.note ? `<div class="small">${esc([r.purpose, r.note].filter(Boolean).join(" · "))}</div>` : ""}<div class="tiny mut">${esc(hhmm(r.created_at))}${isOffice() && r.created_by !== S.me.id ? " · " + esc(personName(r.created_by)) : ""}${r.km_start != null ? " · km " + esc(fmtKm(r.km_start)) + (r.km_end != null ? "–" + esc(fmtKm(r.km_end)) : "") : ""}</div></div>`;
 const canEditRun = (r, veh) => isOwner() || (veh.keeper_id === S.me.id && r.day === today());
@@ -3901,7 +3904,7 @@ async function renderMillUnit(uid){
       <p class="small" style="margin:6px 0 0"><b>${cnt("mc-done")}</b> saved · <b>${cnt("mc-hol")}</b> holiday${cnt("mc-miss") + cnt("mc-part") ? ` · <b style="color:var(--red)">${cnt("mc-miss") + cnt("mc-part")}</b> not saved` : ""}</p></div>`;
   h += `<div class="tiles">${can("mill_att") ? `<a class="tile money" href="${mbHref(uid, "/week")}"><div class="n num">${inr(wp.total)}</div><div class="l">Pay this week so far · ${esc(weekLabel(ws))}</div></a>` : ""}
     <a class="tile money" href="${mbHref(uid, "/cash")}"><div class="n num">${inr(cashBal(cash))}</div><div class="l">Cash in hand</div></a></div>`;
-  h += `<div class="qa">${can("mill_att") ? qaItem(mbHref(uid, "/week"), "people", "Workers and pay", "#166534") : ""}${qaItem(mbHref(uid, "/sup"), "truck", "Wood suppliers", "#8a4a12")}${qaItem(mbHref(uid, "/cash"), "rupee", "Cash book", "#1d4ed8")}${canSeeMillPL() ? qaItem(mbHref(uid, "/pl"), "rate", "Profit or loss", "#7a4fb0") : ""}${myVehicles().length ? qaItem("#/m/veh", "truck", "My vehicle", "#6d4220") : ""}</div>`;
+  h += `<div class="qa">${can("mill_att") ? qaItem(mbHref(uid, "/week"), "people", "Workers and pay", "#166534") : ""}${qaItem(mbHref(uid, "/sup"), "truck", "Wood suppliers", "#8a4a12")}${qaItem(mbHref(uid, "/cash"), "rupee", "Cash book", "#1d4ed8")}${isOffice() ? qaItem("#/m/exp/" + uid, "rupee", "Expenses", "#b45309") : ""}${canSeeMillPL() ? qaItem(mbHref(uid, "/pl"), "rate", "Profit or loss", "#7a4fb0") : ""}${myVehicles().length ? qaItem("#/m/veh", "truck", "My vehicle", "#6d4220") : ""}</div>`;
   if (isMillRole() && !can("mill_att")) h += `<p class="small mut">Attendance is kept by the mill's supervisor.</p>`;
   h += `<footer>Version ${APP_VERSION}</footer>`;
   $("app").innerHTML = h; if (myUnit()) fillPwHelp();
@@ -4658,7 +4661,7 @@ async function renderMillHome(){
       q(sb.from("holidays").select("*").eq("day", t)),
       vs.length ? q(sb.from("vehicle_runs").select("*").eq("day", t).in("vehicle_id", vs.map(v => v.id)).order("created_at")) : [],
       doExp ? q(sb.from("mill_expenses").select("*").eq("day", t).order("created_at")) : [],
-      isOffice() ? q(sb.from("mill_expenses").select("amount,kind").gte("day", weekStartOf(t)).lte("day", addDays(weekStartOf(t), 6))) : []
+      isOffice() ? loadSpent(weekStartOf(t), addDays(weekStartOf(t), 6)) : []
     ]);
   } catch(e) { if (here() === h0) { $("app").innerHTML = appSwitch() + `<div class="empty">${esc(errText(e))}</div>`; wireSwitch(); } return; }
   if (here() !== h0) return;
@@ -4695,7 +4698,7 @@ async function renderMillHome(){
     const by = k => sumAmt(wk.filter(x => x.kind === k));
     h += `<div class="sect"><h3>This week</h3><a class="small" href="#/m/sum">Weekly summary →</a></div>
       <div class="tiles"><a class="tile money" href="#/m/sum"><div class="n num">${inr(sumAmt(wk))}</div><div class="l">Spent · ${esc(weekLabel(weekStartOf(t)))}</div></a>
-      <a class="tile money" href="#/m/sum"><div class="n num">${inr(by("mill") + by("monthly"))}</div><div class="l">Mill</div></a>
+      <a class="tile money" href="#/m/sum"><div class="n num">${inr(by("mill") + by("monthly") + by("cash"))}</div><div class="l">Mill</div></a>
       <a class="tile money" href="#/m/sum"><div class="n num">${inr(VKINDS.reduce((a, k) => a + by(k), 0))}</div><div class="l">Vehicles</div></a></div>`;
   }
   if (!isOffice() && !vs.length && !doExp && myUnit() == null && !isMillRole()) h += `<div class="empty">Nothing to do here yet. The owner gives Mill permissions in Team.</div>`;
@@ -4834,36 +4837,107 @@ function wirePer(st, P, redraw){
   $("pPrev").onclick = () => { st.start = P.prev; redraw(); };
   $("pNext").onclick = () => { if (P.next <= today()) { st.start = P.next; redraw(); } };
 }
+/* Owner, 29 Dec 2026: each mill's expenses on their own. A mill writes its spending in its cash book, the office on this page: both are
+   read here, sorted into the mill they belong to, by the same rules as Profit or loss (a vehicle's cost goes to the vehicle's mill;
+   wages, outside labour and advances in the cash book are not expenses here). */
+const CASH_SPENT = ["Expense", "Tea", "Other"];
+async function loadSpent(from, to){
+  const [xs, cash] = await Promise.all([
+    q(sb.from("mill_expenses").select("*").gte("day", from).lte("day", to)),
+    isOffice() ? q(sb.from("mill_cash").select("*").eq("direction", "out").eq("by_owner", false).in("category", CASH_SPENT).gte("day", from).lte("day", to)) : []]);
+  return [...xs, ...cash.map(c => ({...c, id:"cash" + c.id, cash:true, kind:"cash", vehicle_id:null, item: c.item || c.description || c.category, note: c.item ? c.description : null}))]
+    .sort((a, b) => a.day < b.day ? 1 : a.day > b.day ? -1 : a.created_at < b.created_at ? 1 : -1);
+}
+const xUnit = x => (x.vehicle_id ? ((S.vehicles || []).find(v => v.id === x.vehicle_id) || {}).unit_id : x.unit_id) ?? 0;   // 0 = not set to a mill
+const xUnitName = u => u ? unitName(u) : "No mill set";
 async function renderMillExpenses(){
   const h0 = here(), st = S.mxPer || (S.mxPer = {kind:"week", start:null}), P = periodOf(st.kind, st.start);
   chrome(isOffice() ? "Mill expenses" : "My expenses", {nav:"mexp", sub: P.label});
   $("app").innerHTML = `<div class="empty">Loading…</div>`;
   await loadMill();
   let xs;
-  try { xs = await q(sb.from("mill_expenses").select("*").gte("day", P.s).lte("day", P.e).order("day", {ascending:false}).order("created_at", {ascending:false})); }
+  try { xs = await loadSpent(P.s, P.e); }
   catch(e) { if (here() === h0) $("app").innerHTML = `<div class="empty">${esc(errText(e))}</div>`; return; }
   if (here() !== h0) return;
-  const F = S.mxKind || "all", groups = {all:"All", mill:"Mill", monthly:"Monthly", vehicles:"Vehicles"};
+  const every = xs, us = isOffice() ? [...new Set([...S.units.filter(u => u.active).map(u => u.id), ...xs.map(xUnit)])].sort((a, b) => !a - !b || xUnitName(a).localeCompare(xUnitName(b))) : [];
+  const U = us.length > 1 && S.mxUnit != null && us.includes(S.mxUnit) ? S.mxUnit : null; if (U != null) xs = xs.filter(x => xUnit(x) === U);
+  const F = S.mxKind || "all", groups = {all:"All", mill:"Mill", cash:"Cash book", monthly:"Monthly", vehicles:"Vehicles"};
   const inF = x => F === "all" || (F === "vehicles" ? VKINDS.includes(x.kind) : x.kind === F), list = xs.filter(inF);
   let h = (xKinds().length ? `<button class="btn pri block" id="addExp" style="margin-bottom:10px">+ Add expense</button>` : "") + perNav(P, st);
+  if (us.length > 1) h += `<div class="chips" id="mxUnits" style="flex-wrap:wrap" role="group" aria-label="Mill">${[null, ...us].map(u => `<button class="chip" data-xu="${u ?? ""}" aria-pressed="${U === u}">${u == null ? "All mills" : esc(xUnitName(u))}</button>`).join("")}</div>`;
   if (isOffice()) h += `<div class="chips" role="group" aria-label="Show">${Object.entries(groups).map(([k, l]) => `<button class="chip" data-xk="${k}" aria-pressed="${F === k}">${l}<span class="c">${xs.filter(x => k === "all" || (k === "vehicles" ? VKINDS.includes(x.kind) : x.kind === k)).length}</span></button>`).join("")}</div>`;
-  h += `<div class="tiles"><div class="tile money"><div class="n num">${inr(sumAmt(list))}</div><div class="l">${isOffice() ? "Total" : "My total"} · ${list.length} entr${list.length === 1 ? "y" : "ies"}</div></div></div>`;
+  h += `<div class="tiles"><div class="tile money"><div class="n num">${inr(sumAmt(list))}</div><div class="l">${isOffice() ? (U != null ? esc(xUnitName(U)) : "Total") : "My total"} · ${list.length} entr${list.length === 1 ? "y" : "ies"}</div></div></div>`;
+  if (us.length > 1 && U == null) h += `<div class="card" id="mxBy"><h3 style="margin:0 0 4px">Each mill</h3>${us.map(u => { const l = list.filter(x => xUnit(x) === u); return `<button class="mxu" data-xu="${u}"><span class="grow"><b>${esc(xUnitName(u))}</b><span class="small mut">${l.length} entr${l.length === 1 ? "y" : "ies"}</span></span><b class="num">${inr(sumAmt(l))}</b><span class="mut">›</span></button>`; }).join("")}</div>`;
+  if (isOffice()) h += `<p class="small mut" style="margin:0 0 10px">Wages, outside labour, supplier advances and wood are not counted here. They are in ${U && canSeeMillPL() ? `<a href="${mbHref(U, "/pl")}">Profit or loss</a>` : "each mill's Profit or loss"}.</p>`;
   const days = [...new Set(list.map(x => x.day))];
-  h += days.length ? days.map(d => { const ds = list.filter(x => x.day === d); return `<div class="card"><div class="sect" style="margin:0 0 2px"><b class="grow">${esc(dLong(d))}</b><b class="num">${inr(sumAmt(ds))}</b></div>${ds.map(x => xLine(x, canEditX(x))).join("")}</div>`; }).join("")
+  h += days.length ? days.map(d => { const ds = list.filter(x => x.day === d); return `<div class="card"><div class="sect" style="margin:0 0 2px"><b class="grow">${esc(dLong(d))}</b><b class="num">${inr(sumAmt(ds))}</b></div>${ds.map(x => xLine(x, canEditX(x), us.length > 1 && U == null)).join("")}</div>`; }).join("")
     : `<div class="empty">No expenses in this ${st.kind}.</div>`;
   if (isOffice()) h += `<div class="row" style="margin:10px 0"><button class="btn" id="mxXlsx">Download (Excel)</button></div>`;
   $("app").innerHTML = h;
   const again = () => { if (here() === h0) renderMillExpenses(); };
   wirePer(st, P, again);
   document.querySelectorAll("[data-xk]").forEach(b => b.onclick = () => { S.mxKind = b.dataset.xk; again(); });
-  if ($("addExp")) $("addExp").onclick = async () => { if (await millExpForm(null)) again(); };
-  document.querySelectorAll("[data-x]").forEach(b => b.onclick = async () => { if (await millExpForm(xs.find(x => x.id === Number(b.dataset.x)))) again(); });
+  document.querySelectorAll("[data-xu]").forEach(b => b.onclick = () => { S.mxUnit = b.dataset.xu === "" ? null : Number(b.dataset.xu); again(); });
+  if ($("addExp")) $("addExp").onclick = async () => { if (await millExpForm(null, U ? {unit_id: U} : {})) again(); };
+  document.querySelectorAll("[data-x]").forEach(b => b.onclick = async () => { if (await millExpForm(every.find(x => x.id === Number(b.dataset.x)))) again(); });
   xlBtn("mxXlsx", async () => {
-    const wb = await xlBook(); xlRows(wb, "Expenses", "Mill expenses", list.map(xRow), {sub: dDay(P.s) + (P.e && P.e !== P.s ? " to " + dDay(P.e) : ""), landscape:true});
-    await xlSave(wb, "mill_expenses_" + P.s + ".xlsx");
+    const wb = await xlBook(), sub = dDay(P.s) + (P.e && P.e !== P.s ? " to " + dDay(P.e) : "");
+    if (us.length > 1 && U == null) {   // one sheet with each mill's total, then a sheet per mill
+      xlRows(wb, "Each mill", "Mill expenses · each mill", us.map(u => ({"Mill": xUnitName(u), "Entries": list.filter(x => xUnit(x) === u).length, "Amount (₹)": sumAmt(list.filter(x => xUnit(x) === u))})), {sub, sum:["Entries"]});
+      us.forEach(u => xlRows(wb, xUnitName(u), "Mill expenses · " + xUnitName(u), list.filter(x => xUnit(x) === u).map(xRow), {sub, landscape:true}));
+    } else xlRows(wb, "Expenses", "Mill expenses" + (U != null ? " · " + xUnitName(U) : ""), list.map(xRow), {sub, landscape:true});
+    await xlSave(wb, "mill_expenses_" + (U != null ? xUnitName(U) + "_" : "") + P.s + ".xlsx");
   });
 }
-const xRow = x => ({"Date": x.day, "What for": XKIND[x.kind] || x.kind, "Mill": unitName(x.unit_id), "Vehicle": vehNo(x.vehicle_id), "Item": x.item, "Quantity": x.qty == null ? "" : Number(x.qty), "Unit": x.qty_unit || "", "Amount (₹)": Number(x.amount), "Note": x.note || "", "Entered by": personName(x.created_by), "Entered at": dShort(x.created_at)});
+const xRow = x => ({"Date": x.day, "What for": XKIND[x.kind] || x.kind, "Mill": xUnitName(xUnit(x)), "Vehicle": vehNo(x.vehicle_id), "Item": x.item, "Quantity": x.qty == null ? "" : Number(x.qty), "Unit": x.qty_unit || "", "Amount (₹)": Number(x.amount), "Note": x.note || "", "Entered by": personName(x.created_by), "Entered at": dShort(x.created_at)});
+
+/* ---------- Personal expenses (owner, 29 Dec 2026): only the login that wrote them can read them (029). Never kept on the phone, never in a business total. ---------- */
+const PBUCKET = "personal-files";
+async function renderPersonal(){
+  const h0 = here(), st = S.pxPer || (S.pxPer = {kind:"month", start:null}), P = periodOf(st.kind, st.start);
+  chrome("Personal expenses", {back:true, nav:"more", sub: P.label});
+  $("app").innerHTML = `<div class="empty">Loading…</div>`;
+  let xs;
+  try { xs = await q(sb.from("personal_expenses").select("*").gte("day", P.s).lte("day", P.e).order("day", {ascending:false}).order("id", {ascending:false})); }
+  catch(e) { if (here() === h0) $("app").innerHTML = `<div class="empty">${esc(errText(e))}</div>`; return; }
+  if (here() !== h0) return;
+  const days = [...new Set(xs.map(x => x.day))];
+  $("app").innerHTML = `<button class="btn pri block" id="addPx" style="margin-bottom:10px">+ Add personal expense</button>${perNav(P, st)}
+    <div class="tiles"><div class="tile money" id="pxTotal"><div class="n num">${inr(sumAmt(xs))}</div><div class="l">My total · ${xs.length} entr${xs.length === 1 ? "y" : "ies"}</div></div></div>
+    <p class="small mut" style="margin:0 0 10px">Only you see this page. It is not in any mill or load total.</p>
+    ${days.length ? days.map(d => { const ds = xs.filter(x => x.day === d); return `<div class="card"><div class="sect" style="margin:0 0 2px"><b class="grow">${esc(dLong(d))}</b><b class="num">${inr(sumAmt(ds))}</b></div>${ds.map(x => `<div class="line" style="padding:9px 0;border-top:1px solid var(--line)"><div class="h"><b class="grow">${esc(x.item)}</b><b class="num">${inr(x.amount)}</b><button class="btn sm" data-px="${x.id}">Edit</button></div>
+      ${x.note || x.photo_path ? `<div class="small mut">${esc(x.note || "")}${x.note && x.photo_path ? " · " : ""}${x.photo_path ? `<a href="#" data-pxphoto="${x.id}">View photo</a>` : ""}</div>` : ""}</div>`).join("")}</div>`; }).join("") : `<div class="empty">Nothing in this ${st.kind}.</div>`}
+    ${xs.length ? `<div class="row" style="margin:10px 0"><button class="btn" id="pxXlsx">Download (Excel)</button></div>` : ""}`;
+  const again = () => { if (here() === h0) renderPersonal(); }, by = i => xs.find(x => x.id === Number(i));
+  wirePer(st, P, again);
+  $("addPx").onclick = async () => { if (await personalForm(null)) again(); };
+  document.querySelectorAll("[data-px]").forEach(b => b.onclick = async () => { if (await personalForm(by(b.dataset.px))) again(); });
+  document.querySelectorAll("[data-pxphoto]").forEach(a => a.onclick = async e => { e.preventDefault(); try { window.open(await signedUrl(by(a.dataset.pxphoto).photo_path, PBUCKET), "_blank", "noopener"); } catch(er) { toast(errText(er), true); } });
+  xlBtn("pxXlsx", async () => {
+    const wb = await xlBook(); xlRows(wb, "Personal", "Personal expenses", [...xs].reverse().map(x => ({"Date": x.day, "What for": x.item, "Amount (₹)": Number(x.amount), "Note": x.note || ""})), {sub: dDay(P.s) + " to " + dDay(P.e)});
+    await xlSave(wb, "personal_expenses_" + P.s + ".xlsx");
+  });
+}
+async function personalForm(x){
+  const v = await sheet({title: x ? "Edit personal expense" : "Add personal expense", fields:[
+    {id:"day", label:"Date", type:"date", value: x?.day ?? today(), required:true},
+    {id:"item", label:"What for", type:"text", value: x?.item ?? "", required:true, list:["House", "Groceries", "Petrol", "Medical", "School fees", "Travel", "Food", "Shopping", "Phone bill"], placeholder:"e.g. Groceries, Petrol, Medical"},
+    {id:"amount", label:"Amount (₹)", type:"number", step:"any", min:0, value: x?.amount ?? "", required:true},
+    {id:"note", label:"Note (optional)", type:"text", value: x?.note ?? ""},
+    {id:"photo", label: x?.photo_path ? "Replace photo (optional)" : "Photo of the bill (optional)", type:"file"}], ok: x ? "Save" : "Add expense", danger: x ? "Remove" : null});
+  if (!v) return false;
+  const drop = async p => { if (p) try { await sb.storage.from(PBUCKET).remove([p]); } catch(e) {} };
+  let up = null;
+  try {
+    if (v.__danger) { if (!confirm("Remove this expense?")) return false; await q(sb.from("personal_expenses").delete().eq("id", x.id)); await drop(x.photo_path); toast("Removed."); return true; }
+    if (!(Number(v.amount) > 0)) { toast("Enter the amount.", true); return false; }
+    const rec = {day: v.day, item: v.item.replace(/\s+/g, " ").slice(0, 120), amount: Number(v.amount), note: v.note.slice(0, 500) || null};
+    if (v.photo) rec.photo_path = up = await uploadObject(v.photo, S.user.id, PBUCKET);
+    if (x) await q(sb.from("personal_expenses").update(rec).eq("id", x.id)); else await q(sb.from("personal_expenses").insert(rec));
+    if (up && x) await drop(x.photo_path);
+    toast(x ? "Saved." : "Expense added."); return true;
+  } catch(e) { await drop(up); toast(errText(e), true); return false; }
+}
 
 /* ---------- Weekly summary (owner and accountant) ---------- */
 async function renderMillSummary(){
@@ -4872,7 +4946,7 @@ async function renderMillSummary(){
   $("app").innerHTML = `<div class="empty">Loading…</div>`;
   await loadMill();
   let xs, runs, workers = [], att = [];
-  try { [xs, runs, workers, att] = await Promise.all([q(sb.from("mill_expenses").select("*").gte("day", P.s).lte("day", P.e).order("day")), q(sb.from("vehicle_runs").select("*").gte("day", P.s).lte("day", P.e).order("day")),
+  try { [xs, runs, workers, att] = await Promise.all([loadSpent(P.s, P.e), q(sb.from("vehicle_runs").select("*").gte("day", P.s).lte("day", P.e).order("day")),
       seeAtt ? q(sb.from("mill_workers").select("*").order("name")) : [], seeAtt ? q(sb.from("mill_attendance").select("*").gte("day", P.s).lte("day", P.e).order("day")) : []]); }
   catch(e) { if (here() === h0) $("app").innerHTML = `<div class="empty">${esc(errText(e))}</div>`; return; }
   if (here() !== h0) return;
@@ -4887,8 +4961,8 @@ async function renderMillSummary(){
   if (vids.length) h += `<div class="card flush" style="overflow-x:auto"><h3 style="margin:12px 12px 4px">Vehicles</h3><table class="t">${tr(["Vehicle", "Trips", "Km", "Driver", "Fuel", "Repair / other", "Total"], true)}
     ${vids.map(id => { const rs = runs.filter(r => r.vehicle_id === id), vx = xs.filter(x => x.vehicle_id === id), k = kd => sumAmt(vx.filter(x => kd.includes(x.kind)));
       return tr([`<a href="#/m/veh/${id}">${esc(vehNo(id))}</a>`, rs.length, esc(fmtKm(rs.reduce((a, r) => a + kmOf(r), 0))), inr(k(["driver"])), inr(k(["fuel"])), inr(k(["repair", "vehicle"])), `<b>${inr(sumAmt(vx))}</b>`]); }).join("")}</table></div>`;
-  const uids = [...new Set(xs.map(x => x.unit_id).filter(Boolean))];
-  if (uids.length > 1) h += `<div class="card flush"><h3 style="margin:12px 12px 4px">By mill</h3><table class="t">${tr(["Mill", "Amount"], true)}${uids.map(u => tr([esc(unitName(u)), inr(sumAmt(xs.filter(x => x.unit_id === u)))])).join("")}</table></div>`;
+  const uids = [...new Set(xs.map(xUnit))].sort((a, b) => !a - !b || a - b);
+  if (uids.length > 1) h += `<div class="card flush"><h3 style="margin:12px 12px 4px">By mill</h3><table class="t">${tr(["Mill", "Amount"], true)}${uids.map(u => tr([u ? `<a href="#/m/exp/${u}">${esc(unitName(u))}</a>` : esc(xUnitName(u)), inr(sumAmt(xs.filter(x => xUnit(x) === u)))])).join("")}</table></div>`;
   if (seeAtt) {
     const ex = att.filter(a => a.mark !== "present" || a.overtime), wName = id => (workers.find(w => w.id === id) || {}).name || "";
     const per = workers.filter(w => att.some(a => a.worker_id === w.id)).map(w => { const as = att.filter(a => a.worker_id === w.id); return {w, pr: as.filter(a => a.mark === "present").length, hf: as.filter(a => a.mark === "half").length, ab: as.filter(a => a.mark === "absent").length, ot: as.filter(a => a.overtime).length}; });
@@ -5009,10 +5083,11 @@ function renderMore(){
   const who = `<div class="card row">${avatar(S.me.id, true)}<div class="grow"><b>${esc(S.me.full_name || "")}</b><div class="small mut">${esc(phoneOf(S.user.email) || S.user.email)} · ${esc(ROLE_NAME[S.me.role] || S.me.role)}</div></div></div>`;
   if (S.app === "mill") {
     $("app").innerHTML = appSwitch() + who + `
+    ${can("personal") ? item("#/personal", "Personal expenses", "Your own private page: only you see it") : ""}
     ${isOffice() ? item("#/m/sum", "Mill summary", "Week or month: money spent by kind and by vehicle, trips, km" + (can("mill_att") ? ", workers' leaves, half days and OT" : "")) : ""}
     ${can("mill_att") ? item("#/m/att", "Attendance sheet", "Mill workers' week: present, half day, absent, overtime") + item("#/m/workers", "Workers", "Add, edit or delete mill workers; bring back one who returns") : ""}
     ${seesVehicles() ? item("#/m/veh", "Vehicles", isOwner() ? "Vans and lorries, who updates each one, trips and money" : "Trips and money given to the driver") : ""}
-    ${doesMillExp() ? item("#/m/exp", isOffice() ? "Mill expenses" : "My expenses", "By week or month") : ""}
+    ${doesMillExp() ? item("#/m/exp", isOffice() ? "Mill expenses" : "My expenses", isOffice() ? "Each mill on its own, by week or month" : "By week or month") : ""}
     ${isOwner() ? item("#/m/setup", "Our mills", "Our own saw mills") : ""}
     ${can("people") ? item("#/team", "Team and permissions", "Add logins, Mill permissions, reset passwords") : ""}
     ${shareCard()}${installCard()}<button class="btn block red" id="signOut" style="margin-top:6px">Sign out</button><footer>Version ${APP_VERSION}</footer>`;
@@ -5021,6 +5096,7 @@ function renderMore(){
     return;
   }
   $("app").innerHTML = appSwitch() + who + `
+    ${can("personal") ? item("#/personal", "Personal expenses", "Your own private page: only you see it") : ""}
     ${item("#/vehicles", "Vehicles", "Every arranged truck, its driver, sawmill and stage; phone alerts")}
     ${isOffice() ? item("#/road", "Trucks not cleared", "Loaded and In transit trucks: mark them Delivered when they reach") : ""}
     ${isOwner() ? item("#/attendance", "Attendance and daily updates", "Everyone's week: present, half day, absent, overtime, places visited, notes, targets, holidays") : item("#/day", "My day", "Mark attendance, places you went, what you did, day-end note")}
@@ -5037,7 +5113,7 @@ function renderMore(){
   wireSwitch(); $("shareApp").onclick = shareApp;
   $("signOut").onclick = () => signOutNow($("signOut"));
 }
-const PERMS = [["perm_finance", "Bills, payments, balances (and view rates and expenses)"], ["perm_rates", "Enter sawmill rates"], ["perm_expenses", "Enter freight and other charges"], ["perm_plan", "Planning and Truck fixed"], ["perm_people", "Logins, permissions and settings"], ["perm_mill", "Mill entries: today's mill expenses (sees only their own)"], ["perm_mill_att", "Mill attendance sheet: marks the mill workers (the supervisor)"]];
+const PERMS = [["perm_finance", "Bills, payments, balances (and view rates and expenses)"], ["perm_rates", "Enter sawmill rates"], ["perm_expenses", "Enter freight and other charges"], ["perm_plan", "Planning and Truck fixed"], ["perm_people", "Logins, permissions and settings"], ["perm_mill", "Mill entries: today's mill expenses (sees only their own)"], ["perm_mill_att", "Mill attendance sheet: marks the mill workers (the supervisor)"], ["perm_personal", "Personal expenses: their own private page (nobody else sees it)"]];
 /* Owner's rule (26 Nov): rates and charges are entered from the owner login only; the accountant views them. */
 const ROLE_DEFAULTS = {accountant:{perm_finance:true}, freight:{perm_expenses:true}, staff:{}, mill:{perm_mill:true, perm_mill_att:true}, owner:{}};
 async function renderTeam(){
@@ -5057,7 +5133,7 @@ async function renderTeam(){
       ${isOwner() && loginDiffers(p) ? `<div class="banner amber" style="margin:8px 0 0"><span class="grow small">This is not the phone number above, so signing in with that number fails.</span><button class="btn sm" data-fixlogin="${p.id}">Use ${esc(tenDigits(p.phone))}</button></div>` : ""}
       <div class="small mut" style="margin-top:4px">${esc(permText(p))}</div>
       <div class="row" style="margin-top:10px"><button class="btn sm" data-edit="${p.id}">Edit</button>${p.role === "owner" && !isOwner() ? "" : p.active ? `<button class="btn sm red" data-act="${p.id}">Block</button>` : `<button class="btn sm pri" data-act="${p.id}">Approve</button>`}${p.id !== S.user.id && isOwner() ? `<button class="btn sm" data-pw="${p.id}">Set password</button><button class="btn sm red" data-del="${p.id}">Delete</button>` : ""}</div></div>`).join("")}`;
-  /* 3.18.1: Mill staff get only the two Mill boxes (one mill, no money, no logins); the other roles get the rest too */
+  /* 3.18.1: Mill staff get only the two Mill boxes and Personal expenses (one mill, no money, no logins); the other roles get the rest too */
   const millOnly = k => MILL_PERMS.includes(k.replace("perm_", ""));
   const permFields = (p, role, live = false) => PERMS.filter(([k]) => k !== "perm_people" || isOwner()).filter(([k]) => live || role !== "mill" || millOnly(k))
     .map(([k, l]) => ({id:k, label:l, type:"check", value: p ? !!p[k] && (p.role !== "mill" || millOnly(k)) : !!(ROLE_DEFAULTS[role] || {})[k],
@@ -5082,8 +5158,8 @@ async function renderTeam(){
       const { data, error } = await sb.functions.invoke("team-admin", {body:{action:"create", full_name:v.full_name, email:toLoginEmail(v.login), phone: v.login.includes("@") ? null : v.login.replace(/\D/g, "").slice(-10), password:v.password, role: first.role === "mill" ? "staff" : first.role, perms}});
       if (error) throw new Error((data && data.error) || (await readFnError(error)));
       /* The login service knows the older roles and permissions; the Mill ones are set right after (3.16). */
-      if (data && data.user_id && (first.role === "mill" || perms.perm_mill || perms.perm_mill_att))
-        await q(sb.from("profiles").update({role: first.role, perm_mill: !!perms.perm_mill, perm_mill_att: !!perms.perm_mill_att, mill_unit_id: first.role === "mill" ? Number(v.mill_unit_id) || null : null}).eq("id", data.user_id));
+      if (data && data.user_id && (first.role === "mill" || perms.perm_mill || perms.perm_mill_att || perms.perm_personal))
+        await q(sb.from("profiles").update({role: first.role, perm_mill: !!perms.perm_mill, perm_mill_att: !!perms.perm_mill_att, perm_personal: !!perms.perm_personal, mill_unit_id: first.role === "mill" ? Number(v.mill_unit_id) || null : null}).eq("id", data.user_id));
       toast("Login created for " + v.full_name + "."); renderTeam();
       await showLoginOnce(v.full_name, v.login.includes("@") ? v.login.trim().toLowerCase() : tenDigits(v.login), v.password, v.login.includes("@") ? "" : v.login, first.role);
     } catch(e) { toast(errText(e), true); }
